@@ -7,7 +7,7 @@ import {
 } from '../src/lib/automation/discover.ts';
 import type { PKMTool } from '../src/lib/schema/tool.ts';
 
-const TOPICS = ['pkm', 'note-taking', 'knowledge-base', 'second-brain', 'local-first'];
+const TOPICS = ['pkm', 'note-taking', 'knowledge-base', 'second-brain'];
 const MIN_STARS = 500;
 
 const outIdx = process.argv.indexOf('--out');

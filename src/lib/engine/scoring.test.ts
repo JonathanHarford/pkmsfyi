@@ -123,6 +123,7 @@ describe('zero-results relaxation & scoring', () => {
 		state.core.open_source = 'mh';
 		state.core.e2ee = 'mh';
 		state.features.gantt_chart = 'mh';
+		state.features.slack_integration = 'mh';
 
 		const result = evaluateTools(ALL_TOOLS, state);
 		expect(result.matches).toHaveLength(0);

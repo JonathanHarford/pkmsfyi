@@ -1,0 +1,118 @@
+{
+  "slug": "docmost",
+  "name": "Docmost",
+  "tagline": "Open-source, self-hosted collaborative wiki and documentation platform with real-time editing and diagrams.",
+  "website_url": "https://docmost.com/",
+  "repo_url": "https://github.com/docmost/docmost",
+  "pricing_url": "https://docmost.com/pricing",
+  "primary_category": "team_wiki",
+  "mental_models": [
+    "files_and_folders",
+    "pages_and_databases"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 2,
+  "tinkering_ceiling": 3,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "web"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 2,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown shortcuts and export inside a rich block editor.",
+      "source_url": "https://docmost.com/docs"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://docmost.com/docs"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Internal page links and mentions."
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "native_free",
+      "note": "Built-in Mermaid, Draw.io, and Excalidraw diagram blocks.",
+      "source_url": "https://docmost.com/"
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Embedded Excalidraw and Draw.io canvas blocks.",
+      "source_url": "https://docmost.com/"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "self_hosted_only",
+      "note": "Self-hosted via Docker Compose (Postgres + Redis).",
+      "source_url": "https://docmost.com/docs/installation"
+    },
+    "cloud_storage": {
+      "status": "self_hosted_only"
+    },
+    "cross_device_sync": {
+      "status": "self_hosted_only",
+      "note": "Web-based sync via your self-hosted instance."
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "CRDT-powered real-time multiplayer editing, comments, and spaces.",
+      "source_url": "https://docmost.com/"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "API and enterprise SSO are evolving across Community and Enterprise editions."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "notion_zip",
+      "confluence"
+    ],
+    "export_formats": [
+      "markdown",
+      "html"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-10",
+    "trust_notes": [
+      {
+        "date": "2025-03-01",
+        "severity": "info",
+        "summary": "Core app is AGPL-3.0 open source; enterprise SSO/SAML features are paid Enterprise add-ons.",
+        "source_url": "https://docmost.com/pricing"
+      }
+    ]
+  }
+}

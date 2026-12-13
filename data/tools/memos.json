@@ -1,0 +1,113 @@
+{
+  "slug": "memos",
+  "name": "Memos",
+  "tagline": "Lightweight, self-hosted open-source personal note timeline built with Markdown and zero bloat.",
+  "website_url": "https://usememos.com/",
+  "repo_url": "https://github.com/usememos/memos",
+  "primary_category": "minimal_editor",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 3,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "web"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown-native short notes, tags, and checklists.",
+      "source_url": "https://usememos.com/docs"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://usememos.com/docs"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Memo-to-memo references and tag filtering.",
+      "source_url": "https://usememos.com/docs"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Activity heatmap and date-filtered timeline.",
+      "source_url": "https://usememos.com/docs"
+    },
+    "local_storage": {
+      "status": "self_hosted_only",
+      "note": "Self-hosted single Go binary with SQLite, Postgres, or MySQL.",
+      "source_url": "https://usememos.com/docs/install/container-install"
+    },
+    "cloud_storage": {
+      "status": "self_hosted_only"
+    },
+    "cross_device_sync": {
+      "status": "self_hosted_only",
+      "note": "Synced via your self-hosted Memos server and community mobile apps."
+    },
+    "collaboration": {
+      "status": "self_hosted_only",
+      "note": "Multi-user instances and public memo feeds; async only (no live co-editing)."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Full gRPC/REST API and webhooks.",
+      "source_url": "https://usememos.com/docs/api"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "json"
+    ],
+    "export_formats": [
+      "markdown",
+      "json"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-10",
+    "trust_notes": [
+      {
+        "date": "2025-02-01",
+        "severity": "info",
+        "summary": "Self-hosted web app only; native mobile experience relies on third-party community clients (e.g. Moe Memos).",
+        "source_url": "https://github.com/usememos/memos"
+      }
+    ]
+  }
+}

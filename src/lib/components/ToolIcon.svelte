@@ -7,7 +7,7 @@
 
 	let { slug, name, size = 'md' }: Props = $props();
 
-	const MISSING_ICON_SLUGS = new Set(['focalboard', 'trilium']);
+	const MISSING_ICON_SLUGS = new Set(['focalboard']);
 
 	let imgFailed = $state(false);
 

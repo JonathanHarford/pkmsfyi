@@ -1,0 +1,116 @@
+{
+  "slug": "foam",
+  "name": "Foam",
+  "tagline": "Open-source, local-first Markdown knowledge base and graph extension for VS Code.",
+  "website_url": "https://foam.md/",
+  "repo_url": "https://github.com/foambubble/foam",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 4,
+  "tinkering_ceiling": 5,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 1,
+  "encryption": "none",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Pure local Markdown files edited directly in VS Code.",
+      "source_url": "https://foam.md/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "note": "Full VS Code syntax highlighting and language tooling."
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Wikilinks, auto-updated references, and backlinks panel.",
+      "source_url": "https://foam.md/"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "note": "Built-in interactive note graph inside VS Code.",
+      "source_url": "https://foam.md/"
+    },
+    "kanban_board": {
+      "status": "plugin",
+      "note": "Via third-party VS Code extensions."
+    },
+    "gantt_chart": {
+      "status": "plugin",
+      "note": "Via VS Code Mermaid preview extensions."
+    },
+    "mindmap": {
+      "status": "plugin",
+      "note": "Via VS Code Markmap extensions."
+    },
+    "whiteboard_canvas": {
+      "status": "plugin",
+      "note": "Via VS Code Excalidraw extension."
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Daily notes templates and commands."
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "100% local Markdown files in any Git repo or folder."
+    },
+    "cloud_storage": {
+      "status": "none",
+      "note": "Sync via Git, iCloud, Syncthing, or Dropbox."
+    },
+    "cross_device_sync": {
+      "status": "self_hosted_only",
+      "note": "BYO Git or folder sync."
+    },
+    "collaboration": {
+      "status": "self_hosted_only",
+      "note": "Async collaboration via Git commits and pull requests (or VS Code Live Share)."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "plugin",
+      "note": "Works with any VS Code AI coding assistant."
+    },
+    "ai_semantic_qa": {
+      "status": "plugin",
+      "note": "Works with VS Code workspace chat/MCP extensions."
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Full VS Code extension ecosystem and plain-file CLI/MCP compatibility."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "plain_text",
+      "obsidian"
+    ],
+    "export_formats": [
+      "markdown",
+      "plain_text",
+      "html"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-01",
+    "trust_notes": []
+  }
+}

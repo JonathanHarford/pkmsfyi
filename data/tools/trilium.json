@@ -2,8 +2,8 @@
   "slug": "trilium",
   "name": "TriliumNext Notes",
   "tagline": "Hierarchical, scriptable, self-hostable open-source knowledge base with cloning and attributes.",
-  "website_url": "https://triliumnext.github.io/Docs/",
-  "repo_url": "https://github.com/TriliumNext/Notes",
+  "website_url": "https://triliumnotes.org/",
+  "repo_url": "https://github.com/TriliumNext/Trilium",
   "primary_category": "pkm_networked",
   "mental_models": [
     "files_and_folders",

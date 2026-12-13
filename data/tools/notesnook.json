@@ -1,0 +1,123 @@
+{
+  "slug": "notesnook",
+  "name": "Notesnook",
+  "tagline": "Fully open-source, zero-knowledge end-to-end encrypted cross-platform note-taking app.",
+  "website_url": "https://notesnook.com/",
+  "repo_url": "https://github.com/streetwriters/notesnook",
+  "pricing_url": "https://notesnook.com/pricing",
+  "primary_category": "minimal_editor",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_generous",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 5,
+  "encryption": "e2ee_default",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Rich editor with Markdown shortcuts and clean Markdown export.",
+      "source_url": "https://help.notesnook.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://help.notesnook.com/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Internal note linking and references."
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Encrypted local offline database; sync server is also open source and self-hostable.",
+      "source_url": "https://github.com/streetwriters/notesnook"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Unlimited encrypted notes on Free tier; Pro adds unlimited notebooks, attachments, and backups.",
+      "source_url": "https://notesnook.com/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Zero-knowledge E2EE sync across all devices included free.",
+      "source_url": "https://notesnook.com/pricing"
+    },
+    "collaboration": {
+      "status": "limited_buggy",
+      "note": "Password-protected read-only public monographs; no real-time multi-user editing."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "none"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "evernote_enex",
+      "obsidian",
+      "simplenote",
+      "google_keep"
+    ],
+    "export_formats": [
+      "markdown",
+      "plain_text",
+      "html",
+      "pdf"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-10",
+    "trust_notes": [
+      {
+        "date": "2025-01-10",
+        "severity": "info",
+        "summary": "Clients and sync server are GPL-3.0 open source with independently audited zero-knowledge E2EE.",
+        "source_url": "https://notesnook.com/security"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "super-productivity",
+  "name": "Super Productivity",
+  "tagline": "Open-source, offline-first personal task manager, time tracker, and daily planner.",
+  "website_url": "https://super-productivity.com/",
+  "repo_url": "https://github.com/super-productivity/super-productivity",
+  "primary_category": "task_manager",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 2,
+  "tinkering_ceiling": 3,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "limited_buggy",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown supported inside task and project notes.",
+      "source_url": "https://github.com/super-productivity/super-productivity"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "limited_buggy",
+      "note": "Basic code blocks inside task notes."
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Built-in Boards view for organizing tasks across columns."
+    },
+    "gantt_chart": {
+      "status": "native_free",
+      "note": "Schedule timeline and time-blocking planner."
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Planner and iCal calendar integration."
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "100% local-first with zero account requirement.",
+      "source_url": "https://super-productivity.com/"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Sync via WebDAV, Dropbox, Nextcloud, or local file."
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Optional encrypted sync via WebDAV, Dropbox, or local folder."
+    },
+    "collaboration": {
+      "status": "none",
+      "note": "Personal productivity tool; integrates with Jira, GitHub, and GitLab issues."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Plugin API plus native GitHub, GitLab, Jira, and CalDAV integrations.",
+      "source_url": "https://github.com/super-productivity/super-productivity"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "json",
+      "ical"
+    ],
+    "export_formats": [
+      "json",
+      "csv"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-10",
+    "trust_notes": []
+  }
+}

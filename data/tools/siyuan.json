@@ -1,0 +1,131 @@
+{
+  "slug": "siyuan",
+  "name": "SiYuan",
+  "tagline": "Open-source, local-first, self-hostable block-based PKM with backlinks, databases, and E2EE sync.",
+  "website_url": "https://b3log.org/siyuan/en/",
+  "repo_url": "https://github.com/siyuan-note/siyuan",
+  "pricing_url": "https://b3log.org/siyuan/en/pricing.html",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "outliner_blocks",
+    "pages_and_databases"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 4,
+  "tinkering_ceiling": 5,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 3,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Block-level JSON internally with lossless Markdown import/export and WYSIWYG editing.",
+      "source_url": "https://github.com/siyuan-note/siyuan"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Block-level references, embeds, and backlinks.",
+      "source_url": "https://github.com/siyuan-note/siyuan"
+    },
+    "graph_view": {
+      "status": "native_free"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Database views include table and Kanban layouts."
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "plugin",
+      "note": "Available via built-in Mermaid/Markmap or community plugins."
+    },
+    "whiteboard_canvas": {
+      "status": "plugin",
+      "note": "Available via community plugins."
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Daily notes with calendar navigation."
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "100% local-first workspace plus Docker self-hosting.",
+      "source_url": "https://github.com/siyuan-note/siyuan"
+    },
+    "cloud_storage": {
+      "status": "native_paid",
+      "note": "Official SiYuan Cloud or one-time license for S3/WebDAV E2EE sync; Docker self-hosting is free.",
+      "source_url": "https://b3log.org/siyuan/en/pricing.html"
+    },
+    "cross_device_sync": {
+      "status": "native_paid",
+      "note": "S3/WebDAV E2EE sync requires a one-time license or subscription; self-hosted Docker web access is free.",
+      "source_url": "https://b3log.org/siyuan/en/pricing.html"
+    },
+    "collaboration": {
+      "status": "none",
+      "note": "Single-user PKM architecture."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_free",
+      "note": "Built-in BYO-key OpenAI/local LLM integration."
+    },
+    "ai_semantic_qa": {
+      "status": "plugin",
+      "note": "Via community RAG plugins."
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Full local HTTP API, SQL queries over blocks, and plugin marketplace.",
+      "source_url": "https://github.com/siyuan-note/siyuan/blob/master/API.md"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "notion_zip",
+      "obsidian"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "pdf",
+      "docx",
+      "json"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-10",
+    "trust_notes": [
+      {
+        "date": "2025-01-15",
+        "severity": "info",
+        "summary": "Core app is AGPL-3.0 open source and free locally/self-hosted, while built-in S3/WebDAV sync requires a paid license.",
+        "source_url": "https://b3log.org/siyuan/en/pricing.html"
+      }
+    ]
+  }
+}
