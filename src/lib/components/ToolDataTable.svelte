@@ -338,7 +338,7 @@
 								}`}
 							>
 								<RepoIcon repoUrl={tool.repo_url} class="h-4 w-4 shrink-0" />
-								{tool.license_type === 'open_source_osi' ? 'OSS' : 'Source-Avail'}
+								{tool.license_name ?? (tool.license_type === 'open_source_osi' ? 'OSS' : 'Source-Avail')}
 							</a>
 						{:else}
 							<span class="text-xs text-[var(--fg-muted)]">

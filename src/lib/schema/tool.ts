@@ -155,6 +155,7 @@ export const PKMToolSchema = z.object({
 	// Access, Cost & Privacy
 	pricing_model: PricingModelSchema,
 	license_type: LicenseTypeSchema,
+	license_name: z.string().min(1).optional(),
 	platforms: z.array(PlatformSchema).min(1),
 	offline_first: z.boolean(),
 	mobile_quick_capture: RatingScaleSchema,

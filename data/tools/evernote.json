@@ -1,0 +1,126 @@
+{
+  "slug": "evernote",
+  "name": "Evernote",
+  "tagline": "Long-running cross-platform cloud notebook for web clipping, OCR, and document archiving.",
+  "website_url": "https://evernote.com/",
+  "pricing_url": "https://evernote.com/compare-plans",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 2,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "none",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Basic auto-formatting shortcuts in rich editor; notes are stored in proprietary ENML/HTML."
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "note": "Code blocks supported with basic language highlighting."
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Internal note links and backlinks panel."
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_paid",
+      "note": "Google/Outlook calendar integration requires paid plan.",
+      "source_url": "https://evernote.com/compare-plans"
+    },
+    "local_storage": {
+      "status": "limited_buggy",
+      "note": "Offline notebooks require paid subscription; cloud-first architecture."
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free tier severely capped at 50 notes and 1 notebook.",
+      "source_url": "https://evernote.com/compare-plans"
+    },
+    "cross_device_sync": {
+      "status": "native_paid",
+      "note": "Free tier limited to 1 device; multi-device sync requires paid plan.",
+      "source_url": "https://evernote.com/compare-plans"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Real-time collaborative note editing and shared notebooks."
+    },
+    "slack_integration": {
+      "status": "native_paid",
+      "source_url": "https://evernote.com/integrations"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "AI Edit and transcription on paid plans.",
+      "source_url": "https://evernote.com/compare-plans"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "note": "AI-Powered Search on paid tiers.",
+      "source_url": "https://evernote.com/compare-plans"
+    },
+    "plugin_marketplace": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "Legacy Cloud API; limited modern extensibility."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "evernote_enex",
+      "html",
+      "plain_text"
+    ],
+    "export_formats": [
+      "evernote_enex",
+      "html",
+      "pdf"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-20",
+    "trust_notes": [
+      {
+        "date": "2023-12-04",
+        "severity": "warning",
+        "summary": "Following Bending Spoons acquisition, Free plan was restricted to 50 notes / 1 notebook / 1 device alongside substantial subscription price increases.",
+        "source_url": "https://evernote.com/compare-plans"
+      }
+    ]
+  }
+}

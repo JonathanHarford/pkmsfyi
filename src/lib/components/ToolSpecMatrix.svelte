@@ -61,7 +61,11 @@
 			{
 				key: 'license',
 				label: 'License',
-				values: tools.map((t) => LICENSE_LABELS[t.license_type])
+				values: tools.map((t) =>
+					t.license_name
+						? `${t.license_name} (${LICENSE_LABELS[t.license_type]})`
+						: LICENSE_LABELS[t.license_type]
+				)
 			},
 			{
 				key: 'platforms',

@@ -1,5 +1,5 @@
 # pkms.fyi — Open PKM Dataset
-# Tools: 36
+# Tools: 40
 # Generated: 2026-12-13
 # License: Open data — primary source URLs included per claim.
 
@@ -19,6 +19,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: MIT
     platforms:
       - windows
       - macos
@@ -126,6 +127,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: freemium_generous
     license_type: source_available
+    license_name: "ASAL-1.0"
     platforms:
       - windows
       - macos
@@ -228,6 +230,7 @@ tools:
     tinkering_ceiling: 1
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "GPL-3.0"
     platforms:
       - desktop_oss
     offline_first: true
@@ -306,6 +309,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "AGPL-3.0"
     platforms:
       - windows
       - macos
@@ -391,6 +395,91 @@ tools:
       commits_6m: 2
       releases_6m: 21
       trust_notes: []
+  - slug: "apple-notes"
+    name: Apple Notes
+    tagline: "Fast, built-in notes app across Apple devices with instant capture, scanning, and iCloud sync."
+    website_url: "https://www.icloud.com/notes"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 1
+    pricing_model: freemium_generous
+    license_type: proprietary
+    platforms:
+      - macos
+      - ios
+      - web
+    offline_first: true
+    mobile_quick_capture: 5
+    encryption: e2ee_optional
+    plain_text_export: limited_buggy
+    features:
+      plain_text_syntax:
+        status: none
+        note: "Rich text editor; no native Markdown syntax (Markdown export only via third-party tools)."
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: Monospaced style only; no language syntax highlighting.
+      bidirectional_links:
+        status: limited_buggy
+        note: "Supports >> note links, but lacks an automatic backlinks panel."
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: native_free
+        note: Inline Apple Pencil sketching and drawing canvas.
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: Local On My Mac/iPhone storage or synced via iCloud.
+      cloud_storage:
+        status: native_free
+        note: 5 GB free iCloud storage; paid iCloud+ for larger attachments.
+      cross_device_sync:
+        status: native_free
+        note: Fast iCloud sync across Apple devices plus basic iCloud.com web access.
+      collaboration:
+        status: native_free
+        note: "Real-time shared notes and folders with other Apple Account users."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_free
+        note: Apple Intelligence Writing Tools on supported Apple Silicon devices.
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: "Apple Shortcuts and AppleScript only; no cross-platform API."
+    migration:
+      import_formats:
+        - evernote_enex
+        - html
+        - plain_text
+        - markdown
+      export_formats:
+        - pdf
+      lock_in_risk: high
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-01"
+      trust_notes:
+        - date: "2025-01-10"
+          severity: info
+          summary: "Apple ecosystem only (macOS/iOS/iPadOS + basic web); end-to-end encryption requires enabling iCloud Advanced Data Protection or locking individual notes."
+          source_url: "https://support.apple.com/en-us/102651"
   - slug: asana
     name: Asana
     tagline: "Enterprise project and task management platform with boards, timelines, and goals."
@@ -965,6 +1054,7 @@ tools:
     tinkering_ceiling: 5
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "Apache-2.0"
     platforms:
       - windows
       - macos
@@ -1060,6 +1150,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "AGPL-3.0"
     platforms:
       - web
     offline_first: false
@@ -1138,6 +1229,102 @@ tools:
           severity: info
           summary: "Core app is AGPL-3.0 open source; enterprise SSO/SAML features are paid Enterprise add-ons."
           source_url: "https://docmost.com/pricing"
+  - slug: evernote
+    name: Evernote
+    tagline: "Long-running cross-platform cloud notebook for web clipping, OCR, and document archiving."
+    website_url: "https://evernote.com/"
+    pricing_url: "https://evernote.com/compare-plans"
+    primary_category: all_in_one
+    mental_models:
+      - files_and_folders
+    upkeep_model: semi_automated
+    learning_curve: 2
+    tinkering_ceiling: 2
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: none
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: "Basic auto-formatting shortcuts in rich editor; notes are stored in proprietary ENML/HTML."
+      code_blocks_syntax_highlighting:
+        status: native_free
+        note: Code blocks supported with basic language highlighting.
+      bidirectional_links:
+        status: native_free
+        note: Internal note links and backlinks panel.
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_paid
+        note: Google/Outlook calendar integration requires paid plan.
+        source_url: "https://evernote.com/compare-plans"
+      local_storage:
+        status: limited_buggy
+        note: "Offline notebooks require paid subscription; cloud-first architecture."
+      cloud_storage:
+        status: native_free
+        note: Free tier severely capped at 50 notes and 1 notebook.
+        source_url: "https://evernote.com/compare-plans"
+      cross_device_sync:
+        status: native_paid
+        note: "Free tier limited to 1 device; multi-device sync requires paid plan."
+        source_url: "https://evernote.com/compare-plans"
+      collaboration:
+        status: native_free
+        note: "Real-time collaborative note editing and shared notebooks."
+      slack_integration:
+        status: native_paid
+        source_url: "https://evernote.com/integrations"
+      ai_content_generation:
+        status: native_paid
+        note: AI Edit and transcription on paid plans.
+        source_url: "https://evernote.com/compare-plans"
+      ai_semantic_qa:
+        status: native_paid
+        note: "AI-Powered Search on paid tiers."
+        source_url: "https://evernote.com/compare-plans"
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: Legacy Cloud API; limited modern extensibility.
+    migration:
+      import_formats:
+        - evernote_enex
+        - html
+        - plain_text
+      export_formats:
+        - evernote_enex
+        - html
+        - pdf
+      lock_in_risk: high
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-20"
+      trust_notes:
+        - date: "2023-12-04"
+          severity: warning
+          summary: "Following Bending Spoons acquisition, Free plan was restricted to 50 notes / 1 notebook / 1 device alongside substantial subscription price increases."
+          source_url: "https://evernote.com/compare-plans"
   - slug: fibery
     name: Fibery
     tagline: "Relational work and knowledge platform combining custom object databases, docs, and whiteboards."
@@ -1249,6 +1436,7 @@ tools:
     tinkering_ceiling: 5
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: MIT
     platforms:
       - windows
       - macos
@@ -1346,6 +1534,7 @@ tools:
     tinkering_ceiling: 2
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: MIT
     platforms:
       - windows
       - macos
@@ -1429,6 +1618,7 @@ tools:
     tinkering_ceiling: 2
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "GPL-3.0"
     platforms:
       - windows
       - desktop_oss
@@ -1509,6 +1699,7 @@ tools:
     tinkering_ceiling: 4
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "AGPL-3.0"
     platforms:
       - windows
       - macos
@@ -1619,6 +1810,7 @@ tools:
     tinkering_ceiling: 5
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "AGPL-3.0"
     platforms:
       - windows
       - macos
@@ -1728,6 +1920,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: MIT
     platforms:
       - web
     offline_first: false
@@ -1803,6 +1996,99 @@ tools:
           severity: info
           summary: "Self-hosted web app only; native mobile experience relies on third-party community clients (e.g. Moe Memos)."
           source_url: "https://github.com/usememos/memos"
+  - slug: onenote
+    name: Microsoft OneNote
+    tagline: "Freeform digital binder with stylus ink, nested sections, and deep Microsoft 365 integration."
+    website_url: "https://www.onenote.com/"
+    pricing_url: "https://www.microsoft.com/en-us/microsoft-365/onenote/digital-note-taking-app"
+    primary_category: all_in_one
+    mental_models:
+      - files_and_folders
+      - spatial_canvas
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: freemium_generous
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: none
+    features:
+      plain_text_syntax:
+        status: none
+        note: Rich freeform WYSIWYG canvas; no native Markdown syntax or export.
+      code_blocks_syntax_highlighting:
+        status: none
+        note: "No built-in code block syntax highlighting without third-party add-ins."
+      bidirectional_links:
+        status: limited_buggy
+        note: "One-way page/paragraph links supported; no automatic backlinks panel."
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: native_free
+        note: Freeform infinite page canvas with stylus drawing and handwriting OCR.
+        source_url: "https://www.onenote.com/"
+      calendar_view:
+        status: none
+      local_storage:
+        status: limited_buggy
+        note: "Offline cache works well; true local-only .one files are restricted to Windows desktop Office."
+      cloud_storage:
+        status: native_free
+        note: 5 GB free on OneDrive; more storage via Microsoft 365.
+        source_url: "https://www.onenote.com/"
+      cross_device_sync:
+        status: native_free
+        note: "Free OneDrive sync across Windows, macOS, web, iOS, and Android."
+      collaboration:
+        status: native_free
+        note: "Shared notebooks with live multi-user sync via OneDrive."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_paid
+        note: Microsoft 365 Copilot integration requires paid Copilot license.
+      ai_semantic_qa:
+        status: native_paid
+        note: Available via Microsoft 365 Copilot.
+      plugin_marketplace:
+        status: limited_buggy
+        note: "Legacy Windows COM add-ins (e.g. Onetastic); no cross-platform plugin marketplace."
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Microsoft Graph OneNote REST API.
+        source_url: "https://learn.microsoft.com/en-us/graph/integrate-with-onenote"
+    migration:
+      import_formats:
+        - onenote_pkg
+      export_formats:
+        - pdf
+        - docx
+        - onenote_pkg
+      lock_in_risk: high
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-15"
+      trust_notes:
+        - date: "2025-01-10"
+          severity: info
+          summary: Proprietary OneDrive sync format with no native Markdown export makes bulk migration away from OneNote difficult.
+          source_url: "https://www.onenote.com/"
   - slug: notesnook
     name: Notesnook
     tagline: "Fully open-source, zero-knowledge end-to-end encrypted cross-platform note-taking app."
@@ -1817,6 +2103,7 @@ tools:
     tinkering_ceiling: 2
     pricing_model: freemium_generous
     license_type: open_source_osi
+    license_name: "GPL-3.0"
     platforms:
       - windows
       - macos
@@ -2141,6 +2428,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: freemium_capped
     license_type: source_available
+    license_name: "BSL-1.1"
     platforms:
       - web
     offline_first: false
@@ -2217,7 +2505,7 @@ tools:
       last_verified_date: "2026-12-13"
       last_release_date: "2026-11-15"
       commits_90d: 210
-      commits_6m: 1824
+      commits_6m: 1825
       releases_6m: 8
       trust_notes:
         - date: "2024-01-10"
@@ -2517,6 +2805,7 @@ tools:
     tinkering_ceiling: 1
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "GPL-2.0"
     platforms:
       - windows
       - macos
@@ -2610,6 +2899,7 @@ tools:
     tinkering_ceiling: 5
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "AGPL-3.0"
     platforms:
       - windows
       - macos
@@ -2798,6 +3088,102 @@ tools:
           severity: info
           summary: "Focused on B2B team wikis with multi-tiered per-seat pricing; overkill for solo PKM users."
           source_url: "https://slite.com/pricing"
+  - slug: "standard-notes"
+    name: Standard Notes
+    tagline: "Open-source, audited, end-to-end encrypted cross-platform note app built for 100-year longevity."
+    website_url: "https://standardnotes.com/"
+    repo_url: "https://github.com/standardnotes/app"
+    pricing_url: "https://standardnotes.com/plans"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: freemium_capped
+    license_type: open_source_osi
+    license_name: "AGPL-3.0"
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: e2ee_default
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_paid
+        note: "Free tier is plain text only; Markdown, rich-text, and spreadsheet editors require paid plans (or self-hosting)."
+        source_url: "https://standardnotes.com/plans"
+      code_blocks_syntax_highlighting:
+        status: native_paid
+        note: Code editor requires paid plan.
+        source_url: "https://standardnotes.com/plans"
+      bidirectional_links:
+        status: native_paid
+        note: Note linking available on paid plans.
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: "Encrypted local offline storage plus self-hostable sync server."
+        source_url: "https://standardnotes.com/help/self-hosting/getting-started"
+      cloud_storage:
+        status: native_free
+        note: "Unlimited plain-text notes free; encrypted file attachments require paid plan."
+        source_url: "https://standardnotes.com/plans"
+      cross_device_sync:
+        status: native_free
+        note: "Zero-knowledge E2EE sync across unlimited devices included free."
+        source_url: "https://standardnotes.com/plans"
+      collaboration:
+        status: none
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: "Open-source sync protocol and JSON backups; no public REST API for third-party automations."
+    migration:
+      import_formats:
+        - plain_text
+        - markdown
+        - evernote_enex
+        - json
+      export_formats:
+        - plain_text
+        - json
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-05"
+      commits_6m: 119
+      releases_6m: 30
+      trust_notes:
+        - date: "2024-04-10"
+          severity: info
+          summary: "Acquired by Proton in 2024; core plain-text app is free and AGPL-3.0 open source, while rich/Markdown/code editors require a paid subscription ($90+/yr)."
+          source_url: "https://standardnotes.com/plans"
   - slug: "super-productivity"
     name: Super Productivity
     tagline: "Open-source, offline-first personal task manager, time tracker, and daily planner."
@@ -2811,6 +3197,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: MIT
     platforms:
       - windows
       - macos
@@ -3174,6 +3561,7 @@ tools:
     tinkering_ceiling: 5
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "AGPL-3.0"
     platforms:
       - windows
       - macos
@@ -3368,6 +3756,7 @@ tools:
     tinkering_ceiling: 3
     pricing_model: free_oss
     license_type: open_source_osi
+    license_name: "GPL-3.0"
     platforms:
       - windows
       - macos

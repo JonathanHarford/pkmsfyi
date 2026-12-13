@@ -13,6 +13,7 @@
   "tinkering_ceiling": 5,
   "pricing_model": "free_oss",
   "license_type": "open_source_osi",
+  "license_name": "MIT",
   "platforms": [
     "windows",
     "macos",

@@ -1,0 +1,115 @@
+{
+  "slug": "apple-notes",
+  "name": "Apple Notes",
+  "tagline": "Fast, built-in notes app across Apple devices with instant capture, scanning, and iCloud sync.",
+  "website_url": "https://www.icloud.com/notes",
+  "primary_category": "minimal_editor",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 1,
+  "pricing_model": "freemium_generous",
+  "license_type": "proprietary",
+  "platforms": [
+    "macos",
+    "ios",
+    "web"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 5,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "limited_buggy",
+  "features": {
+    "plain_text_syntax": {
+      "status": "none",
+      "note": "Rich text editor; no native Markdown syntax (Markdown export only via third-party tools)."
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "limited_buggy",
+      "note": "Monospaced style only; no language syntax highlighting."
+    },
+    "bidirectional_links": {
+      "status": "limited_buggy",
+      "note": "Supports >> note links, but lacks an automatic backlinks panel."
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Inline Apple Pencil sketching and drawing canvas."
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local On My Mac/iPhone storage or synced via iCloud."
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "5 GB free iCloud storage; paid iCloud+ for larger attachments."
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Fast iCloud sync across Apple devices plus basic iCloud.com web access."
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Real-time shared notes and folders with other Apple Account users."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_free",
+      "note": "Apple Intelligence Writing Tools on supported Apple Silicon devices."
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "plugin_marketplace": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "Apple Shortcuts and AppleScript only; no cross-platform API."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "evernote_enex",
+      "html",
+      "plain_text",
+      "markdown"
+    ],
+    "export_formats": [
+      "pdf"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-01",
+    "trust_notes": [
+      {
+        "date": "2025-01-10",
+        "severity": "info",
+        "summary": "Apple ecosystem only (macOS/iOS/iPadOS + basic web); end-to-end encryption requires enabling iCloud Advanced Data Protection or locking individual notes.",
+        "source_url": "https://support.apple.com/en-us/102651"
+      }
+    ]
+  }
+}

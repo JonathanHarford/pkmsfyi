@@ -1,0 +1,123 @@
+{
+  "slug": "onenote",
+  "name": "Microsoft OneNote",
+  "tagline": "Freeform digital binder with stylus ink, nested sections, and deep Microsoft 365 integration.",
+  "website_url": "https://www.onenote.com/",
+  "pricing_url": "https://www.microsoft.com/en-us/microsoft-365/onenote/digital-note-taking-app",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "files_and_folders",
+    "spatial_canvas"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_generous",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "none",
+  "features": {
+    "plain_text_syntax": {
+      "status": "none",
+      "note": "Rich freeform WYSIWYG canvas; no native Markdown syntax or export."
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "none",
+      "note": "No built-in code block syntax highlighting without third-party add-ins."
+    },
+    "bidirectional_links": {
+      "status": "limited_buggy",
+      "note": "One-way page/paragraph links supported; no automatic backlinks panel."
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Freeform infinite page canvas with stylus drawing and handwriting OCR.",
+      "source_url": "https://www.onenote.com/"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "limited_buggy",
+      "note": "Offline cache works well; true local-only .one files are restricted to Windows desktop Office."
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "5 GB free on OneDrive; more storage via Microsoft 365.",
+      "source_url": "https://www.onenote.com/"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Free OneDrive sync across Windows, macOS, web, iOS, and Android."
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Shared notebooks with live multi-user sync via OneDrive."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Microsoft 365 Copilot integration requires paid Copilot license."
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "note": "Available via Microsoft 365 Copilot."
+    },
+    "plugin_marketplace": {
+      "status": "limited_buggy",
+      "note": "Legacy Windows COM add-ins (e.g. Onetastic); no cross-platform plugin marketplace."
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Microsoft Graph OneNote REST API.",
+      "source_url": "https://learn.microsoft.com/en-us/graph/integrate-with-onenote"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "onenote_pkg"
+    ],
+    "export_formats": [
+      "pdf",
+      "docx",
+      "onenote_pkg"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-15",
+    "trust_notes": [
+      {
+        "date": "2025-01-10",
+        "severity": "info",
+        "summary": "Proprietary OneDrive sync format with no native Markdown export makes bulk migration away from OneNote difficult.",
+        "source_url": "https://www.onenote.com/"
+      }
+    ]
+  }
+}

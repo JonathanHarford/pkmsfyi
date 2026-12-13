@@ -14,6 +14,7 @@
   "tinkering_ceiling": 3,
   "pricing_model": "freemium_capped",
   "license_type": "source_available",
+  "license_name": "BSL-1.1",
   "platforms": [
     "web"
   ],
@@ -113,7 +114,7 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-11-15",
     "commits_90d": 210,
-    "commits_6m": 1824,
+    "commits_6m": 1825,
     "releases_6m": 8,
     "trust_notes": [
       {

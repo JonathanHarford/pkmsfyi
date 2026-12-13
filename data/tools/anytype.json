@@ -15,6 +15,7 @@
   "tinkering_ceiling": 3,
   "pricing_model": "freemium_generous",
   "license_type": "source_available",
+  "license_name": "ASAL-1.0",
   "platforms": [
     "windows",
     "macos",

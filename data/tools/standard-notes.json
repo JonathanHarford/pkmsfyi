@@ -1,0 +1,126 @@
+{
+  "slug": "standard-notes",
+  "name": "Standard Notes",
+  "tagline": "Open-source, audited, end-to-end encrypted cross-platform note app built for 100-year longevity.",
+  "website_url": "https://standardnotes.com/",
+  "repo_url": "https://github.com/standardnotes/app",
+  "pricing_url": "https://standardnotes.com/plans",
+  "primary_category": "minimal_editor",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_capped",
+  "license_type": "open_source_osi",
+  "license_name": "AGPL-3.0",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "e2ee_default",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_paid",
+      "note": "Free tier is plain text only; Markdown, rich-text, and spreadsheet editors require paid plans (or self-hosting).",
+      "source_url": "https://standardnotes.com/plans"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_paid",
+      "note": "Code editor requires paid plan.",
+      "source_url": "https://standardnotes.com/plans"
+    },
+    "bidirectional_links": {
+      "status": "native_paid",
+      "note": "Note linking available on paid plans."
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Encrypted local offline storage plus self-hostable sync server.",
+      "source_url": "https://standardnotes.com/help/self-hosting/getting-started"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Unlimited plain-text notes free; encrypted file attachments require paid plan.",
+      "source_url": "https://standardnotes.com/plans"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Zero-knowledge E2EE sync across unlimited devices included free.",
+      "source_url": "https://standardnotes.com/plans"
+    },
+    "collaboration": {
+      "status": "none"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "plugin_marketplace": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "Open-source sync protocol and JSON backups; no public REST API for third-party automations."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "plain_text",
+      "markdown",
+      "evernote_enex",
+      "json"
+    ],
+    "export_formats": [
+      "plain_text",
+      "json"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-05",
+    "trust_notes": [
+      {
+        "date": "2024-04-10",
+        "severity": "info",
+        "summary": "Acquired by Proton in 2024; core plain-text app is free and AGPL-3.0 open source, while rich/Markdown/code editors require a paid subscription ($90+/yr).",
+        "source_url": "https://standardnotes.com/plans"
+      }
+    ],
+    "commits_6m": 119,
+    "releases_6m": 30
+  }
+}
