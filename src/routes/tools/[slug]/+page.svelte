@@ -1,6 +1,8 @@
 <script lang="ts">
+	import CriterionIcon from '$lib/components/CriterionIcon.svelte';
 	import HealthBadge from '$lib/components/HealthBadge.svelte';
 	import SupportBadge from '$lib/components/SupportBadge.svelte';
+	import ToolIcon from '$lib/components/ToolIcon.svelte';
 	import { buildFlagIssueUrl } from '$lib/data/tools';
 	import { isSelfHostable } from '$lib/engine/scoring';
 	import {
@@ -50,6 +52,7 @@
 	<header class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-6">
 		<div class="max-w-2xl space-y-2">
 			<div class="flex flex-wrap items-center gap-3">
+				<ToolIcon slug={tool.slug} name={tool.name} size="lg" />
 				<h1 class="text-3xl font-semibold tracking-tight">{tool.name}</h1>
 				<HealthBadge status={tool.health.maintenance_status} />
 			</div>
@@ -213,22 +216,25 @@
 						{#each featuresInGroup(group) as key}
 							{@const entry = tool.features[key]}
 							<div class="flex items-start justify-between gap-4 px-4 py-3">
-								<dt class="text-sm font-medium">
-									{FEATURE_LABELS[key].label}
-									<a
-										href={buildFlagIssueUrl({
-											slug: tool.slug,
-											toolName: tool.name,
-											field: `features.${key}`,
-											currentValue: SUPPORT_LEVEL_META[entry.status].label
-										})}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="ml-1.5 text-[11px] font-normal text-[var(--fg-subtle)] opacity-60 hover:opacity-100 hover:underline"
-										title="Flag outdated info for this field"
-									>
-										flag
-									</a>
+								<dt class="flex items-start gap-2.5 text-sm font-medium">
+									<CriterionIcon name={key} class="mt-0.5 h-4 w-4 shrink-0 text-[var(--fg-muted)]" />
+									<span>
+										{FEATURE_LABELS[key].label}
+										<a
+											href={buildFlagIssueUrl({
+												slug: tool.slug,
+												toolName: tool.name,
+												field: `features.${key}`,
+												currentValue: SUPPORT_LEVEL_META[entry.status].label
+											})}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="ml-1.5 text-[11px] font-normal text-[var(--fg-subtle)] opacity-60 hover:opacity-100 hover:underline"
+											title="Flag outdated info for this field"
+										>
+											flag
+										</a>
+									</span>
 								</dt>
 								<dd class="max-w-[55%] text-right">
 									<SupportBadge status={entry.status} note={entry.note} sourceUrl={entry.source_url} />

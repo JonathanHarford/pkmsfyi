@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import CriterionIcon from '$lib/components/CriterionIcon.svelte';
 	import TriStateToggle from '$lib/components/TriStateToggle.svelte';
 	import { ALL_TOOLS } from '$lib/data/tools';
 	import {
@@ -95,15 +96,8 @@
 	<!-- Editorial Hero -->
 	<section class="space-y-2.5">
 		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
-			Find a PKM tool by hard requirements.
+			Find your perfect <br />Personal Knowledge Management System.
 		</h1>
-		<p class="text-base leading-relaxed text-[var(--fg-muted)]">
-			Go straight down the list. Mark each item as
-			<strong class="font-semibold text-[var(--accent)]">Must Have</strong>
-			(filters out tools that lack it) or
-			<strong class="font-semibold text-[var(--fg)]">Nice to Have</strong>
-			(ranks higher without eliminating). Leave everything else as Don't Care.
-		</p>
 	</section>
 
 	<!-- Sticky Action & Pool Bar -->
@@ -176,7 +170,12 @@
 		</div>
 		{#each ALL_PLATFORMS as p}
 			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
-				<span class="text-sm font-medium">{PLATFORM_LABELS[p]}</span>
+				<div class="flex items-center gap-3">
+					<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-subtle)]">
+						<CriterionIcon name={p} class="h-4 w-4 text-[var(--fg-muted)]" />
+					</span>
+					<span class="text-sm font-medium">{PLATFORM_LABELS[p]}</span>
+				</div>
 				<TriStateToggle
 					value={quiz.platforms[p]}
 					label={`${PLATFORM_LABELS[p]} priority`}
@@ -194,9 +193,14 @@
 		{#each CORE_CRITERION_KEYS as key}
 			{@const meta = CORE_CRITERIA_META[key]}
 			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
-				<div>
-					<div class="text-sm font-medium">{meta.label}</div>
-					<div class="text-xs text-[var(--fg-muted)]">{meta.hint}</div>
+				<div class="flex items-start gap-3">
+					<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-subtle)]">
+						<CriterionIcon name={key} class="h-4 w-4 text-[var(--fg-muted)]" />
+					</span>
+					<div class="max-w-lg">
+						<div class="text-sm font-medium">{meta.label}</div>
+						<div class="text-xs text-[var(--fg-muted)]">{meta.hint}</div>
+					</div>
 				</div>
 				<TriStateToggle
 					value={quiz.core[key]}
@@ -216,9 +220,14 @@
 			{#each featuresInGroup(group) as key}
 				{@const feat = FEATURE_LABELS[key]}
 				<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
-					<div class="max-w-lg">
-						<div class="text-sm font-medium">{feat.label}</div>
-						<div class="text-xs text-[var(--fg-muted)]">{feat.description}</div>
+					<div class="flex items-start gap-3">
+						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-subtle)]">
+							<CriterionIcon name={key} class="h-4 w-4 text-[var(--fg-muted)]" />
+						</span>
+						<div class="max-w-lg">
+							<div class="text-sm font-medium">{feat.label}</div>
+							<div class="text-xs text-[var(--fg-muted)]">{feat.description}</div>
+						</div>
 					</div>
 					<TriStateToggle
 						value={quiz.features[key] ?? 'dc'}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import HealthBadge from '$lib/components/HealthBadge.svelte';
 	import SupportBadge from '$lib/components/SupportBadge.svelte';
+	import ToolIcon from '$lib/components/ToolIcon.svelte';
 	import {
 		getActivityRank,
 		isSelfHostable,
@@ -430,29 +431,34 @@
 							{/if}
 
 							<td class="px-3 py-3">
-								<div class="flex flex-col gap-0.5">
-									<div class="flex items-center gap-2">
-										<a
-											href={`/tools/${tool.slug}`}
-											class="text-sm font-semibold text-[var(--fg)] hover:text-[var(--accent)] hover:underline"
-										>
-											{tool.name}
-										</a>
-										<a
-											href={tool.website_url}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="text-[11px] text-[var(--fg-subtle)] hover:text-[var(--fg)]"
-											title={`Visit ${tool.name} website`}
-										>
-											↗
-										</a>
+								<div class="flex items-start gap-2.5">
+									<div class="mt-0.5">
+										<ToolIcon slug={tool.slug} name={tool.name} size="md" />
 									</div>
-									<p class="line-clamp-1 max-w-xs text-[11px] text-[var(--fg-muted)]">
-										{tool.tagline}
-									</p>
-									<div class="text-[10px] text-[var(--fg-subtle)]">
-										{tool.platforms.map((p) => PLATFORM_LABELS[p]).join(' · ')}
+									<div class="flex flex-col gap-0.5">
+										<div class="flex items-center gap-2">
+											<a
+												href={`/tools/${tool.slug}`}
+												class="text-sm font-semibold text-[var(--fg)] hover:text-[var(--accent)] hover:underline"
+											>
+												{tool.name}
+											</a>
+											<a
+												href={tool.website_url}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="text-[11px] text-[var(--fg-subtle)] hover:text-[var(--fg)]"
+												title={`Visit ${tool.name} website`}
+											>
+												↗
+											</a>
+										</div>
+										<p class="line-clamp-1 max-w-xs text-[11px] text-[var(--fg-muted)]">
+											{tool.tagline}
+										</p>
+										<div class="text-[10px] text-[var(--fg-subtle)]">
+											{tool.platforms.map((p) => PLATFORM_LABELS[p]).join(' · ')}
+										</div>
 									</div>
 								</div>
 							</td>

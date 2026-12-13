@@ -3,8 +3,10 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import CriterionIcon from '$lib/components/CriterionIcon.svelte';
 	import HealthBadge from '$lib/components/HealthBadge.svelte';
 	import SupportBadge from '$lib/components/SupportBadge.svelte';
+	import ToolIcon from '$lib/components/ToolIcon.svelte';
 	import { ALL_TOOLS, getToolBySlug } from '$lib/data/tools';
 	import { isSelfHostable } from '$lib/engine/scoring';
 	import {
@@ -213,15 +215,20 @@
 						{#each tools as tool}
 							<th class="px-4 py-4 align-top">
 								<div class="flex items-start justify-between gap-2">
-									<div>
-										<a
-											href={`/tools/${tool.slug}`}
-											class="text-base font-semibold text-[var(--fg)] hover:text-[var(--accent)] hover:underline"
-										>
-											{tool.name}
-										</a>
-										<div class="mt-1">
-											<HealthBadge status={tool.health.maintenance_status} />
+									<div class="flex items-start gap-2.5">
+										<div class="mt-0.5">
+											<ToolIcon slug={tool.slug} name={tool.name} size="md" />
+										</div>
+										<div>
+											<a
+												href={`/tools/${tool.slug}`}
+												class="text-base font-semibold text-[var(--fg)] hover:text-[var(--accent)] hover:underline"
+											>
+												{tool.name}
+											</a>
+											<div class="mt-1">
+												<HealthBadge status={tool.health.maintenance_status} />
+											</div>
 										</div>
 									</div>
 									<button
@@ -269,7 +276,10 @@
 					{#each visibleFeatureKeys as key}
 						<tr class="hover:bg-[var(--surface-hover)]/60">
 							<th scope="row" class="px-4 py-3 align-top font-medium text-[var(--fg-muted)]">
-								{FEATURE_LABELS[key].label}
+								<span class="inline-flex items-center gap-2">
+									<CriterionIcon name={key} class="h-3.5 w-3.5 shrink-0 text-[var(--fg-subtle)]" />
+									{FEATURE_LABELS[key].label}
+								</span>
 							</th>
 							{#each tools as tool}
 								{@const entry = tool.features[key]}

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import ToolIcon from '$lib/components/ToolIcon.svelte';
 	import { getToolBySlug } from '$lib/data/tools';
 	import { compareStore, MAX_COMPARE_TOOLS } from '$lib/stores/compare.svelte';
 
@@ -25,6 +26,7 @@
 						<span
 							class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium"
 						>
+							<ToolIcon slug={tool.slug} name={tool.name} size="sm" />
 							{tool.name}
 							<button
 								type="button"
