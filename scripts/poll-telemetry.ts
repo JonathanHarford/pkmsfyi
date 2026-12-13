@@ -1,0 +1,239 @@
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+	deriveMaintenanceStatus,
+	hashPricingHtml,
+	parseLatestRssDate,
+	parseRepoUrl
+} from '../src/lib/automation/telemetry.ts';
+import { PKMToolSchema, type PKMTool } from '../src/lib/schema/tool.ts';
+
+interface TelemetryReport {
+	runDate: string;
+	updatedTools: string[];
+	abandonedAlerts: Array<{ slug: string; name: string; reason: string; url?: string }>;
+	pricingAlerts: Array<{ slug: string; name: string; pricing_url: string }>;
+	errors: Array<{ slug: string; step: string; message: string }>;
+}
+
+const toolsDir = join(process.cwd(), 'data', 'tools');
+const pricingHashesPath = join(process.cwd(), 'data', '.pricing-hashes.json');
+const reportArgIdx = process.argv.indexOf('--report');
+const reportOutPath = reportArgIdx !== -1 ? process.argv[reportArgIdx + 1] : null;
+const dryRun = process.argv.includes('--dry-run');
+
+const githubHeaders: Record<string, string> = {
+	Accept: 'application/vnd.github+json',
+	'User-Agent': 'pkmsfyi-telemetry-bot'
+};
+if (process.env.GITHUB_TOKEN) {
+	githubHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+}
+
+async function fetchJson(url: string, headers: Record<string, string> = {}): Promise<any> {
+	const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+	if (!res.ok) throw new Error(`HTTP ${res.status}`);
+	return res.json();
+}
+
+async function pollGitHub(owner: string, repo: string) {
+	const repoData = await fetchJson(`https://api.github.com/repos/${owner}/${repo}`, githubHeaders);
+	const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+
+	let lastReleaseDate: string | undefined;
+	try {
+		const rel = await fetchJson(
+			`https://api.github.com/repos/${owner}/${repo}/releases/latest`,
+			githubHeaders
+		);
+		if (rel?.published_at) lastReleaseDate = String(rel.published_at).slice(0, 10);
+	} catch {
+		// Some repos use tags instead of GitHub Releases
+	}
+
+	let commits90d: number | undefined;
+	try {
+		const commits = await fetchJson(
+			`https://api.github.com/repos/${owner}/${repo}/commits?since=${encodeURIComponent(since)}&per_page=100`,
+			githubHeaders
+		);
+		if (Array.isArray(commits)) commits90d = commits.length;
+	} catch {
+		// Ignore commit count failure
+	}
+
+	const pushedDate = repoData?.pushed_at ? String(repoData.pushed_at).slice(0, 10) : undefined;
+	return {
+		archived: Boolean(repoData?.archived),
+		lastReleaseDate: lastReleaseDate ?? pushedDate,
+		lastActivityIso: pushedDate ?? lastReleaseDate,
+		commits90d
+	};
+}
+
+async function pollGitLab(host: string, projectPath: string) {
+	const encoded = encodeURIComponent(projectPath);
+	const project = await fetchJson(`${host}/api/v4/projects/${encoded}`, {
+		'User-Agent': 'pkmsfyi-telemetry-bot'
+	});
+	const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+
+	let commits90d: number | undefined;
+	try {
+		const commits = await fetchJson(
+			`${host}/api/v4/projects/${encoded}/repository/commits?since=${encodeURIComponent(since)}&per_page=100`,
+			{ 'User-Agent': 'pkmsfyi-telemetry-bot' }
+		);
+		if (Array.isArray(commits)) commits90d = commits.length;
+	} catch {
+		// Ignore
+	}
+
+	const lastActivity = project?.last_activity_at
+		? String(project.last_activity_at).slice(0, 10)
+		: undefined;
+	return {
+		archived: Boolean(project?.archived),
+		lastReleaseDate: lastActivity,
+		lastActivityIso: lastActivity,
+		commits90d
+	};
+}
+
+const existingHashes: Record<string, string> = existsSync(pricingHashesPath)
+	? JSON.parse(readFileSync(pricingHashesPath, 'utf-8'))
+	: {};
+const nextHashes: Record<string, string> = { ...existingHashes };
+
+const report: TelemetryReport = {
+	runDate: new Date().toISOString().slice(0, 10),
+	updatedTools: [],
+	abandonedAlerts: [],
+	pricingAlerts: [],
+	errors: []
+};
+
+const files = readdirSync(toolsDir)
+	.filter((f) => f.endsWith('.json'))
+	.sort();
+
+for (const file of files) {
+	const fullPath = join(toolsDir, file);
+	const tool = PKMToolSchema.parse(JSON.parse(readFileSync(fullPath, 'utf-8'))) as PKMTool;
+	const beforeJson = JSON.stringify(tool);
+
+	// 1. Open-source repository polling
+	if (tool.repo_url) {
+		const parsed = parseRepoUrl(tool.repo_url);
+		if (parsed) {
+			try {
+				const stats =
+					parsed.provider === 'github'
+						? await pollGitHub(parsed.owner, parsed.repo)
+						: await pollGitLab(parsed.host, parsed.projectPath);
+
+				if (stats.lastReleaseDate) {
+					tool.health.last_release_date = stats.lastReleaseDate;
+				}
+				if (stats.commits90d !== undefined) {
+					tool.health.commits_90d = stats.commits90d;
+				}
+
+				const prevStatus = tool.health.maintenance_status;
+				const nextStatus = deriveMaintenanceStatus({
+					currentStatus: prevStatus,
+					archived: stats.archived,
+					lastActivityIso: stats.lastActivityIso
+				});
+				tool.health.maintenance_status = nextStatus;
+
+				if (nextStatus === 'abandoned' && prevStatus !== 'abandoned') {
+					report.abandonedAlerts.push({
+						slug: tool.slug,
+						name: tool.name,
+						reason: stats.archived
+							? 'Repository is archived'
+							: `No activity since ${stats.lastActivityIso ?? 'unknown'}`,
+						url: tool.repo_url
+					});
+				}
+			} catch (err) {
+				report.errors.push({
+					slug: tool.slug,
+					step: 'repo_poll',
+					message: (err as Error).message
+				});
+			}
+		}
+	}
+
+	// 2. Closed-source changelog RSS polling
+	if (tool.changelog_rss) {
+		try {
+			const res = await fetch(tool.changelog_rss, {
+				headers: { 'User-Agent': 'pkmsfyi-telemetry-bot' },
+				signal: AbortSignal.timeout(15000)
+			});
+			if (!res.ok) throw new Error(`HTTP ${res.status}`);
+			const xml = await res.text();
+			const latest = parseLatestRssDate(xml);
+			if (latest && (!tool.health.last_release_date || latest > tool.health.last_release_date)) {
+				tool.health.last_release_date = latest;
+			}
+		} catch (err) {
+			report.errors.push({
+				slug: tool.slug,
+				step: 'changelog_rss',
+				message: (err as Error).message
+			});
+		}
+	}
+
+	// 3. Pricing page normalized hash watcher
+	if (tool.pricing_url) {
+		try {
+			const res = await fetch(tool.pricing_url, {
+				headers: { 'User-Agent': 'pkmsfyi-telemetry-bot' },
+				signal: AbortSignal.timeout(15000)
+			});
+			if (!res.ok) throw new Error(`HTTP ${res.status}`);
+			const html = await res.text();
+			const hash = hashPricingHtml(html);
+			const prevHash = existingHashes[tool.slug];
+			if (prevHash && prevHash !== hash) {
+				report.pricingAlerts.push({
+					slug: tool.slug,
+					name: tool.name,
+					pricing_url: tool.pricing_url
+				});
+			}
+			nextHashes[tool.slug] = hash;
+		} catch (err) {
+			report.errors.push({
+				slug: tool.slug,
+				step: 'pricing_watch',
+				message: (err as Error).message
+			});
+		}
+	}
+
+	if (JSON.stringify(tool) !== beforeJson) {
+		PKMToolSchema.parse(tool);
+		if (!dryRun) {
+			writeFileSync(fullPath, JSON.stringify(tool, null, 2) + '\n');
+		}
+		report.updatedTools.push(tool.slug);
+	}
+}
+
+if (!dryRun && JSON.stringify(nextHashes) !== JSON.stringify(existingHashes)) {
+	writeFileSync(pricingHashesPath, JSON.stringify(nextHashes, null, 2) + '\n');
+}
+
+if (reportOutPath) {
+	writeFileSync(reportOutPath, JSON.stringify(report, null, 2) + '\n');
+}
+
+console.log(
+	`Telemetry complete: ${report.updatedTools.length} updated, ${report.abandonedAlerts.length} abandoned alerts, ${report.pricingAlerts.length} pricing alerts, ${report.errors.length} errors.`
+);

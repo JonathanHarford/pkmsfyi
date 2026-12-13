@@ -1,0 +1,7 @@
+{
+  "$comment": "Repositories (owner/repo) explicitly excluded from the weekly PKM discovery radar.",
+  "ignored_repos": [
+    "awesome-selfhosted/awesome-selfhosted",
+    "kasperisager/awesome-pkm"
+  ]
+}

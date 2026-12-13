@@ -1,0 +1,42 @@
+name: Weekly PKM Discovery Radar
+
+on:
+  schedule:
+    - cron: '0 7 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run PKM discovery radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run discover:tools -- --out discovery-digest.md
+
+      - name: Publish weekly discovery digest issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if grep -q "No new PKM candidates" discovery-digest.md; then
+            echo "No new candidates; skipping issue creation."
+            exit 0
+          fi
+          DATE=$(date -u +%Y-%m-%d)
+          gh issue create \
+            --title "[Discovery] New PKM candidates (${DATE})" \
+            --body-file discovery-digest.md

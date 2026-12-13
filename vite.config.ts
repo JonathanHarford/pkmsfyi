@@ -8,7 +8,7 @@ export default defineConfig({
 		include: ['src/**/*.{test,spec}.{js,ts}'],
 		coverage: {
 			provider: 'v8',
-			include: ['src/lib/schema/**', 'src/lib/engine/**'],
+			include: ['src/lib/schema/**', 'src/lib/engine/**', 'src/lib/automation/**'],
 			reporter: ['text', 'html']
 		}
 	}

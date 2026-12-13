@@ -23,3 +23,7 @@ export function buildFlagIssueUrl(params: {
 	if (params.currentValue) url.searchParams.set('current_value', params.currentValue);
 	return url.toString();
 }
+
+export function buildSuggestToolUrl(): string {
+	return `${GITHUB_REPO_URL}/issues/new?template=suggest-tool.yml`;
+}

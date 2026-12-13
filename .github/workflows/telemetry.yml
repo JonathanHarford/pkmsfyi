@@ -1,0 +1,77 @@
+name: Weekly Telemetry Pipeline
+
+on:
+  schedule:
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Poll repo telemetry, RSS changelogs, and pricing hashes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run poll:telemetry -- --report telemetry-report.json
+
+      - name: Validate updated tool schemas
+        run: npm run validate:data
+
+      - name: Open PR if telemetry changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            DATE=$(date -u +%Y-%m-%d)
+            BRANCH="bot/telemetry-${DATE}"
+            git config user.name "pkmsfyi-bot"
+            git config user.email "bot@pkms.fyi"
+            git checkout -b "${BRANCH}"
+            git add data/
+            git commit -m "chore(telemetry): weekly automated update (${DATE})"
+            git push -u origin "${BRANCH}" --force
+            gh pr create \
+              --title "Weekly telemetry update (${DATE})" \
+              --body "Automated weekly telemetry refresh from GitHub/GitLab APIs, changelog RSS feeds, and pricing page hashes." \
+              --base main \
+              --head "${BRANCH}" || true
+          fi
+
+      - name: Open audit issues for pricing or abandoned alerts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+            const report = JSON.parse(fs.readFileSync("telemetry-report.json", "utf8"));
+            for (const p of report.pricingAlerts) {
+              execFileSync("gh", [
+                "issue", "create",
+                "--title", `[Pricing Audit] ${p.name} pricing page changed`,
+                "--body", `Normalized content hash changed for **${p.name}** (\`${p.slug}\`).\n\nPlease review ${p.pricing_url} and update \`data/tools/${p.slug}.json\` if tiers or free features changed.`
+              ], { stdio: "inherit" });
+            }
+            for (const a of report.abandonedAlerts) {
+              execFileSync("gh", [
+                "issue", "create",
+                "--title", `[Health Review] ${a.name} flagged as abandoned`,
+                "--body", `Automated telemetry flagged **${a.name}** (\`${a.slug}\`) as \`abandoned\`.\n\nReason: ${a.reason}\nSource: ${a.url ?? "N/A"}`
+              ], { stdio: "inherit" });
+            }
+          '

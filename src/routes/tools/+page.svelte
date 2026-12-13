@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ToolDataTable from '$lib/components/ToolDataTable.svelte';
-	import { ALL_TOOLS } from '$lib/data/tools';
+	import { ALL_TOOLS, buildSuggestToolUrl } from '$lib/data/tools';
 	import { MAX_COMPARE_TOOLS } from '$lib/stores/compare.svelte';
 
 	const rows = ALL_TOOLS.map((tool) => ({ tool }));
@@ -19,6 +19,14 @@
 				{MAX_COMPARE_TOOLS} tools to compare side-by-side, or expand any row for audited notes.
 			</p>
 		</div>
+		<a
+			href={buildSuggestToolUrl()}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium hover:bg-[var(--surface-hover)]"
+		>
+			+ Suggest a tool ↗
+		</a>
 	</div>
 
 	<ToolDataTable {rows} showMatch={false} />

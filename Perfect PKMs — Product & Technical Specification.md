@@ -14,7 +14,7 @@
 
 The application uses a static-first, Git-backed architecture to keep hosting at \$0/month (excluding the domain) while supporting instant client-side filtering and scoring.
 
-* **Frontend:** Static-generated TypeScript web app (SvelteKit with adapter-static or Astro), styled with Tailwind CSS.  
+* **Frontend:** Static-generated TypeScript web app (SvelteKit with `adapter-static`), styled with Tailwind CSS, crisp light-only editorial theme with self-hosted fonts and self-hosted app/feature icons.  
 * **Data Store:** One structured JSON or YAML file per tool stored in `/data/tools/<slug>.json`, validated against a strict Zod schema during CI and build time. At build time, all tool files compile into a single minified JSON bundle (\~100–300 KB gzipped for 200+ tools) loaded by the client.  
 * **Scoring & Filtering Engine:** Pure TypeScript module running entirely in the browser. Quiz state and filter selections serialize directly into URL query parameters for bookmarking and sharing without a backend database.  
 * **Hosting & CDN:** Cloudflare Pages (unlimited static bandwidth, automatic preview deployments on pull requests).  
@@ -137,67 +137,49 @@ export interface PKMTool {
 
 # **4\. Core Features & User Flows**
 
-## **4.1 Two-Stage Recommendation Quiz**
+## **4.1 Unified Finder Checklist (Don't Care / Nice to Have / Must Have)**
 
-### **Stage 1: Hard Dealbreakers (Binary Filters)**
+Rather than splitting the quiz into jargon-heavy workflow questions, every requirement—platforms, ownership, cost, development activity, and granular features—uses a single continuous vertical list of explicit **Don't Care / Nice to Have / Must Have** selectors separated by clear section headers:
 
-Presented first to eliminate incompatible tools before scoring begins. Every active constraint removes non-matching tools from the candidate pool:
+* **Platforms:** macOS, Windows, Linux, Web, iOS, Android.  
+* **Ownership, Cost & Development Activity:** In active development (defaults to Nice to Have), Works offline, Can be self-hosted, Open source (OSI), Subscription-free, End-to-end encrypted (E2EE), Plain-text / Markdown export.  
+* **Granular Features (grouped by Authoring, Views, Storage & Sync, Collaboration & AI):** Each row includes an icon and a one-line plain-English description clarifying distinctions (e.g., Hosted cloud storage vs. Cross-device sync; Collaboration & sharing covering both real-time and async with explicit tool-level caveats).
 
-* **Required Platforms:** Multi-select (e.g., selecting Android immediately drops Apple-only tools).  
-* **Budget Ceiling:** Free only, one-time purchase allowed, or subscription allowed.  
-* **Privacy & Ownership:** Require local storage, require true E2EE, or require an OSI-approved open-source license.  
-* **Offline Access:** Require offline-first operation.  
-* **Health Floor:** Exclude abandoned tools (checked by default).
+### **Filtering & Scoring Algorithm**
 
-**Edge Case:** If hard filters reduce the candidate pool to zero, the UI displays which single constraint eliminated the most tools and offers one-click relaxation.
+* **Must Have:** Eliminates tools that lack the requirement (weight 3× in Match Score for partial/caveat nuances like plugin or paid add-ons; if Subscription-free is also Must Have, paid-only add-ons are eliminated/zeroed).  
+* **Nice to Have:** Never eliminates tools; contributes weight 1× to Match Score and surfaces explicit caveats when missing or partial.  
+* **Don't Care:** Ignored (weight 0).
 
-### **Stage 2: Workflow & Preference Questions (Weighted Scoring)**
+**Edge Case:** If Must Have selections reduce the candidate pool to zero, the UI surfaces one-click relaxation buttons ("Downgrade X to Nice to Have (+N tools)") ranked by how many candidates each unlocks.
 
-8–12 behavioral questions that map user habits to schema attributes without forcing beginners to know PKM jargon:
-
-* **Structure preference:** Documents/folders vs. nested bullets vs. structured tables/objects vs. visual spatial boards.  
-* **Tinkering tolerance:** "Works out of the box" vs. "Happy to install plugins and configure."  
-* **Upkeep style:** Manual filing/linking vs. automated capture and AI retrieval.  
-* **Views needed:** Multi-select importance (None / Nice to have / Must have) for Kanban, Calendar, Canvas, Graph, and Code blocks.  
-* **Collaboration scope:** Strictly solo vs. occasional sharing vs. real-time team editing.  
-* **Ecosystem & AI:** Interest in local/cloud AI Q\&A, voice/meeting capture, or external API/MCP tooling.
-
-### **Scoring Algorithm**
-
-Each preference question outputs a list of `(feature_or_attribute, weight)` pairs where weight is 1 (nice to have) or 3 (high priority).  
 For feature entries, support levels map to a multiplier:
 
-| Support Level | Default Multiplier | Multiplier if User Chose "No Tinkering" | Multiplier if User Chose "Free Only" |
-| :---- | :---- | :---- | :---- |
-| `native_free` | 1.00 | 1.00 | 1.00 |
-| `native_paid` | 0.75 | 0.75 | 0.00 |
-| `plugin` | 0.65 | 0.25 | 0.65 |
-| `self_hosted_only` | 0.50 | 0.10 | 0.50 |
-| `limited_buggy` | 0.25 | 0.15 | 0.25 |
-| `none` | 0.00 | 0.00 | 0.00 |
+| Support Level | Default Multiplier | Multiplier if Subscription-Free is Must Have |
+| :---- | :---- | :---- |
+| `native_free` | 1.00 | 1.00 |
+| `native_paid` | 0.75 | 0.00 |
+| `plugin` | 0.65 | 0.65 |
+| `self_hosted_only` | 0.50 | 0.50 |
+| `limited_buggy` | 0.25 | 0.25 |
+| `none` | 0.00 | 0.00 |
 
 **Formula:** `Match Score = (Sum of (weight_i * multiplier_i) / Sum of weight_i) * 100`  
-**Health Penalty:** Tools flagged as `slowing` receive a \-5% tie-breaking penalty; `maintenance_mode` receives \-15%.
+**Activity Penalty:** Unless "In active development" is set to Don't Care, tools flagged as `slowing` receive a −5% penalty, `maintenance_mode` receives −15%, and `abandoned` receives −30%.
 
-### **Optional 2-Tool Stack Recommender**
+## **4.2 Results & Directory Datatables**
 
-When a user's high-priority answers create structural conflict (e.g., high weight on both Gantt/Calendar task scheduling and Local-first networked graph), the engine offers a toggle: "Show best 2-tool stacks." It pairs the top-scoring tool from `task_manager` with the top-scoring tool from `pkm_networked` that share compatible platforms and export/integration paths.
+Both **Quiz Results (`/results`)** and the **Directory (`/tools`)** render a shared, high-density sortable/filterable datatable (not cards):
 
-## **4.2 Results & Explainability View**
+1. **Columns:** Compare checkbox, Match % (on Results), Tool (self-hosted icon, tagline, platforms), Activity (status badge, last release date, 90d commits), Pricing, License, Offline, Self-Host, dynamic Feature columns, Lock-in Risk, and an expandable `+` drawer.  
+2. **Expandable Row Drawer:** Reveals "Why It Fits", explicit caveats with primary `source_url` links, warning-level `trust_notes`, and links to the tool's full profile (`/tools/<slug>`) and website.  
+3. **Inline Filtering & Sorting:** Instant keyword search, Activity/Platform/Pricing/License dropdowns, Offline/Self-Host toggles, and clickable sort headers.  
+4. **URL State Sharing:** Quiz selections encode compactly into `/results?pmh=...&cmh=...&fmh=...&fnth=...` for bookmarking and sharing.
 
-Each recommended tool card renders:
+## **4.3 Tool Profiles & Side-by-Side Diff Comparison**
 
-1. **Match Percentage & Health Badge** (e.g., 88% Match · Active · Verified Dec 2026).  
-2. **Why It Fits:** Top 3 highest-weighted attributes that scored 1.0.  
-3. **Explicit Caveats:** Any user-weighted feature that scored below 1.0 (e.g., "Cross-device sync is a paid add-on; Kanban requires a community plugin"), plus any warning-level `trust_notes`.  
-4. **Action Bar:** "Add to Compare" checkbox, external website link, and link to the tool's full profile page.
-
-Quiz answers encode into the URL (e.g., `/results?p=win,and&b=free&w=...`) so users can share or revisit their exact recommendation state.
-
-## **4.3 Directory & Side-by-Side Diff Comparison**
-
-* **Directory View (/tools):** Full searchable table and card grid with faceted filters for every schema field, sortable by Name, Learning Curve, Last Release Date, or Lock-in Risk.  
-* **Compare View (/compare?tools=obsidian,logseq,anytype):** Side-by-side matrix supporting 2–4 tools. Includes a "Show differences only" toggle that hides identical rows so users can focus strictly on trade-offs.
+* **Tool Profile (`/tools/<slug>`):** Prerendered page showing self-hosted app icon, audited trust notes, quick facts, grouped feature matrix with icons and per-field "Flag outdated info" links, and migration summary.  
+* **Compare View (`/compare?tools=obsidian,logseq,anytype`):** Side-by-side matrix supporting 2–4 tools with a "Show differences only" toggle that hides identical rows so users focus strictly on trade-offs.
 
 ## **4.4 Migration Matrix (/migrate)**
 
@@ -217,11 +199,19 @@ A scheduled workflow runs every Sunday (`0 6 * * 0`) and executes three scripts:
 2. **Changelog & Pricing Watcher (Closed Source):** Fetches `changelog_rss` for the latest publication date. Computes a normalized text hash of `pricing_url` (stripping dynamic timestamps/nonces); if the hash changes, opens a GitHub Issue tagging the tool for manual pricing audit.  
 3. **PR Generation:** If telemetry fields changed, the Action commits updates to a branch (`bot/telemetry-YYYY-MM-DD`) and opens a single pull request. Merging triggers a Cloudflare Pages rebuild.
 
+## **Weekly Discovery Radar (GitHub Actions)**
+
+A scheduled workflow runs every Sunday (`0 7 * * 0`) to surface emerging PKM software without auto-publishing unverified entries:
+
+1. **GitHub Topic & Traction Scan (`scripts/discover-tools.ts`):** Searches GitHub repositories tagged `pkm`, `note-taking`, `knowledge-base`, `second-brain`, and `local-first` meeting minimum star/activity thresholds.  
+2. **Deduplication:** Filters out tools already present in `/data/tools/*.json` (by repo URL or domain) as well as explicitly declined repos listed in `/data/ignored.json`.  
+3. **Candidate Digest Issue:** Opens or updates a GitHub Issue (`discovery-digest`) listing newly spotted candidates with repo URL, homepage, stars, license, and last push date for human review.
+
 ## **Community Contribution & Verification Flow**
 
-* Every feature cell and tool profile has a "Flag outdated info" button.  
-* Clicking it opens a pre-populated GitHub Issue form with structured fields: Tool Slug, Field Name, Current Value, Proposed Value, and Evidence URL (Required).  
-* Contributors comfortable with Git can submit direct PRs editing `/data/tools/<slug>.json`. A CI check runs Zod schema validation and verifies that all URLs return HTTP 200 before allowing merge.
+* Every tool profile and feature cell has a **"Flag outdated info"** button pre-populating `.github/ISSUE_TEMPLATE/flag-outdated-info.yml` (Tool Slug, Field Name, Current Value, Proposed Value, and Evidence URL).  
+* The directory and footer link to a **"Suggest a tool"** issue form (`.github/ISSUE_TEMPLATE/suggest-tool.yml`) for community nominations.  
+* Contributors comfortable with Git can submit direct PRs editing or adding `/data/tools/<slug>.json`. A CI workflow (`.github/workflows/ci.yml`) runs Zod schema validation, unit tests, typecheck, and static build verification before allowing merge.
 
 # **6\. Non-Functional Requirements**
 

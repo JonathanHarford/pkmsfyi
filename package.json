@@ -8,6 +8,8 @@
     "build": "npm run build:data && vite build",
     "build:data": "tsx scripts/build-data.ts",
     "validate:data": "tsx scripts/validate-data.ts",
+    "poll:telemetry": "tsx scripts/poll-telemetry.ts",
+    "discover:tools": "tsx scripts/discover-tools.ts",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",

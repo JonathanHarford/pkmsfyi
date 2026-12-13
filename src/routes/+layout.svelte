@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import CompareBar from '$lib/components/CompareBar.svelte';
 	import { compareStore } from '$lib/stores/compare.svelte';
-	import { ALL_TOOLS, GITHUB_REPO_URL } from '$lib/data/tools';
+	import { ALL_TOOLS, GITHUB_REPO_URL, buildSuggestToolUrl } from '$lib/data/tools';
 
 	let { children } = $props();
 
@@ -70,6 +70,14 @@
 			</p>
 			<div class="flex items-center gap-4">
 				<a href="/tools" class="hover:text-[var(--fg)] hover:underline">All {ALL_TOOLS.length} Tools</a>
+				<a
+					href={buildSuggestToolUrl()}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="hover:text-[var(--fg)] hover:underline"
+				>
+					Suggest a Tool
+				</a>
 				<a
 					href={GITHUB_REPO_URL}
 					target="_blank"
