@@ -65,11 +65,11 @@
 			>
 				Suggest a Tool
 			</a>
-			<a href="/data/tools.yaml" class="underline-offset-2 hover:underline">
+			<a href="/open-data" class="underline-offset-2 hover:underline">
 				Open Data
 			</a>
 			<a href="/about" class="underline-offset-2 hover:underline">
-				About Us
+				About
 			</a>
 		</div>
 	</footer>

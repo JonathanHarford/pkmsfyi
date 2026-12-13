@@ -114,6 +114,7 @@
 <div class="mx-auto max-w-4xl space-y-6">
 	<!-- Editorial Hero -->
 	<section class="space-y-2.5">
+	<p>There are just too many god-danged PKMSes out there! It's enough to drive a certain kind of sicko around the bend.</p>
 		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
 			Find your perfect <br />Personal Knowledge Management System.
 		</h1>

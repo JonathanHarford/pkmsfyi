@@ -1,5 +1,17 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+	CATEGORY_LABELS,
+	ENCRYPTION_LABELS,
+	FEATURE_KEYS,
+	FEATURE_LABELS,
+	LICENSE_LABELS,
+	MAINTENANCE_LABELS,
+	PLATFORM_LABELS,
+	PRICING_LABELS,
+	SUPPORT_LEVEL_META,
+	type PKMTool
+} from '../src/lib/schema/tool.ts';
 import { loadAndValidateTools } from './validate-data.ts';
 
 function toYaml(value: unknown, indent = 0): string {
@@ -56,6 +68,82 @@ function toYaml(value: unknown, indent = 0): string {
 	return String(value);
 }
 
+function csvCell(val: unknown): string {
+	const s = val === null || val === undefined ? '' : String(val);
+	if (/[",\n\r]/.test(s)) {
+		return `"${s.replace(/"/g, '""')}"`;
+	}
+	return s;
+}
+
+function isSelfHostable(tool: PKMTool): boolean {
+	if (
+		tool.features.local_storage.status === 'self_hosted_only' ||
+		tool.features.cloud_storage.status === 'self_hosted_only' ||
+		tool.features.cross_device_sync.status === 'self_hosted_only'
+	) {
+		return true;
+	}
+	if (tool.features.local_storage.status === 'native_free') {
+		if (tool.license_type !== 'proprietary') return true;
+		if (tool.features.cloud_storage.status === 'none' || tool.slug === 'obsidian') return true;
+	}
+	return false;
+}
+
+function toCsv(tools: PKMTool[]): string {
+	const headers = [
+		'Name',
+		'Slug',
+		'Tagline',
+		'Category',
+		'Activity',
+		'Last Release',
+		'Commits (6m)',
+		'Releases (6m)',
+		'Pricing',
+		'License',
+		'License Type',
+		'Works Offline',
+		'Can Be Self-Hosted',
+		'Encryption',
+		'Plain-Text Export',
+		'Platforms',
+		...FEATURE_KEYS.map((k) => FEATURE_LABELS[k].label),
+		'Website URL',
+		'Repo URL'
+	];
+
+	const lines = [headers.map(csvCell).join(',')];
+
+	for (const t of tools) {
+		const row = [
+			t.name,
+			t.slug,
+			t.tagline,
+			CATEGORY_LABELS[t.primary_category],
+			MAINTENANCE_LABELS[t.health.maintenance_status],
+			t.health.last_release_date ?? '',
+			t.health.commits_6m ?? '',
+			t.health.releases_6m ?? '',
+			PRICING_LABELS[t.pricing_model],
+			t.license_name ?? LICENSE_LABELS[t.license_type],
+			LICENSE_LABELS[t.license_type],
+			t.offline_first ? 'Yes' : 'No',
+			isSelfHostable(t) ? 'Yes' : 'No',
+			ENCRYPTION_LABELS[t.encryption],
+			SUPPORT_LEVEL_META[t.plain_text_export].shortLabel,
+			t.platforms.map((p) => PLATFORM_LABELS[p]).join('; '),
+			...FEATURE_KEYS.map((k) => SUPPORT_LEVEL_META[t.features[k].status].shortLabel),
+			t.website_url,
+			t.repo_url ?? ''
+		];
+		lines.push(row.map(csvCell).join(','));
+	}
+
+	return lines.join('\n') + '\n';
+}
+
 const { tools, errors } = loadAndValidateTools();
 
 if (errors.length > 0) {
@@ -73,6 +161,7 @@ writeFileSync(jsonPath, JSON.stringify(sorted));
 
 const publicDataDir = join(process.cwd(), 'static', 'data');
 mkdirSync(publicDataDir, { recursive: true });
+
 const yamlPath = join(publicDataDir, 'tools.yaml');
 const yamlHeader = [
 	'# pkms.fyi — Open PKM Dataset',
@@ -84,4 +173,7 @@ const yamlHeader = [
 ].join('\n');
 writeFileSync(yamlPath, yamlHeader + toYaml({ tools: sorted }) + '\n');
 
-console.log(`✓ Bundled ${sorted.length} tools into ${jsonPath} and ${yamlPath}`);
+const csvPath = join(publicDataDir, 'tools.csv');
+writeFileSync(csvPath, toCsv(sorted));
+
+console.log(`✓ Bundled ${sorted.length} tools into tools.json, static/data/tools.yaml, and static/data/tools.csv`);

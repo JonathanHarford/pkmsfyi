@@ -1,5 +1,5 @@
 # pkms.fyi — Open PKM Dataset
-# Tools: 40
+# Tools: 41
 # Generated: 2026-12-13
 # License: Open data — primary source URLs included per claim.
 
@@ -761,6 +761,119 @@ tools:
           severity: info
           summary: "Cloud-first proprietary app without end-to-end encryption; offline mode caches data locally but is not local-first."
           source_url: "https://docs.capacities.io/"
+  - slug: clickup
+    name: ClickUp
+    tagline: "All-in-one cloud workspace combining tasks, nested docs/wikis, whiteboards, Kanban, and Gantt charts."
+    website_url: "https://clickup.com/"
+    pricing_url: "https://clickup.com/pricing"
+    primary_category: all_in_one
+    mental_models:
+      - pages_and_databases
+      - spatial_canvas
+    upkeep_model: semi_automated
+    learning_curve: 4
+    tinkering_ceiling: 4
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 3
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown shortcuts in ClickUp Docs with Markdown export.
+        source_url: "https://help.clickup.com/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://help.clickup.com/"
+      bidirectional_links:
+        status: native_free
+        note: Relationships and mentions between Docs and Tasks.
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: Board view included on Free Forever plan.
+        source_url: "https://clickup.com/pricing"
+      gantt_chart:
+        status: native_paid
+        note: Free plan limited to 60 uses; unlimited Gantt requires Unlimited tier or higher.
+        source_url: "https://clickup.com/pricing"
+      mindmap:
+        status: native_paid
+        note: Limited uses on Free tier; unlimited on paid plans.
+        source_url: "https://clickup.com/pricing"
+      whiteboard_canvas:
+        status: native_free
+        note: Up to 3 Whiteboards on Free plan; unlimited on paid plans.
+        source_url: "https://clickup.com/pricing"
+      calendar_view:
+        status: native_free
+        source_url: "https://clickup.com/pricing"
+      local_storage:
+        status: none
+        note: "Cloud-hosted SaaS only; offline mode is limited to viewing/creating basic tasks."
+      cloud_storage:
+        status: native_free
+        note: 60 MB storage cap on Free Forever plan; unlimited on paid tiers.
+        source_url: "https://clickup.com/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://clickup.com/download"
+      collaboration:
+        status: native_free
+        note: "Real-time collaborative Docs, comments, chat, and assigned tasks."
+        source_url: "https://clickup.com/pricing"
+      slack_integration:
+        status: native_free
+        source_url: "https://clickup.com/integrations/slack"
+      ai_content_generation:
+        status: native_paid
+        note: "ClickUp Brain requires paid add-on."
+        source_url: "https://clickup.com/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        note: "Workspace Q&A included with ClickUp Brain add-on."
+        source_url: "https://clickup.com/pricing"
+      plugin_marketplace:
+        status: limited_buggy
+        note: "Integration/ClickApp toggles built in; no open third-party UI plugin marketplace."
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Public REST API v2 and webhooks.
+        source_url: "https://clickup.com/api"
+    migration:
+      import_formats:
+        - csv
+        - markdown
+        - html
+        - notion_zip
+        - trello_json
+        - asana
+        - jira
+      export_formats:
+        - csv
+        - markdown
+        - html
+        - pdf
+      lock_in_risk: high
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-01"
+      trust_notes:
+        - date: "2025-02-01"
+          severity: info
+          summary: Heavy feature density and frequent UI/plan changes can make ClickUp complex for solo PKM compared to dedicated note apps.
+          source_url: "https://clickup.com/pricing"
   - slug: coda
     name: Coda
     tagline: "Doc-meets-app workspace combining rich documents, programmable tables, and Packs."

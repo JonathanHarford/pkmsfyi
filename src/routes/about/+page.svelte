@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>About Us — pkms.fyi</title>
+	<title>About pkms.fyi</title>
 </svelte:head>
 
 <article class="mx-auto max-w-2xl space-y-8">
@@ -47,10 +47,10 @@
 		</p>
 		<div class="flex flex-wrap items-center gap-3 pt-1">
 			<a
-				href="/data/tools.yaml"
+				href="/open-data"
 				class="rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium text-[var(--fg)]"
 			>
-				Download tools.yaml
+				Open Data (YAML & CSV)
 			</a>
 			<a
 				href={buildSuggestToolUrl()}
