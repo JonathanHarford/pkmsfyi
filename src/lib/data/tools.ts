@@ -7,7 +7,7 @@ export function getToolBySlug(slug: string): PKMTool | undefined {
 	return ALL_TOOLS.find((t) => t.slug === slug);
 }
 
-export const GITHUB_REPO_URL = 'https://github.com/pkmsfyi/pkmsfyi';
+export const GITHUB_REPO_URL = 'https://github.com/JonathanHarford/pkmsfyi';
 
 export function buildFlagIssueUrl(params: {
 	slug: string;
