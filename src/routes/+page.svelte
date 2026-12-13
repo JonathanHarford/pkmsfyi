@@ -114,45 +114,11 @@
 <div class="mx-auto max-w-4xl space-y-6">
 	<!-- Editorial Hero -->
 	<section class="space-y-2.5">
-	<p>There are just too many god-danged PKMSes out there! It's enough to drive a certain kind of sicko around the bend.</p>
+		<p>There are just too many god-danged PKMSes out there! It's enough to drive a certain kind of sicko around the bend.</p>
 		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
 			Find your perfect <br />Personal Knowledge Management System.
 		</h1>
 	</section>
-
-	<!-- Sticky Action & Pool Bar -->
-	<div class="sticky top-14 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)]/95 px-4 py-3 shadow-xs backdrop-blur">
-		<div class="flex flex-wrap items-center gap-3 text-xs">
-			<span class="font-mono text-sm">
-				<strong class={survivingCount === 0 ? 'text-[var(--warn-fg)]' : 'text-[var(--fg)]'}>
-					{survivingCount}
-				</strong>
-				<span class="text-[var(--fg-muted)]">of {ALL_TOOLS.length} tools match</span>
-			</span>
-			<span class="text-[var(--border-strong)]">|</span>
-			<span class="text-[var(--fg-muted)]">
-				<strong class="text-[var(--accent)]">{counts.mh}</strong> Must Have ·
-				<strong class="text-[var(--fg)]">{counts.nth}</strong> Nice to Have
-			</span>
-		</div>
-
-		<div class="flex items-center gap-2.5">
-			<button
-				type="button"
-				onclick={resetQuiz}
-				class="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
-			>
-				Reset
-			</button>
-			<button
-				type="button"
-				onclick={submitQuiz}
-				class="rounded-lg bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-[var(--accent-fg)] transition hover:opacity-90"
-			>
-				View Results
-			</button>
-		</div>
-	</div>
 
 	<!-- Zero-Results Relaxation Alert -->
 	{#if survivingCount === 0}
@@ -171,7 +137,7 @@
 					<button
 						type="button"
 						onclick={() => (quiz = suggestion.relax(quiz))}
-						class="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--fg)] hover:bg-[var(--surface-hover)]"
+						class="cursor-pointer font-medium text-[var(--accent)] underline underline-offset-2"
 					>
 						Downgrade "{suggestion.label}" (+{suggestion.unlockedCount} {suggestion.unlockedCount === 1 ? 'tool' : 'tools'})
 					</button>
@@ -189,7 +155,7 @@
 			</h2>
 		</div>
 		{#each ALL_PLATFORMS as p}
-			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
+			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
 				<div class="flex items-center gap-3.5">
 					<CriterionIcon name={p} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
 					<span class="text-sm font-medium">{PLATFORM_LABELS[p]}</span>
@@ -210,7 +176,7 @@
 		</div>
 		{#each CORE_CRITERION_KEYS as key}
 			{@const meta = CORE_CRITERIA_META[key]}
-			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
+			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
 				<div class="flex items-center gap-3.5">
 					<CriterionIcon name={key} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
 					<div class="max-w-lg">
@@ -235,7 +201,7 @@
 			</div>
 			{#each featuresInGroup(group) as key}
 				{@const feat = FEATURE_LABELS[key]}
-				<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
+				<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
 					<div class="flex items-center gap-3.5">
 						<CriterionIcon name={key} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
 						<div class="max-w-lg">
@@ -253,13 +219,39 @@
 		{/each}
 	</div>
 
-	<div class="flex justify-end pt-2">
-		<button
-			type="button"
-			onclick={submitQuiz}
-			class="rounded-lg bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition hover:opacity-90"
-		>
-			View Results
-		</button>
-	</div>
+	<!-- Floating Match & Action Bar (sticks to viewport bottom, lands below list above footer) -->
+	<aside aria-label="Wizard match summary" class="sticky bottom-4 z-40">
+		<div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 shadow-md">
+			<div class="flex flex-wrap items-center gap-3 text-xs">
+				<span class="font-mono text-sm">
+					<strong class={survivingCount === 0 ? 'text-[var(--warn-fg)]' : 'text-[var(--fg)]'}>
+						{survivingCount}
+					</strong>
+					<span class="text-[var(--fg-muted)]">of {ALL_TOOLS.length} tools match</span>
+				</span>
+				<span class="text-[var(--border-strong)]">|</span>
+				<span class="text-[var(--fg-muted)]">
+					<strong class="text-[var(--accent)]">{counts.mh}</strong> Must Have ·
+					<strong class="text-[var(--fg)]">{counts.nth}</strong> Nice to Have
+				</span>
+			</div>
+
+			<div class="flex items-center gap-3">
+				<button
+					type="button"
+					onclick={resetQuiz}
+					class="cursor-pointer text-xs font-medium text-[var(--fg-muted)] underline-offset-2 hover:underline"
+				>
+					Reset
+				</button>
+				<button
+					type="button"
+					onclick={submitQuiz}
+					class="cursor-pointer rounded-md bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-[var(--accent-fg)]"
+				>
+					View Results
+				</button>
+			</div>
+		</div>
+	</aside>
 </div>
