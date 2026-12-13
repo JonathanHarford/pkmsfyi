@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ALL_TOOLS, GITHUB_REPO_URL } from '$lib/data/tools';
+	import { ALL_TOOLS } from '$lib/data/tools';
 </script>
 
 <svelte:head>
@@ -40,7 +40,7 @@
 			<a
 				href="/data/tools.csv"
 				download="pkmsfyi-tools.csv"
-				class="rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--fg)]"
+				class="rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)]"
 			>
 				pkmsfyi-tools.csv
 			</a>
