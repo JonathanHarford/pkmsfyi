@@ -1,0 +1,10 @@
+node_modules
+.pnpm-store
+.svelte-kit
+build
+coverage
+.DS_Store
+.env
+.env.*
+!.env.example
+src/lib/generated

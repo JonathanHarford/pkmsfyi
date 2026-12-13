@@ -1,0 +1,122 @@
+{
+  "slug": "fibery",
+  "name": "Fibery",
+  "tagline": "Relational work and knowledge platform combining custom object databases, docs, and whiteboards.",
+  "website_url": "https://fibery.io/",
+  "pricing_url": "https://fibery.io/pricing",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "object_based",
+    "pages_and_databases",
+    "spatial_canvas"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 5,
+  "tinkering_ceiling": 5,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "web"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 2,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown shortcuts and export for rich text fields.",
+      "source_url": "https://the.fibery.io/@public/User_Guide"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://the.fibery.io/@public/User_Guide"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Entity mentions, bi-directional relations, and highlights.",
+      "source_url": "https://the.fibery.io/@public/User_Guide"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "source_url": "https://fibery.io/"
+    },
+    "gantt_chart": {
+      "status": "native_free",
+      "note": "Timeline / roadmap view.",
+      "source_url": "https://fibery.io/"
+    },
+    "mindmap": {
+      "status": "native_free",
+      "note": "Diagramming on built-in Whiteboards.",
+      "source_url": "https://fibery.io/"
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Built-in Whiteboards linked to live database entities.",
+      "source_url": "https://fibery.io/"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "source_url": "https://fibery.io/"
+    },
+    "local_storage": {
+      "status": "none"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free solo plan; per-seat pricing for teams.",
+      "source_url": "https://fibery.io/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Web app only; mobile experience is limited."
+    },
+    "collaboration": {
+      "status": "native_paid",
+      "note": "Multi-user workspaces require paid seats.",
+      "source_url": "https://fibery.io/pricing"
+    },
+    "slack_integration": {
+      "status": "native_free",
+      "source_url": "https://fibery.io/"
+    },
+    "ai_content_generation": {
+      "status": "native_free",
+      "note": "Built-in AI assistant and automations.",
+      "source_url": "https://fibery.io/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_free",
+      "source_url": "https://fibery.io/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "GraphQL/JSON API and custom webhooks.",
+      "source_url": "https://api.fibery.io/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "csv",
+      "notion_zip",
+      "jira"
+    ],
+    "export_formats": [
+      "markdown",
+      "csv",
+      "json"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-26",
+    "trust_notes": []
+  }
+}

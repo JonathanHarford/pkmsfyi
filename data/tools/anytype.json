@@ -1,0 +1,129 @@
+{
+  "slug": "anytype",
+  "name": "Anytype",
+  "tagline": "Local-first, end-to-end encrypted object-based workspace synced peer-to-peer.",
+  "website_url": "https://anytype.io/",
+  "repo_url": "https://github.com/anyproto/anytype-ts",
+  "pricing_url": "https://anytype.io/pricing",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "object_based",
+    "pages_and_databases"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 4,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_generous",
+  "license_type": "source_available",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "e2ee_default",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Markdown shortcuts and export exist, but storage is binary protobuf objects.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Object relations and backlinks.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "note": "Visual object relationship graph.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Kanban layout on Sets and Collections.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Calendar layout for date-bearing objects.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local-first encrypted database on device.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free 1 GB encrypted backup node; paid plans for more storage or self-hostable.",
+      "source_url": "https://anytype.io/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Local P2P sync plus encrypted Any-Sync backup.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Shared Spaces for small teams.",
+      "source_url": "https://doc.anytype.io/"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "Local API / CLI still maturing compared to Obsidian or Notion."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "notion_zip",
+      "obsidian"
+    ],
+    "export_formats": [
+      "markdown",
+      "protobuf_anyblock"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-18",
+    "commits_90d": 185,
+    "trust_notes": [
+      {
+        "date": "2024-03-01",
+        "severity": "warning",
+        "summary": "Uses Any Source Available License (ASAL), not an OSI-approved open-source license; product feels more closed than traditional OSS.",
+        "source_url": "https://github.com/anyproto/anytype-ts/blob/main/LICENSE.md"
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "ticktick",
+  "name": "TickTick",
+  "tagline": "Cross-platform task manager with calendar, Pomodoro timer, and lightweight Markdown notes.",
+  "website_url": "https://ticktick.com/",
+  "pricing_url": "https://ticktick.com/upgrade",
+  "primary_category": "task_manager",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 1,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 5,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "limited_buggy",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Basic Markdown formatting inside task descriptions and note lists.",
+      "source_url": "https://help.ticktick.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "limited_buggy",
+      "note": "Inline code formatting supported; limited full-block highlighting."
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Kanban view available per list.",
+      "source_url": "https://help.ticktick.com/"
+    },
+    "gantt_chart": {
+      "status": "native_paid",
+      "note": "Timeline view requires TickTick Premium.",
+      "source_url": "https://ticktick.com/upgrade"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_paid",
+      "note": "Full multi-calendar views require Premium.",
+      "source_url": "https://ticktick.com/upgrade"
+    },
+    "local_storage": {
+      "status": "none",
+      "note": "Cloud-synced account required."
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "source_url": "https://ticktick.com/"
+    },
+    "cross_device_sync": {
+      "status": "limited_buggy",
+      "note": "Cross-device sync works natively, though users occasionally report sync lag/conflicts.",
+      "source_url": "https://help.ticktick.com/"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Shared task lists with assignment and comments."
+    },
+    "slack_integration": {
+      "status": "none",
+      "note": "Only via Zapier/IFTTT."
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Open REST API for tasks and projects.",
+      "source_url": "https://developer.ticktick.com/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "csv",
+      "todoist",
+      "ical"
+    ],
+    "export_formats": [
+      "csv",
+      "ical"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-10",
+    "trust_notes": []
+  }
+}

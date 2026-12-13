@@ -1,0 +1,126 @@
+{
+  "slug": "craft",
+  "name": "Craft",
+  "tagline": "Design-forward document and note app with deep Apple ecosystem polish and rich sharing.",
+  "website_url": "https://www.craft.do/",
+  "pricing_url": "https://www.craft.do/pricing",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "files_and_folders",
+    "pages_and_databases"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "web",
+    "ios"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown input and export; rich card/block UI.",
+      "source_url": "https://support.craft.do/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://support.craft.do/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Backlinks and nested sub-pages.",
+      "source_url": "https://support.craft.do/"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Built-in Whiteboards on Apple platforms.",
+      "source_url": "https://www.craft.do/"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Daily Notes integrated with Apple/Google Calendar.",
+      "source_url": "https://www.craft.do/"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Supports External Locations (local folder storage) on Apple devices.",
+      "source_url": "https://support.craft.do/"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free tier capped on docs/storage; Plus subscription unlocks unlimited.",
+      "source_url": "https://www.craft.do/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://www.craft.do/"
+    },
+    "collaboration": {
+      "status": "native_paid",
+      "note": "Team spaces and real-time collaboration require paid tiers.",
+      "source_url": "https://www.craft.do/pricing"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Craft AI Assistant on paid plans.",
+      "source_url": "https://www.craft.do/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "URL schemes and Apple Shortcuts; limited server API."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "textbundle",
+      "bear_bear2bk"
+    ],
+    "export_formats": [
+      "markdown",
+      "textbundle",
+      "pdf",
+      "docx"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-22",
+    "trust_notes": [
+      {
+        "date": "2025-01-10",
+        "severity": "info",
+        "summary": "Best experience is on macOS/iOS; no native Android app (web only on Android).",
+        "source_url": "https://www.craft.do/"
+      }
+    ]
+  }
+}

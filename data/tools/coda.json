@@ -1,0 +1,129 @@
+{
+  "slug": "coda",
+  "name": "Coda",
+  "tagline": "Doc-meets-app workspace combining rich documents, programmable tables, and Packs.",
+  "website_url": "https://coda.io/",
+  "pricing_url": "https://coda.io/pricing",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "pages_and_databases"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 4,
+  "tinkering_ceiling": 4,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 2,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "limited_buggy",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Partial Markdown paste/shortcuts; proprietary doc model.",
+      "source_url": "https://help.coda.io/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "limited_buggy",
+      "note": "Basic code blocks; syntax highlighting requested by users for years.",
+      "source_url": "https://community.coda.io/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Page mentions and relational table lookups.",
+      "source_url": "https://help.coda.io/"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Card/board view on tables.",
+      "source_url": "https://help.coda.io/"
+    },
+    "gantt_chart": {
+      "status": "native_free",
+      "note": "Timeline view on tables.",
+      "source_url": "https://help.coda.io/"
+    },
+    "mindmap": {
+      "status": "plugin",
+      "note": "Via Packs / Mermaid embeds."
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "source_url": "https://help.coda.io/"
+    },
+    "local_storage": {
+      "status": "none"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Doc size caps on Free plan; paid per Doc Maker.",
+      "source_url": "https://coda.io/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://coda.io/"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Real-time multiplayer docs; editors are free, makers pay.",
+      "source_url": "https://coda.io/pricing"
+    },
+    "slack_integration": {
+      "status": "native_free",
+      "note": "Official Slack Pack.",
+      "source_url": "https://coda.io/packs/slack-1003"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Coda AI included in paid tiers.",
+      "source_url": "https://coda.io/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "source_url": "https://coda.io/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "REST API and custom Packs SDK.",
+      "source_url": "https://coda.io/developers"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "csv",
+      "notion_zip",
+      "google_docs"
+    ],
+    "export_formats": [
+      "pdf",
+      "csv",
+      "html"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-05",
+    "trust_notes": [
+      {
+        "date": "2024-02-12",
+        "severity": "warning",
+        "summary": "Long-standing community requests (such as native code syntax highlighting) went unresolved for 4+ years.",
+        "source_url": "https://community.coda.io/"
+      }
+    ]
+  }
+}

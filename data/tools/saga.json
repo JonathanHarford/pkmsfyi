@@ -1,0 +1,104 @@
+{
+  "slug": "saga",
+  "name": "Saga",
+  "tagline": "Lightweight connected workspace for notes, tasks, and automatic cross-linking.",
+  "website_url": "https://saga.so/",
+  "pricing_url": "https://saga.so/pricing",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "pages_and_databases"
+  ],
+  "upkeep_model": "ai_automated",
+  "learning_curve": 2,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "web"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 2,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Rich block editor with Markdown export."
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://saga.so/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Automatic autolinking of existing page titles.",
+      "source_url": "https://saga.so/"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "none"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "source_url": "https://saga.so/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Web-based sync.",
+      "source_url": "https://saga.so/"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Shared workspaces with real-time editing.",
+      "source_url": "https://saga.so/pricing"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Built-in AI assistant on paid plans.",
+      "source_url": "https://saga.so/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "source_url": "https://saga.so/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "none"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "notion_zip"
+    ],
+    "export_formats": [
+      "markdown",
+      "html"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "slowing",
+    "last_verified_date": "2026-12-13",
+    "trust_notes": []
+  }
+}

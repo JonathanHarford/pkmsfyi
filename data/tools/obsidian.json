@@ -1,0 +1,143 @@
+{
+  "slug": "obsidian",
+  "name": "Obsidian",
+  "tagline": "Local-first Markdown knowledge base with a massive plugin ecosystem and spatial canvas.",
+  "website_url": "https://obsidian.md/",
+  "pricing_url": "https://obsidian.md/pricing",
+  "changelog_rss": "https://obsidian.md/changelog.xml",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "files_and_folders",
+    "spatial_canvas"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 3,
+  "tinkering_ceiling": 5,
+  "pricing_model": "freemium_generous",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 3,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Stores notes directly as local .md files.",
+      "source_url": "https://help.obsidian.md/Editing+and+formatting/Basic+formatting+syntax"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://help.obsidian.md/Editing+and+formatting/Basic+formatting+syntax#Code+blocks"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Wikilinks, unlinked mentions, and backlinks pane.",
+      "source_url": "https://help.obsidian.md/Plugins/Backlinks"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "note": "Global and local interactive graph views.",
+      "source_url": "https://help.obsidian.md/Plugins/Graph+view"
+    },
+    "kanban_board": {
+      "status": "plugin",
+      "note": "Via community Kanban plugin.",
+      "source_url": "https://obsidian.md/plugins"
+    },
+    "gantt_chart": {
+      "status": "plugin",
+      "note": "Mermaid Gantt syntax natively rendered; interactive charts via plugins.",
+      "source_url": "https://help.obsidian.md/Editing+and+formatting/Advanced+formatting+syntax#Diagram"
+    },
+    "mindmap": {
+      "status": "plugin",
+      "note": "Available via community plugins (e.g., Enhancing Mindmap).",
+      "source_url": "https://obsidian.md/plugins"
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Built-in Canvas core plugin using open JSON Canvas format.",
+      "source_url": "https://obsidian.md/canvas"
+    },
+    "calendar_view": {
+      "status": "plugin",
+      "note": "Via community Calendar / Periodic Notes plugins.",
+      "source_url": "https://obsidian.md/plugins"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "100% local Markdown vault on disk.",
+      "source_url": "https://obsidian.md/"
+    },
+    "cloud_storage": {
+      "status": "native_paid",
+      "note": "Obsidian Sync ($4/mo Standard) or bring-your-own cloud/Git.",
+      "source_url": "https://obsidian.md/sync"
+    },
+    "cross_device_sync": {
+      "status": "native_paid",
+      "note": "Official E2EE Obsidian Sync is a paid add-on; DIY sync possible via iCloud/Syncthing/Git.",
+      "source_url": "https://obsidian.md/sync"
+    },
+    "collaboration": {
+      "status": "native_paid",
+      "note": "Shared vaults require Obsidian Sync; no live Google-Docs-style cursor co-editing.",
+      "source_url": "https://help.obsidian.md/Obsidian+Sync/Collaborate+on+a+shared+vault"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "plugin",
+      "note": "Community plugins (Copilot, Smart Connections) connect to local or cloud LLMs.",
+      "source_url": "https://obsidian.md/plugins"
+    },
+    "ai_semantic_qa": {
+      "status": "plugin",
+      "note": "Available via community RAG/embedding plugins.",
+      "source_url": "https://obsidian.md/plugins"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "plugin",
+      "note": "Rich TypeScript plugin API, Local REST API, and community MCP servers.",
+      "source_url": "https://docs.obsidian.md/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "plain_text",
+      "html",
+      "notion_zip",
+      "evernote_enex",
+      "roam_json",
+      "bear_bear2bk"
+    ],
+    "export_formats": [
+      "markdown",
+      "plain_text",
+      "pdf"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-01",
+    "trust_notes": [
+      {
+        "date": "2025-02-20",
+        "severity": "info",
+        "summary": "Free for both personal and commercial use; closed-source app binary over open plain-text Markdown files.",
+        "source_url": "https://obsidian.md/blog/free-for-work/"
+      }
+    ]
+  }
+}

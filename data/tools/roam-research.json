@@ -1,0 +1,125 @@
+{
+  "slug": "roam-research",
+  "name": "Roam Research",
+  "tagline": "Pioneering cloud-based networked outliner built around daily notes and block references.",
+  "website_url": "https://roamresearch.com/",
+  "pricing_url": "https://roamresearch.com/#/app",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "outliner_blocks"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 4,
+  "tinkering_ceiling": 4,
+  "pricing_model": "subscription_only",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 3,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Custom Markdown dialect with block references; syntax quirks when exporting.",
+      "source_url": "https://roamresearch.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "limited_buggy",
+      "note": "Limited language support in fenced code blocks."
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Deep page and block-level bidirectional linking.",
+      "source_url": "https://roamresearch.com/"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "source_url": "https://roamresearch.com/"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Inline {{[[kanban]]}} component."
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "plugin",
+      "note": "Via Roam Depot extensions."
+    },
+    "whiteboard_canvas": {
+      "status": "plugin",
+      "note": "Via Roam Depot Excalidraw extension."
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Daily Notes calendar."
+    },
+    "local_storage": {
+      "status": "limited_buggy",
+      "note": "Offline encrypted graphs exist, but core product is cloud-first."
+    },
+    "cloud_storage": {
+      "status": "native_paid",
+      "note": "$15/mo Pro subscription after 31-day trial.",
+      "source_url": "https://roamresearch.com/"
+    },
+    "cross_device_sync": {
+      "status": "native_paid",
+      "source_url": "https://roamresearch.com/"
+    },
+    "collaboration": {
+      "status": "native_paid",
+      "note": "Multiplayer graphs supported on paid plans."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "plugin",
+      "note": "Via Roam Depot community extensions."
+    },
+    "ai_semantic_qa": {
+      "status": "plugin",
+      "note": "Via Roam Depot extensions."
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_paid",
+      "note": "Roam Depot JS extensions and Backend API.",
+      "source_url": "https://roamresearch.com/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "json",
+      "opml"
+    ],
+    "export_formats": [
+      "markdown",
+      "json",
+      "edn"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "slowing",
+    "last_verified_date": "2026-12-13",
+    "trust_notes": [
+      {
+        "date": "2024-04-01",
+        "severity": "info",
+        "summary": "Subscription-only ($15/mo) with slower feature cadence compared to Obsidian, Logseq, and Tana.",
+        "source_url": "https://roamresearch.com/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "things-3",
+  "name": "Things 3",
+  "tagline": "Award-winning, one-time-purchase GTD task manager built natively for Apple devices.",
+  "website_url": "https://culturedcode.com/things/",
+  "pricing_url": "https://culturedcode.com/things/pricing/",
+  "primary_category": "task_manager",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 1,
+  "pricing_model": "one_time_purchase",
+  "license_type": "proprietary",
+  "platforms": [
+    "macos",
+    "ios"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 5,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "none",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Lightweight Markdown styling in task notes only.",
+      "source_url": "https://culturedcode.com/things/support/articles/4651820/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "none"
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Upcoming view displays Apple Calendar events alongside tasks."
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local-first database on Apple devices."
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free Things Cloud sync included with purchase."
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Fast Things Cloud sync across macOS, iOS, and iPadOS.",
+      "source_url": "https://culturedcode.com/things/features/#cloud"
+    },
+    "collaboration": {
+      "status": "none",
+      "note": "Strictly single-player personal task manager."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "URL scheme, AppleScript, and Apple Shortcuts.",
+      "source_url": "https://culturedcode.com/things/support/articles/2803573/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "apple_reminders",
+      "todoist",
+      "wunderlist"
+    ],
+    "export_formats": [
+      "plain_text"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-10-20",
+    "trust_notes": [
+      {
+        "date": "2024-01-15",
+        "severity": "info",
+        "summary": "Apple ecosystem only; macOS, iOS, and iPadOS apps are sold as separate one-time purchases.",
+        "source_url": "https://culturedcode.com/things/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "outline",
+  "name": "Outline",
+  "tagline": "Fast, collaborative open-source team knowledge base with Markdown and Slack integration.",
+  "website_url": "https://www.getoutline.com/",
+  "repo_url": "https://github.com/outline/outline",
+  "pricing_url": "https://www.getoutline.com/pricing",
+  "primary_category": "team_wiki",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 2,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_capped",
+  "license_type": "source_available",
+  "platforms": [
+    "web"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 2,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown-compatible WYSIWYG editor.",
+      "source_url": "https://docs.getoutline.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://docs.getoutline.com/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Backlinks between wiki documents.",
+      "source_url": "https://docs.getoutline.com/"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "self_hosted_only",
+      "note": "Self-host via Docker + Postgres + Redis.",
+      "source_url": "https://docs.getoutline.com/s/hosting"
+    },
+    "cloud_storage": {
+      "status": "native_paid",
+      "note": "Managed Outline Cloud is paid per team tier.",
+      "source_url": "https://www.getoutline.com/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Web-based sync across browsers."
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Real-time multiplayer editing and comments.",
+      "source_url": "https://www.getoutline.com/"
+    },
+    "slack_integration": {
+      "status": "native_free",
+      "note": "Native Slack search, unfurls, and auth.",
+      "source_url": "https://docs.getoutline.com/"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Full RPC API and webhooks.",
+      "source_url": "https://www.getoutline.com/developers"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "notion_zip",
+      "confluence"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "pdf",
+      "json"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-28",
+    "commits_90d": 210,
+    "trust_notes": [
+      {
+        "date": "2024-01-10",
+        "severity": "info",
+        "summary": "Licensed under BSL 1.1 (source-available, converts to Apache 2.0 after 4 years), not OSI open source.",
+        "source_url": "https://github.com/outline/outline/blob/main/LICENSE"
+      }
+    ]
+  }
+}

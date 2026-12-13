@@ -1,0 +1,134 @@
+{
+  "slug": "logseq",
+  "name": "Logseq",
+  "tagline": "Open-source, local-first outliner for daily journals, backlinks, and block-level knowledge graphs.",
+  "website_url": "https://logseq.com/",
+  "repo_url": "https://github.com/logseq/logseq",
+  "pricing_url": "https://logseq.com/pricing",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "outliner_blocks",
+    "spatial_canvas"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 4,
+  "tinkering_ceiling": 5,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 3,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Supports Markdown and Org-mode, but bullet-first outliner syntax has quirks in other editors.",
+      "source_url": "https://docs.logseq.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://docs.logseq.com/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Block-level references, embeds, and page backlinks.",
+      "source_url": "https://docs.logseq.com/"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "source_url": "https://docs.logseq.com/"
+    },
+    "kanban_board": {
+      "status": "plugin",
+      "note": "Via community Kanban plugins."
+    },
+    "gantt_chart": {
+      "status": "plugin",
+      "note": "Via community plugins."
+    },
+    "mindmap": {
+      "status": "plugin",
+      "note": "Via Markmap / mindmap community plugins."
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Built-in Whiteboards for spatial note arrangement.",
+      "source_url": "https://docs.logseq.com/"
+    },
+    "calendar_view": {
+      "status": "plugin",
+      "note": "Daily journals built in; calendar grid via plugins."
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "100% local Markdown/Org or local DB graph.",
+      "source_url": "https://docs.logseq.com/"
+    },
+    "cloud_storage": {
+      "status": "native_paid",
+      "note": "Optional E2EE Logseq Sync via paid tier; or DIY via Git/Syncthing.",
+      "source_url": "https://logseq.com/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_paid",
+      "note": "Official E2EE Sync is paid; free via Git/iCloud/Syncthing.",
+      "source_url": "https://logseq.com/pricing"
+    },
+    "collaboration": {
+      "status": "none",
+      "note": "Primarily single-user local graph."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "plugin",
+      "note": "Via community LLM plugins."
+    },
+    "ai_semantic_qa": {
+      "status": "plugin",
+      "note": "Via community plugins."
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Plugin SDK and Datalog query engine.",
+      "source_url": "https://docs.logseq.com/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "org_mode",
+      "roam_json",
+      "opml"
+    ],
+    "export_formats": [
+      "markdown",
+      "org_mode",
+      "edn",
+      "json"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-12",
+    "commits_90d": 190,
+    "trust_notes": [
+      {
+        "date": "2025-06-01",
+        "severity": "info",
+        "summary": "Ongoing architectural transition toward an optional SQLite DB graph alongside classic Markdown files.",
+        "source_url": "https://github.com/logseq/logseq"
+      }
+    ]
+  }
+}

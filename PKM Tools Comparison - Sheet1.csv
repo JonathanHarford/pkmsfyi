@@ -1,0 +1,53 @@
+Tool,Dev Version,Free To Use,"Open 
+ Source","Markdown 
+ Support","Code Block / Syntax 
+ Highlighting",AI Content Generation,Collaboration,"Kanban 
+ Board",Gantt Chart,Mindmap,"Whiteboard 
+ / Canvas","Calendar 
+ View","Graph View 
+ (Documents)",Local Storage,Cloud Storage,"Slack 
+ Integration",Encryption,"Cross Device 
+ Sync",Website Link,Comments
+Notion,0,1,0,1,1,1,1,1,1,0,0,1,0,0,1,0,1,1,https://www.notion.so/,
+Obsidian,0,1,0,1,1,1 (Plugin),0,1 (Plugin),1,1,1,1 (Plugin),1,1,0,0,1,0 (Paid),https://obsidian.md/,
+TickTick,0,1,0,1,1,0,1,1,0 (Paid),0,0,1,0,0,1,0,1,1 (Sync Issues),https://ticktick.com/?language=en_US,
+Daybridge,1 (Beta),1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,https://daybridge.com/,
+outline,0,1,1,1,1,0,1 (Beta),0,0,0,0,0,0,1 (Self-Host),0 (Paid),1,0,0,https://www.getoutline.com/,
+anytype,1 (Alpha),1,1,0,1,0,0,1,0,0,0,1,1,1,1,0,1,1,https://anytype.io/en,"marketed as open source, but product feels very closed source"
+coda,0,"1 (Limited, 
+ Tiered Pricing)",0,0 (Limited),0,0,1,1,1,1,0,1,0,0,1,0,1,1,https://coda.io/,developers unresponsive to users (code syntax highlighting request open for >4 years with no update)
+AFFiNE,1 (Alpha),1,1,1,1,0,1,1,0,0,1,0,0,1 (Self-Host),0,0,0,0,"https://docs.affine.pro/affine/getting-started/welcome
+ https://github.com/toeverything/AFFiNE",
+appflowy,1,1,1,0 (Limited),1,0,0,1,0,0,0,0,0,1 (Self-Host),0,0,0,0,https://appflowy.io/,
+Trilium,1,1,1,"1 (Table 
+ Unsupported)",1,0,0,0,0,0,0,1,1,1 (Self-Host),0 (Paid),0,1,1 (Self-Host),https://github.com/zadam/trilium,
+slite,1,"1 (Limited, 
+ Tiered Pricing)",0,1,1,0,1,1,0,0,0,0,0,0,1,1,1,1,https://slite.com/,"very marketing heavy;
+feature set basic, but charges multi-tiered pricing"
+logseq,1,1,1,1 (Limited),1,1,0,1 (Plugin),1 (Plugin),0,0 (Paid),1 (Plugin),1,1,0 (Paid),0,1,0 (Paid),https://logseq.com/,
+craft.do,0,"1 (Limited, 
+ Tiered Pricing)",0,1,1,1,0 (Paid),0,0,0,1,1,0,1,1,0,0,1,https://www.craft.do/,Well integrated with Apple ecosystem
+saga,1 (Beta),"1 (Limited, 
+ Tiered Pricing)",0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1,https://saga.so/,
+"Atlassian 
+ Trello",0,"1 (Limited, 
+ Tiered Pricing)",0,1 (Limited),1,0,0,1,0 (Paid),0,0,0 (Paid),0,0,1,1,1,1,https://trello.com/en,
+typora,0,0 (15-Days Free Trial),0,1,1,0,0,0,1,1,0,0,0,1,0,0,0,0,https://typora.io/,
+RemNote,0,"1 (Limited, 
+ Tiered Pricing)",0,0,0 (Buggy),0,0,1,0,0,0,0,1 (Plugin),1,1,0,0,1,https://www.remnote.com/,
+Fibery,0,"1 (Limited, 
+ Tiered Pricing)",0,1,1,0,1,1,0,1,1,1,0,0,1,1,1,0,https://fibery.io/,
+"Roam
+ Research",0,0 (30-Days Free Trial),0,0 (Very Buggy),0 (Limited Language Support),0,1,0,0,1,1,0,1,0,1,0,0,1,https://roamresearch.com/,
+Focalboard,0,1,1,1,1,0,1,1,0,0,0,1,0,1 (Self-Host),1,0,0,0,https://www.focalboard.com/,
+Joplin,0,1,1,1,1 (Buggy),0,1,1 (Plugin),1,1 (Plugin),1 (Plugin),0,1 (Plugin),1,1,0,1,1,https://joplinapp.org/,
+Dendron (VSCode Ext.),0,1,1,1,1,0,1 (Using GitRepo),1,0,1,0,1,1,1,0,0,1,0,https://www.dendron.so/,
+Ghostwriter,0,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,https://ghostwriter.kde.org/,
+Apostrophe,0,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,https://world.pages.gitlab.gnome.org/apostrophe/,
+SimpleNote,0,1,1,1,1,0,1,0,0,0,0,0,0,1,1,0,0,1,https://simplenote.com/,Collects a lot of user data; Not actively maintained (Oct 2021)
+Asana,0,"1 (Limited, 
+ Tiered Pricing)",0,0 (Limited),0,0,1,1,1,0,0,1,1,0,1,1,1,1,https://asana.com/,Threads containing negative feedback/criticisms are locked and accessible only to forum members.
+Bear 2,0,"1 (Limited, 
+ Tiered Pricing)",0,0 (Limited),1,0,0,0,0,0,0,0,0,1,1,0,1,0 (Paid),https://bear.app/,"Apple ecosystem only (Mac, iOS, iPad)"
+Things 3,0,"1 (Limited, 
+ Tiered Pricing)",0,0 (Limited),1,0,0,0,0,0,0,0,0,0,1,0,1,1,https://culturedcode.com/things/,"Apple ecosystem only (Mac, iOS, iPad)"

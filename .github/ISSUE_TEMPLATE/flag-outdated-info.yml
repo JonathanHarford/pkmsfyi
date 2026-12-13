@@ -1,0 +1,48 @@
+name: Flag Outdated Info
+description: Report an outdated, missing, or inaccurate feature claim on pkms.fyi with primary evidence.
+title: "[Data] "
+labels: ["data-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep **pkms.fyi** accurate and evidence-backed!
+        Every claim requires a primary documentation, changelog, pricing page, or issue-tracker link.
+  - type: input
+    id: tool_slug
+    attributes:
+      label: Tool Slug
+      description: Lowercase filename slug in /data/tools/<slug>.json (e.g. obsidian, logseq, notion)
+      placeholder: obsidian
+    validations:
+      required: true
+  - type: input
+    id: field_name
+    attributes:
+      label: Field Name
+      description: Schema field or feature key that needs updating (e.g. features.kanban_board, pricing_model)
+      placeholder: features.cross_device_sync
+    validations:
+      required: true
+  - type: input
+    id: current_value
+    attributes:
+      label: Current Value
+      description: What pkms.fyi currently displays
+    validations:
+      required: false
+  - type: textarea
+    id: proposed_value
+    attributes:
+      label: Proposed Value & Nuance Note
+      description: What the updated status and optional note should be
+    validations:
+      required: true
+  - type: input
+    id: evidence_url
+    attributes:
+      label: Evidence URL (Required)
+      description: Link to official docs, pricing page, changelog, or public issue tracker
+      placeholder: https://...
+    validations:
+      required: true

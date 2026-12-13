@@ -1,0 +1,129 @@
+{
+  "slug": "joplin",
+  "name": "Joplin",
+  "tagline": "Open-source, end-to-end encrypted Markdown notebook with flexible sync targets.",
+  "website_url": "https://joplinapp.org/",
+  "repo_url": "https://github.com/laurent22/joplin",
+  "pricing_url": "https://joplinapp.org/plans/",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 2,
+  "tinkering_ceiling": 4,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown notes stored in local SQLite with full .md export.",
+      "source_url": "https://joplinapp.org/help/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "note": "Supported in Markdown view; occasional WYSIWYG mode quirks.",
+      "source_url": "https://joplinapp.org/help/"
+    },
+    "bidirectional_links": {
+      "status": "plugin",
+      "note": "Note links native; automatic backlinks via community plugin.",
+      "source_url": "https://joplinapp.org/plugins/"
+    },
+    "graph_view": {
+      "status": "plugin",
+      "note": "Via community Note Link System / Graph UI plugins.",
+      "source_url": "https://joplinapp.org/plugins/"
+    },
+    "kanban_board": {
+      "status": "plugin",
+      "note": "Via community YesYouKan / Kanban plugins.",
+      "source_url": "https://joplinapp.org/plugins/"
+    },
+    "gantt_chart": {
+      "status": "native_free",
+      "note": "Mermaid diagram rendering built in."
+    },
+    "mindmap": {
+      "status": "plugin",
+      "note": "Via community plugins."
+    },
+    "whiteboard_canvas": {
+      "status": "plugin",
+      "note": "Via community Freehand Drawing / Excalidraw plugins."
+    },
+    "calendar_view": {
+      "status": "plugin",
+      "note": "Via community plugins."
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "100% local SQLite database.",
+      "source_url": "https://joplinapp.org/"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Sync free via WebDAV, Nextcloud, S3, Dropbox, OneDrive, or paid Joplin Cloud.",
+      "source_url": "https://joplinapp.org/help/apps/sync/"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "E2EE sync across all devices using your own cloud or Joplin Cloud.",
+      "source_url": "https://joplinapp.org/help/apps/sync/"
+    },
+    "collaboration": {
+      "status": "native_paid",
+      "note": "Shared notebooks require Joplin Cloud or self-hosted Joplin Server.",
+      "source_url": "https://joplinapp.org/plans/"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "plugin",
+      "note": "Via community plugins."
+    },
+    "ai_semantic_qa": {
+      "status": "plugin",
+      "note": "Via community plugins."
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Local Clipper REST API and JS plugin API.",
+      "source_url": "https://joplinapp.org/api/references/rest_api/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "evernote_enex",
+      "html",
+      "jex"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "pdf",
+      "jex"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-30",
+    "commits_90d": 260,
+    "trust_notes": []
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "slug": "dendron",
+  "name": "Dendron",
+  "tagline": "Hierarchical, developer-focused Markdown PKM built as a VS Code extension.",
+  "website_url": "https://www.dendron.so/",
+  "repo_url": "https://github.com/dendronhq/dendron",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 5,
+  "tinkering_ceiling": 5,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 1,
+  "encryption": "none",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Dot-delimited hierarchical local Markdown files.",
+      "source_url": "https://wiki.dendron.so/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "note": "Full VS Code editor highlighting."
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "source_url": "https://wiki.dendron.so/"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "source_url": "https://wiki.dendron.so/"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Built-in calendar view for daily journals."
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local Git-backed Markdown files."
+    },
+    "cloud_storage": {
+      "status": "none",
+      "note": "Sync via Git repositories."
+    },
+    "cross_device_sync": {
+      "status": "self_hosted_only",
+      "note": "Manual/automated Git sync."
+    },
+    "collaboration": {
+      "status": "self_hosted_only",
+      "note": "Collaboration via Git pull requests."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "CLI, Pods import/export, and VS Code API."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "notion_zip",
+      "obsidian",
+      "airtable"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "json"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "maintenance_mode",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2023-03-01",
+    "commits_90d": 0,
+    "trust_notes": [
+      {
+        "date": "2023-03-15",
+        "severity": "warning",
+        "summary": "Dendron team pivoted away from active development; project is in community maintenance mode.",
+        "source_url": "https://github.com/dendronhq/dendron"
+      }
+    ]
+  }
+}

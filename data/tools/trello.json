@@ -1,0 +1,117 @@
+{
+  "slug": "trello",
+  "name": "Trello",
+  "tagline": "Visual Kanban board tool by Atlassian for personal workflows and lightweight project tracking.",
+  "website_url": "https://trello.com/",
+  "pricing_url": "https://trello.com/pricing",
+  "primary_category": "task_manager",
+  "mental_models": [
+    "spatial_canvas"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "none",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Basic Markdown inside card descriptions only.",
+      "source_url": "https://support.atlassian.com/trello/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "limited_buggy",
+      "note": "Fenced code blocks without full language highlighting."
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Core Kanban lists and cards.",
+      "source_url": "https://trello.com/"
+    },
+    "gantt_chart": {
+      "status": "native_paid",
+      "note": "Timeline view requires Premium.",
+      "source_url": "https://trello.com/pricing"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_paid",
+      "note": "Calendar view requires Premium.",
+      "source_url": "https://trello.com/pricing"
+    },
+    "local_storage": {
+      "status": "none"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free tier limited to 10 boards per workspace.",
+      "source_url": "https://trello.com/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://trello.com/"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Shared boards with comments and assignments.",
+      "source_url": "https://trello.com/pricing"
+    },
+    "slack_integration": {
+      "status": "native_free",
+      "note": "Official Slack Power-Up.",
+      "source_url": "https://trello.com/power-ups"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Atlassian Intelligence on Premium/Enterprise.",
+      "source_url": "https://trello.com/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Mature REST API and Power-Ups platform.",
+      "source_url": "https://developer.atlassian.com/cloud/trello/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "csv",
+      "json"
+    ],
+    "export_formats": [
+      "json",
+      "csv"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-15",
+    "trust_notes": []
+  }
+}

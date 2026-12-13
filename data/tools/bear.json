@@ -1,0 +1,119 @@
+{
+  "slug": "bear",
+  "name": "Bear 2",
+  "tagline": "Fast, native Markdown notes app crafted exclusively for Apple devices with nested tags.",
+  "website_url": "https://bear.app/",
+  "pricing_url": "https://bear.app/faq/#pricing",
+  "primary_category": "minimal_editor",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 2,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "macos",
+    "ios"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 5,
+  "encryption": "e2ee_optional",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "CommonMark-compatible Markdown with tables and folding.",
+      "source_url": "https://bear.app/faq/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "note": "150+ languages highlighted natively.",
+      "source_url": "https://bear.app/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Wiki links and Backlinks panel in Bear 2.",
+      "source_url": "https://bear.app/faq/"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local SQLite store on Apple devices."
+    },
+    "cloud_storage": {
+      "status": "native_paid",
+      "note": "iCloud sync requires Bear Pro ($2.99/mo).",
+      "source_url": "https://bear.app/faq/#pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_paid",
+      "note": "Requires Bear Pro subscription for iCloud sync.",
+      "source_url": "https://bear.app/faq/#pricing"
+    },
+    "collaboration": {
+      "status": "none"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Rich x-callback-url API and Apple Shortcuts.",
+      "source_url": "https://bear.app/faq/x-callback-url-scheme-documentation/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "textbundle",
+      "html",
+      "evernote_enex"
+    ],
+    "export_formats": [
+      "markdown",
+      "textbundle",
+      "html",
+      "pdf",
+      "docx"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-01",
+    "trust_notes": [
+      {
+        "date": "2024-01-15",
+        "severity": "info",
+        "summary": "Apple ecosystem only (macOS, iOS, iPadOS); no Windows, Linux, or Android apps.",
+        "source_url": "https://bear.app/"
+      }
+    ]
+  }
+}

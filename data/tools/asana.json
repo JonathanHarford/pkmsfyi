@@ -1,0 +1,119 @@
+{
+  "slug": "asana",
+  "name": "Asana",
+  "tagline": "Enterprise project and task management platform with boards, timelines, and goals.",
+  "website_url": "https://asana.com/",
+  "pricing_url": "https://asana.com/pricing",
+  "primary_category": "task_manager",
+  "mental_models": [
+    "pages_and_databases"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 3,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "none",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Limited Markdown shortcuts inside task descriptions."
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "none"
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "source_url": "https://asana.com/"
+    },
+    "gantt_chart": {
+      "status": "native_paid",
+      "note": "Timeline / Gantt view requires Starter tier or above.",
+      "source_url": "https://asana.com/pricing"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "source_url": "https://asana.com/"
+    },
+    "local_storage": {
+      "status": "none"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "source_url": "https://asana.com/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://asana.com/"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Free for up to 10 teammates; paid for advanced workflows.",
+      "source_url": "https://asana.com/pricing"
+    },
+    "slack_integration": {
+      "status": "native_free",
+      "source_url": "https://asana.com/apps/slack"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Asana AI Studio on paid plans.",
+      "source_url": "https://asana.com/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "source_url": "https://asana.com/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Full REST API and webhooks.",
+      "source_url": "https://developers.asana.com/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "csv",
+      "trello_json"
+    ],
+    "export_formats": [
+      "csv",
+      "json"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-25",
+    "trust_notes": [
+      {
+        "date": "2024-01-20",
+        "severity": "warning",
+        "summary": "Community forum has locked critical feedback threads and restricted visibility to logged-in forum members.",
+        "source_url": "https://forum.asana.com/"
+      }
+    ]
+  }
+}

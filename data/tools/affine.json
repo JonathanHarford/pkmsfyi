@@ -1,0 +1,128 @@
+{
+  "slug": "affine",
+  "name": "AFFiNE",
+  "tagline": "Open-source local-first workspace merging Notion-style docs with an infinite Edgeless whiteboard.",
+  "website_url": "https://affine.pro/",
+  "repo_url": "https://github.com/toeverything/AFFiNE",
+  "pricing_url": "https://affine.pro/pricing",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "pages_and_databases",
+    "spatial_canvas"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 2,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_generous",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 3,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "BlockSuite editor with Markdown shortcuts and export.",
+      "source_url": "https://docs.affine.pro/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://docs.affine.pro/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Page links and backlinks.",
+      "source_url": "https://docs.affine.pro/"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Kanban view inside database blocks.",
+      "source_url": "https://docs.affine.pro/"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "native_free",
+      "note": "Built-in mindmap nodes on Edgeless canvas.",
+      "source_url": "https://docs.affine.pro/"
+    },
+    "whiteboard_canvas": {
+      "status": "native_free",
+      "note": "Seamless toggle between Page mode and Edgeless infinite whiteboard.",
+      "source_url": "https://affine.pro/"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local-first storage in desktop app; self-hostable sync server.",
+      "source_url": "https://docs.affine.pro/self-host-affine"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free 10 GB AFFiNE Cloud or self-host.",
+      "source_url": "https://affine.pro/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Via AFFiNE Cloud or self-hosted server.",
+      "source_url": "https://affine.pro/pricing"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "CRDT-based real-time multiplayer.",
+      "source_url": "https://affine.pro/"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "AFFiNE AI add-on for writing and canvas generation.",
+      "source_url": "https://affine.pro/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "source_url": "https://affine.pro/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "GraphQL API and MCP integration on self-hosted/cloud.",
+      "source_url": "https://docs.affine.pro/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "notion_zip"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "pdf",
+      "png"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-02",
+    "commits_90d": 420,
+    "trust_notes": []
+  }
+}

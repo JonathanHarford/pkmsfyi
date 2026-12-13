@@ -1,0 +1,103 @@
+{
+  "slug": "daybridge",
+  "name": "Daybridge",
+  "tagline": "Time-blocking calendar and personal planning workspace for events, notes, and schedules.",
+  "website_url": "https://daybridge.com/",
+  "primary_category": "task_manager",
+  "mental_models": [
+    "pages_and_databases"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 1,
+  "tinkering_ceiling": 1,
+  "pricing_model": "freemium_generous",
+  "license_type": "proprietary",
+  "platforms": [
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "none",
+  "features": {
+    "plain_text_syntax": {
+      "status": "none"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "none"
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Calendar-first time-blocking interface.",
+      "source_url": "https://daybridge.com/"
+    },
+    "local_storage": {
+      "status": "none"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "source_url": "https://daybridge.com/"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://daybridge.com/"
+    },
+    "collaboration": {
+      "status": "none"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "none"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "ical",
+      "google_calendar"
+    ],
+    "export_formats": [
+      "ical"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "slowing",
+    "last_verified_date": "2026-12-13",
+    "trust_notes": [
+      {
+        "date": "2024-06-01",
+        "severity": "info",
+        "summary": "Long-running beta with narrow calendar focus rather than full PKM note management.",
+        "source_url": "https://daybridge.com/"
+      }
+    ]
+  }
+}

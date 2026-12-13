@@ -1,0 +1,122 @@
+{
+  "slug": "slite",
+  "name": "Slite",
+  "tagline": "Clean team knowledge base with doc verification and AI-powered workspace Q&A.",
+  "website_url": "https://slite.com/",
+  "pricing_url": "https://slite.com/pricing",
+  "primary_category": "team_wiki",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "ai_automated",
+  "learning_curve": 1,
+  "tinkering_ceiling": 1,
+  "pricing_model": "subscription_only",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 3,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown shortcuts supported in editor.",
+      "source_url": "https://slite.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://slite.com/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Doc mentions and references."
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "none"
+    },
+    "cloud_storage": {
+      "status": "native_paid",
+      "note": "Multi-tiered per-seat SaaS pricing.",
+      "source_url": "https://slite.com/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_paid",
+      "source_url": "https://slite.com/pricing"
+    },
+    "collaboration": {
+      "status": "native_paid",
+      "note": "Real-time team editing and verification workflows.",
+      "source_url": "https://slite.com/pricing"
+    },
+    "slack_integration": {
+      "status": "native_paid",
+      "source_url": "https://slite.com/integrations/slack"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Included in paid plans.",
+      "source_url": "https://slite.com/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "note": "Ask AI answers questions from verified team docs.",
+      "source_url": "https://slite.com/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_paid",
+      "source_url": "https://developers.slite.com/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "notion_zip",
+      "google_docs"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "pdf"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-10-15",
+    "trust_notes": [
+      {
+        "date": "2024-02-01",
+        "severity": "info",
+        "summary": "Focused on B2B team wikis with multi-tiered per-seat pricing; overkill for solo PKM users.",
+        "source_url": "https://slite.com/pricing"
+      }
+    ]
+  }
+}

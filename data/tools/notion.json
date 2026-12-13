@@ -1,0 +1,134 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "tagline": "Modular pages, relational databases, and team wikis in a cloud workspace.",
+  "website_url": "https://www.notion.so/",
+  "pricing_url": "https://www.notion.so/pricing",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "pages_and_databases"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 3,
+  "tinkering_ceiling": 4,
+  "pricing_model": "freemium_generous",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": false,
+  "mobile_quick_capture": 3,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown shortcuts supported on input; stored as proprietary blocks.",
+      "source_url": "https://www.notion.so/help/writing-and-editing-basics"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://www.notion.so/help/code-blocks"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Automatic backlinks via @mentions and page links.",
+      "source_url": "https://www.notion.so/help/create-links-and-backlinks"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Board database view.",
+      "source_url": "https://www.notion.so/help/boards"
+    },
+    "gantt_chart": {
+      "status": "native_free",
+      "note": "Timeline database view.",
+      "source_url": "https://www.notion.so/help/timelines"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none",
+      "note": "Requires third-party embeds (e.g. Miro, Whimsical)."
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Database calendar view plus standalone Notion Calendar app.",
+      "source_url": "https://www.notion.so/help/calendars"
+    },
+    "local_storage": {
+      "status": "none",
+      "note": "Cloud-first architecture with limited offline caching."
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "source_url": "https://www.notion.so/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://www.notion.so/desktop"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Free for solo + guests; team block limits on Free plan.",
+      "source_url": "https://www.notion.so/pricing"
+    },
+    "slack_integration": {
+      "status": "native_free",
+      "source_url": "https://www.notion.so/integrations/slack"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Notion AI requires paid add-on / Business tier.",
+      "source_url": "https://www.notion.so/product/ai"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "note": "Workspace Q&A included with Notion AI.",
+      "source_url": "https://www.notion.so/product/ai"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Official REST API and Notion MCP server.",
+      "source_url": "https://developers.notion.com/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "html",
+      "csv",
+      "evernote_enex",
+      "confluence",
+      "google_docs"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "csv",
+      "pdf"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-20",
+    "trust_notes": [
+      {
+        "date": "2025-01-15",
+        "severity": "info",
+        "summary": "Cloud-hosted without end-to-end encryption; offline mode remains limited compared to local-first tools.",
+        "source_url": "https://www.notion.so/help/security-and-privacy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "remnote",
+  "name": "RemNote",
+  "tagline": "Outliner PKM built around integrated spaced-repetition flashcards and PDF annotation.",
+  "website_url": "https://www.remnote.com/",
+  "pricing_url": "https://www.remnote.com/pricing",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "outliner_blocks"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 4,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_capped",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Outliner-native; Markdown export loses some flashcard/portal semantics.",
+      "source_url": "https://help.remnote.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "limited_buggy",
+      "note": "Supported, though code block formatting has historically had edge-case bugs."
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "References, portals, and backlinks.",
+      "source_url": "https://help.remnote.com/"
+    },
+    "graph_view": {
+      "status": "plugin",
+      "note": "Available via RemNote plugin marketplace.",
+      "source_url": "https://www.remnote.com/plugins"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Daily Documents calendar.",
+      "source_url": "https://help.remnote.com/"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local-only knowledge base mode available on desktop.",
+      "source_url": "https://help.remnote.com/"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "source_url": "https://www.remnote.com/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://www.remnote.com/pricing"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Shared knowledge bases and flashcard decks."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "AI flashcard generation on Pro AI tier.",
+      "source_url": "https://www.remnote.com/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "source_url": "https://www.remnote.com/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "plugin",
+      "note": "Plugin SDK for custom extensions.",
+      "source_url": "https://plugins.remnote.com/"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "opml",
+      "anki_apkg",
+      "roam_json",
+      "notion_zip"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "json",
+      "anki_apkg"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-19",
+    "trust_notes": []
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "slug": "appflowy",
+  "name": "AppFlowy",
+  "tagline": "Open-source, Flutter-built Notion alternative with local-first storage and self-hosting.",
+  "website_url": "https://appflowy.io/",
+  "repo_url": "https://github.com/AppFlowy-IO/AppFlowy",
+  "pricing_url": "https://appflowy.io/pricing",
+  "primary_category": "all_in_one",
+  "mental_models": [
+    "pages_and_databases"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 2,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_generous",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 3,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "limited_buggy",
+      "note": "Markdown shortcuts supported; some complex formatting differs from plain .md.",
+      "source_url": "https://docs.appflowy.io/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://docs.appflowy.io/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "source_url": "https://docs.appflowy.io/"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "note": "Native Kanban board database view.",
+      "source_url": "https://docs.appflowy.io/"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "source_url": "https://docs.appflowy.io/"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "Local-first storage; AppFlowy Cloud can be self-hosted.",
+      "source_url": "https://docs.appflowy.io/docs/appflowy/install-appflowy/installation-methods/docker"
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Free tier on AppFlowy Cloud or self-host.",
+      "source_url": "https://appflowy.io/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "note": "Synced via AppFlowy Cloud or self-hosted server.",
+      "source_url": "https://appflowy.io/pricing"
+    },
+    "collaboration": {
+      "status": "native_free",
+      "note": "Up to 2 members free; paid for larger teams.",
+      "source_url": "https://appflowy.io/pricing"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "AppFlowy AI (supports local Ollama or cloud models on paid plans).",
+      "source_url": "https://appflowy.io/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "source_url": "https://appflowy.io/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "Open source Rust/Flutter core; plugin ecosystem still early."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "csv",
+      "notion_zip"
+    ],
+    "export_formats": [
+      "markdown",
+      "csv",
+      "html"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-29",
+    "commits_90d": 310,
+    "trust_notes": []
+  }
+}

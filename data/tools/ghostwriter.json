@@ -1,0 +1,101 @@
+{
+  "slug": "ghostwriter",
+  "name": "Ghostwriter",
+  "tagline": "Distraction-free open-source Markdown writer maintained by the KDE community.",
+  "website_url": "https://ghostwriter.kde.org/",
+  "repo_url": "https://invent.kde.org/office/ghostwriter",
+  "primary_category": "minimal_editor",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 1,
+  "tinkering_ceiling": 2,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "desktop_oss"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 1,
+  "encryption": "none",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Pure local Markdown editing with Hemingway mode and live HTML preview.",
+      "source_url": "https://ghostwriter.kde.org/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free"
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "source_url": "https://ghostwriter.kde.org/"
+    },
+    "cloud_storage": {
+      "status": "none"
+    },
+    "cross_device_sync": {
+      "status": "none"
+    },
+    "collaboration": {
+      "status": "none"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "none"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "plain_text"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "pdf",
+      "docx",
+      "epub"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-09-10",
+    "commits_90d": 28,
+    "trust_notes": []
+  }
+}

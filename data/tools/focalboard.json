@@ -1,0 +1,109 @@
+{
+  "slug": "focalboard",
+  "name": "Focalboard",
+  "tagline": "Open-source, self-hosted Trello/Notion board alternative originally developed by Mattermost.",
+  "website_url": "https://www.focalboard.com/",
+  "repo_url": "https://github.com/mattermost-community/focalboard",
+  "primary_category": "task_manager",
+  "mental_models": [
+    "pages_and_databases",
+    "spatial_canvas"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 2,
+  "tinkering_ceiling": 2,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 1,
+  "encryption": "none",
+  "plain_text_export": "none",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown inside card content blocks."
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free"
+    },
+    "bidirectional_links": {
+      "status": "none"
+    },
+    "graph_view": {
+      "status": "none"
+    },
+    "kanban_board": {
+      "status": "native_free",
+      "source_url": "https://www.focalboard.com/"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free"
+    },
+    "local_storage": {
+      "status": "self_hosted_only",
+      "note": "Personal desktop or self-hosted server."
+    },
+    "cloud_storage": {
+      "status": "self_hosted_only"
+    },
+    "cross_device_sync": {
+      "status": "self_hosted_only"
+    },
+    "collaboration": {
+      "status": "self_hosted_only"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "none"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "trello_json",
+      "notion_zip",
+      "csv"
+    ],
+    "export_formats": [
+      "csv",
+      "focalboard_archive"
+    ],
+    "lock_in_risk": "high"
+  },
+  "health": {
+    "maintenance_status": "abandoned",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2023-09-15",
+    "commits_90d": 0,
+    "trust_notes": [
+      {
+        "date": "2023-10-01",
+        "severity": "warning",
+        "summary": "Mattermost moved Focalboard to community-maintained status and stopped active official development.",
+        "source_url": "https://github.com/mattermost-community/focalboard"
+      }
+    ]
+  }
+}
