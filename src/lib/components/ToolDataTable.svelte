@@ -65,7 +65,6 @@
 	let filterLicense = $state<LicenseType | 'all'>('all');
 	let filterOffline = $state(false);
 	let filterSelfHost = $state(false);
-	let expandedSlugs = $state<Record<string, boolean>>({});
 
 	const supportRank: Record<SupportLevel, number> = {
 		native_free: 5,
@@ -94,10 +93,6 @@
 			sortCol = col;
 			sortDir = col === 'name' ? 'asc' : 'desc';
 		}
-	}
-
-	function toggleExpand(slug: string) {
-		expandedSlugs = { ...expandedSlugs, [slug]: !expandedSlugs[slug] };
 	}
 
 	function resetTableFilters() {
@@ -188,7 +183,7 @@
 		return sortDir === 'asc' ? '↑' : '↓';
 	}
 
-	const totalCols = $derived(8 + (showMatch ? 1 : 0) + visibleFeatureCols.length);
+	const totalCols = $derived(7 + (showMatch ? 1 : 0) + visibleFeatureCols.length);
 </script>
 
 <div class="space-y-3">
@@ -358,9 +353,6 @@
 							</button>
 						</th>
 					{/each}
-					<th class="w-10 px-2 py-3 text-right font-semibold">
-						<span class="sr-only">Details</span>
-					</th>
 				</tr>
 			</thead>
 
@@ -375,7 +367,6 @@
 					{#each filteredSorted as { tool, scored }}
 						{@const inCompare = compareStore.has(tool.slug)}
 						{@const selfHost = isSelfHostable(tool)}
-						{@const expanded = Boolean(expandedSlugs[tool.slug])}
 						{@const caveatCount = (scored?.caveats.length ?? 0) + (scored?.warningTrustNotes.length ?? 0)}
 
 						<tr class="transition hover:bg-[var(--surface-hover)]">
@@ -404,13 +395,12 @@
 											{scored.score}%
 										</span>
 										{#if caveatCount > 0}
-											<button
-												type="button"
-												onclick={() => toggleExpand(tool.slug)}
+											<a
+												href={`/tools/${tool.slug}`}
 												class="text-[10px] font-medium text-[var(--paid-fg)] hover:underline"
 											>
 												{caveatCount} {caveatCount === 1 ? 'caveat' : 'caveats'}
-											</button>
+											</a>
 										{/if}
 									</div>
 								</td>
@@ -518,131 +508,7 @@
 									<SupportBadge status={tool.features[fk].status} compact />
 								</td>
 							{/each}
-
-							<td class="px-2 py-3 text-right">
-								<button
-									type="button"
-									onclick={() => toggleExpand(tool.slug)}
-									aria-expanded={expanded}
-									aria-label={`Toggle details for ${tool.name}`}
-									class="rounded px-2 py-1 font-mono text-xs text-[var(--fg-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
-								>
-									{expanded ? '−' : '+'}
-								</button>
-							</td>
 						</tr>
-
-						{#if expanded}
-							<tr class="bg-[var(--bg-subtle)]/50">
-								<td colspan={totalCols} class="px-5 py-4">
-									<div class="grid gap-4 sm:grid-cols-3">
-										{#if scored}
-											<div>
-												<div class="text-[11px] font-semibold uppercase tracking-wide text-[var(--pos-fg)]">
-													Why It Fits
-												</div>
-												{#if scored.whyItFits.length > 0}
-													<ul class="mt-1.5 space-y-1 text-xs">
-														{#each scored.whyItFits as fit}
-															<li>✓ {fit.detail ?? fit.label}</li>
-														{/each}
-													</ul>
-												{:else}
-													<p class="mt-1.5 text-xs text-[var(--fg-muted)]">Passes all Must Have criteria.</p>
-												{/if}
-											</div>
-
-											<div>
-												<div class="text-[11px] font-semibold uppercase tracking-wide text-[var(--paid-fg)]">
-													Caveats & Trade-offs
-												</div>
-												{#if scored.caveats.length === 0 && scored.warningTrustNotes.length === 0}
-													<p class="mt-1.5 text-xs text-[var(--fg-muted)]">No trade-offs against your criteria.</p>
-												{:else}
-													<ul class="mt-1.5 space-y-1 text-xs text-[var(--fg-muted)]">
-														{#each scored.caveats as caveat}
-															<li>
-																! {caveat.reason}
-																{#if caveat.source_url}
-																	<a
-																		href={caveat.source_url}
-																		target="_blank"
-																		rel="noopener noreferrer"
-																		class="ml-1 underline hover:text-[var(--fg)]"
-																	>
-																		source
-																	</a>
-																{/if}
-															</li>
-														{/each}
-														{#each scored.warningTrustNotes as note}
-															<li class="text-[var(--warn-fg)]">
-																⚠ {note.summary}
-																<a
-																	href={note.source_url}
-																	target="_blank"
-																	rel="noopener noreferrer"
-																	class="ml-1 underline"
-																>
-																	evidence
-																</a>
-															</li>
-														{/each}
-													</ul>
-												{/if}
-											</div>
-										{:else}
-											<div class="sm:col-span-2">
-												<div class="text-[11px] font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
-													Summary & Audited Notes
-												</div>
-												<p class="mt-1 text-xs text-[var(--fg)]">{tool.tagline}</p>
-												{#if tool.health.trust_notes.length > 0}
-													<ul class="mt-2 space-y-1 text-xs">
-														{#each tool.health.trust_notes as note}
-															<li class={note.severity === 'warning' ? 'text-[var(--warn-fg)]' : 'text-[var(--fg-muted)]'}>
-																{note.severity === 'warning' ? '⚠' : '•'} {note.summary}
-																<a
-																	href={note.source_url}
-																	target="_blank"
-																	rel="noopener noreferrer"
-																	class="ml-1 underline"
-																>
-																	source
-																</a>
-															</li>
-														{/each}
-													</ul>
-												{/if}
-											</div>
-										{/if}
-
-										<div class="flex flex-col items-start justify-between gap-2 sm:items-end">
-											<div class="text-xs text-[var(--fg-muted)] sm:text-right">
-												<div>Category: <strong class="text-[var(--fg)]">{CATEGORY_LABELS[tool.primary_category]}</strong></div>
-												<div>Verified: <span class="font-mono">{tool.health.last_verified_date}</span></div>
-											</div>
-											<div class="flex items-center gap-2">
-												<a
-													href={`/tools/${tool.slug}`}
-													class="rounded-md bg-[var(--fg)] px-3 py-1.5 text-xs font-medium text-[var(--bg)] hover:opacity-90"
-												>
-													Full Profile →
-												</a>
-												<a
-													href={tool.website_url}
-													target="_blank"
-													rel="noopener noreferrer"
-													class="rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--bg-subtle)]"
-												>
-													Website ↗
-												</a>
-											</div>
-										</div>
-									</div>
-								</td>
-							</tr>
-						{/if}
 					{/each}
 				{/if}
 			</tbody>

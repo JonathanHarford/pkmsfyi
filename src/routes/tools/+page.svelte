@@ -16,7 +16,7 @@
 			<h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">PKM Tool Directory</h1>
 			<p class="mt-1 text-sm text-[var(--fg-muted)]">
 				All {ALL_TOOLS.length} evidence-backed tools in one sortable, filterable table. Select up to
-				{MAX_COMPARE_TOOLS} tools to compare side-by-side, or expand any row for audited notes.
+				{MAX_COMPARE_TOOLS} tools to compare side-by-side, or click any tool for its full breakdown.
 			</p>
 		</div>
 		<a

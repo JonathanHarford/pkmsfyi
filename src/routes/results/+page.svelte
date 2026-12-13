@@ -93,7 +93,7 @@
 				{#if evaluation.eliminatedCount > 0}
 					({evaluation.eliminatedCount} eliminated by Must Haves)
 				{/if}
-				· Click <span class="font-mono">+</span> on any row to expand caveats & fit details.
+				· Click any tool for its full breakdown, or check boxes to compare side-by-side.
 			</p>
 		</div>
 
