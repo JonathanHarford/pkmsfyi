@@ -127,7 +127,7 @@ export function createDefaultQuizState(): QuizState {
 			android: 'dc'
 		},
 		core: {
-			active_development: 'nth',
+			active_development: 'dc',
 			works_offline: 'dc',
 			self_hostable: 'dc',
 			open_source: 'dc',
