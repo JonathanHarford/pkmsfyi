@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import ToolDataTable from '$lib/components/ToolDataTable.svelte';
 	import { ALL_TOOLS } from '$lib/data/tools';
+	import { wizardStore } from '$lib/stores/wizard.svelte';
 	import {
 		ALL_PLATFORMS,
 		CORE_CRITERIA_META,
@@ -25,6 +26,12 @@
 
 	const evaluation = $derived(evaluateTools(ALL_TOOLS, quizState));
 	const currentQuery = $derived(browser ? page.url.search : '');
+
+	$effect(() => {
+		if (browser) {
+			wizardStore.setQuery(page.url.search);
+		}
+	});
 
 	const tableRows = $derived(
 		evaluation.matches.map((scored) => ({
@@ -93,7 +100,7 @@
 				{#if evaluation.eliminatedCount > 0}
 					({evaluation.eliminatedCount} eliminated by Must Haves)
 				{/if}
-				· Click any tool for its full breakdown, or check boxes to compare side-by-side.
+				· Click any tool for its full breakdown.
 			</p>
 		</div>
 
@@ -154,6 +161,6 @@
 			</div>
 		</section>
 	{:else}
-		<ToolDataTable rows={tableRows} showMatch={true} {highlightFeatures} />
+		<ToolDataTable rows={tableRows} showMatch={true} allowCompare={false} {highlightFeatures} />
 	{/if}
 </div>

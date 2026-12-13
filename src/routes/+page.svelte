@@ -1,10 +1,12 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import CriterionIcon from '$lib/components/CriterionIcon.svelte';
 	import TriStateToggle from '$lib/components/TriStateToggle.svelte';
 	import { ALL_TOOLS } from '$lib/data/tools';
+	import { wizardStore } from '$lib/stores/wizard.svelte';
 	import {
 		ALL_PLATFORMS,
 		CORE_CRITERIA_META,
@@ -25,10 +27,26 @@
 	} from '$lib/schema/tool';
 
 	let quiz = $state<QuizState>(createDefaultQuizState());
+	let hydrated = $state(false);
 
 	onMount(() => {
 		if (page.url.search.length > 1) {
 			quiz = decodeQuizState(page.url.searchParams);
+			wizardStore.setQuery(page.url.search);
+		} else if (wizardStore.query) {
+			quiz = decodeQuizState(new URLSearchParams(wizardStore.query));
+			goto(`/?${wizardStore.query}`, { replaceState: true, keepFocus: true, noScroll: true });
+		}
+		hydrated = true;
+	});
+
+	$effect(() => {
+		if (!browser || !hydrated) return;
+		const qs = encodeQuizState(quiz).toString();
+		wizardStore.setQuery(qs);
+		const currentQs = page.url.search.startsWith('?') ? page.url.search.slice(1) : '';
+		if (qs !== currentQs) {
+			goto(qs ? `/?${qs}` : '/', { replaceState: true, keepFocus: true, noScroll: true });
 		}
 	});
 

@@ -4,7 +4,7 @@
 	import { getToolBySlug } from '$lib/data/tools';
 	import { compareStore, MAX_COMPARE_TOOLS } from '$lib/stores/compare.svelte';
 
-	const visible = $derived(compareStore.slugs.length > 0 && page.url.pathname !== '/compare');
+	const visible = $derived(compareStore.slugs.length > 0 && page.url.pathname === '/tools');
 	const compareHref = $derived(`/compare?tools=${compareStore.slugs.join(',')}`);
 </script>
 

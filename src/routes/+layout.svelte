@@ -3,13 +3,14 @@
 	import { page } from '$app/state';
 	import CompareBar from '$lib/components/CompareBar.svelte';
 	import { buildSuggestToolUrl } from '$lib/data/tools';
+	import { wizardStore } from '$lib/stores/wizard.svelte';
 
 	let { children } = $props();
 
-	const navItems = [
-		{ href: '/', label: 'Wizard' },
-		{ href: '/tools', label: 'All Tools' }
-	];
+	const navItems = $derived([
+		{ href: wizardStore.href, matchPath: '/', label: 'Wizard' },
+		{ href: '/tools', matchPath: '/tools', label: 'All Tools' }
+	]);
 </script>
 
 <svelte:head>
@@ -30,9 +31,9 @@
 			<nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
 				{#each navItems as item}
 					{@const active =
-						item.href === '/'
+						item.matchPath === '/'
 							? page.url.pathname === '/' || page.url.pathname === '/results'
-							: page.url.pathname.startsWith(item.href)}
+							: page.url.pathname.startsWith(item.matchPath)}
 					<a
 						href={item.href}
 						class={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
