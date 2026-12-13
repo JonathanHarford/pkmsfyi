@@ -95,6 +95,11 @@
       "status": "native_paid",
       "note": "Roam Depot JS extensions and Backend API.",
       "source_url": "https://roamresearch.com/"
+    },
+    "plugin_marketplace": {
+      "status": "native_paid",
+      "note": "Roam Depot community extension marketplace (requires Roam subscription).",
+      "source_url": "https://roamresearch.com/"
     }
   },
   "migration": {

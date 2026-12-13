@@ -73,6 +73,9 @@
     },
     "mcp_or_api_extensibility": {
       "status": "none"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

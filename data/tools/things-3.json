@@ -82,6 +82,9 @@
       "status": "native_free",
       "note": "URL scheme, AppleScript, and Apple Shortcuts.",
       "source_url": "https://culturedcode.com/things/support/articles/2803573/"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

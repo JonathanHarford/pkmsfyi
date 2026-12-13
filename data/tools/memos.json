@@ -84,6 +84,9 @@
       "status": "native_free",
       "note": "Full gRPC/REST API and webhooks.",
       "source_url": "https://usememos.com/docs/api"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

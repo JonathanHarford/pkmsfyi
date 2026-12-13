@@ -89,6 +89,11 @@
       "status": "native_free",
       "note": "Plugin API plus native GitHub, GitLab, Jira, and CalDAV integrations.",
       "source_url": "https://github.com/super-productivity/super-productivity"
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Plugin system for custom extensions and integrations.",
+      "source_url": "https://github.com/super-productivity/super-productivity"
     }
   },
   "migration": {

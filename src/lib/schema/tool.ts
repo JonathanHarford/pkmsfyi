@@ -130,6 +130,7 @@ export const FeaturesMapSchema = z.object({
 	slack_integration: FeatureEntrySchema,
 	ai_content_generation: FeatureEntrySchema,
 	ai_semantic_qa: FeatureEntrySchema,
+	plugin_marketplace: FeatureEntrySchema,
 	mcp_or_api_extensibility: FeatureEntrySchema
 });
 export type FeaturesMap = z.infer<typeof FeaturesMapSchema>;
@@ -290,9 +291,14 @@ export const FEATURE_LABELS: Record<
 		description: 'Ask natural-language questions and get answers synthesized from your notes',
 		group: 'Collaboration & AI'
 	},
+	plugin_marketplace: {
+		label: 'Plugin marketplace',
+		description: 'Install community-built plugins, themes, or extensions directly inside the app',
+		group: 'Collaboration & AI'
+	},
 	mcp_or_api_extensibility: {
 		label: 'API / MCP extensibility',
-		description: 'Official API, plugin SDK, or MCP server to automate workflows and connect external tools',
+		description: 'Official API or MCP server to automate workflows and connect external tools',
 		group: 'Collaboration & AI'
 	}
 };

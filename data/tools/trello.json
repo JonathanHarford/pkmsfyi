@@ -95,6 +95,11 @@
       "status": "native_free",
       "note": "Mature REST API and Power-Ups platform.",
       "source_url": "https://developer.atlassian.com/cloud/trello/"
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Trello Power-Ups marketplace (some third-party Power-Ups are paid).",
+      "source_url": "https://trello.com/power-ups"
     }
   },
   "migration": {

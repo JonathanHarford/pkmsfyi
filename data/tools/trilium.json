@@ -95,6 +95,10 @@
       "status": "native_free",
       "note": "Built-in JS scripting engine and ETAPI REST API.",
       "source_url": "https://triliumnext.github.io/Docs/Wiki/etapi.html"
+    },
+    "plugin_marketplace": {
+      "status": "limited_buggy",
+      "note": "Built-in JS scripting and community widgets, but no one-click in-app marketplace."
     }
   },
   "migration": {

@@ -1,0 +1,3438 @@
+# pkms.fyi — Open PKM Dataset
+# Tools: 36
+# Generated: 2026-12-13
+# License: Open data — primary source URLs included per claim.
+
+tools:
+  - slug: affine
+    name: AFFiNE
+    tagline: "Open-source local-first workspace merging Notion-style docs with an infinite Edgeless whiteboard."
+    website_url: "https://affine.pro/"
+    repo_url: "https://github.com/toeverything/AFFiNE"
+    pricing_url: "https://affine.pro/pricing"
+    primary_category: all_in_one
+    mental_models:
+      - pages_and_databases
+      - spatial_canvas
+    upkeep_model: manual
+    learning_curve: 2
+    tinkering_ceiling: 3
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 3
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: BlockSuite editor with Markdown shortcuts and export.
+        source_url: "https://docs.affine.pro/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://docs.affine.pro/"
+      bidirectional_links:
+        status: native_free
+        note: Page links and backlinks.
+        source_url: "https://docs.affine.pro/"
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: Kanban view inside database blocks.
+        source_url: "https://docs.affine.pro/"
+      gantt_chart:
+        status: none
+      mindmap:
+        status: native_free
+        note: "Built-in mindmap nodes on Edgeless canvas."
+        source_url: "https://docs.affine.pro/"
+      whiteboard_canvas:
+        status: native_free
+        note: Seamless toggle between Page mode and Edgeless infinite whiteboard.
+        source_url: "https://affine.pro/"
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: "Local-first storage in desktop app; self-hostable sync server."
+        source_url: "https://docs.affine.pro/self-host-affine"
+      cloud_storage:
+        status: native_free
+        note: "Free 10 GB AFFiNE Cloud or self-host."
+        source_url: "https://affine.pro/pricing"
+      cross_device_sync:
+        status: native_free
+        note: "Via AFFiNE Cloud or self-hosted server."
+        source_url: "https://affine.pro/pricing"
+      collaboration:
+        status: native_free
+        note: "CRDT-based real-time multiplayer."
+        source_url: "https://affine.pro/"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_paid
+        note: "AFFiNE AI add-on for writing and canvas generation."
+        source_url: "https://affine.pro/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        source_url: "https://affine.pro/pricing"
+      plugin_marketplace:
+        status: none
+        note: "No end-user plugin marketplace yet; developer extensions via BlockSuite."
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "GraphQL API and MCP integration on self-hosted/cloud; no end-user plugin marketplace (developer extensions via BlockSuite)."
+        source_url: "https://docs.affine.pro/"
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - notion_zip
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - png
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-12"
+      commits_90d: 420
+      commits_6m: 100
+      releases_6m: 29
+      trust_notes: []
+  - slug: anytype
+    name: Anytype
+    tagline: "Local-first, end-to-end encrypted object-based workspace synced peer-to-peer."
+    website_url: "https://anytype.io/"
+    repo_url: "https://github.com/anyproto/anytype-ts"
+    pricing_url: "https://anytype.io/pricing"
+    primary_category: pkm_networked
+    mental_models:
+      - object_based
+      - pages_and_databases
+    upkeep_model: manual
+    learning_curve: 4
+    tinkering_ceiling: 3
+    pricing_model: freemium_generous
+    license_type: source_available
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: e2ee_default
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: "Markdown shortcuts and export exist, but storage is binary protobuf objects."
+        source_url: "https://doc.anytype.io/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://doc.anytype.io/"
+      bidirectional_links:
+        status: native_free
+        note: Object relations and backlinks.
+        source_url: "https://doc.anytype.io/"
+      graph_view:
+        status: native_free
+        note: Visual object relationship graph.
+        source_url: "https://doc.anytype.io/"
+      kanban_board:
+        status: native_free
+        note: Kanban layout on Sets and Collections.
+        source_url: "https://doc.anytype.io/"
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: "Calendar layout for date-bearing objects."
+        source_url: "https://doc.anytype.io/"
+      local_storage:
+        status: native_free
+        note: "Local-first encrypted database on device."
+        source_url: "https://doc.anytype.io/"
+      cloud_storage:
+        status: native_free
+        note: "Free 1 GB encrypted backup node; paid plans for more storage or self-hostable."
+        source_url: "https://anytype.io/pricing"
+      cross_device_sync:
+        status: native_free
+        note: "Local P2P sync plus encrypted Any-Sync backup."
+        source_url: "https://doc.anytype.io/"
+      collaboration:
+        status: native_free
+        note: Shared Spaces for small teams.
+        source_url: "https://doc.anytype.io/"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: Local API / CLI still maturing compared to Obsidian or Notion.
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - notion_zip
+        - obsidian
+      export_formats:
+        - markdown
+        - protobuf_anyblock
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-06"
+      commits_90d: 185
+      commits_6m: 100
+      releases_6m: 22
+      trust_notes:
+        - date: "2024-03-01"
+          severity: warning
+          summary: "Uses Any Source Available License (ASAL), not an OSI-approved open-source license; product feels more closed than traditional OSS."
+          source_url: "https://github.com/anyproto/anytype-ts/blob/main/LICENSE.md"
+  - slug: apostrophe
+    name: Apostrophe
+    tagline: "Clean, focused GNOME Markdown editor for distraction-free writing on Linux."
+    website_url: "https://world.pages.gitlab.gnome.org/apostrophe/"
+    repo_url: "https://gitlab.gnome.org/World/apostrophe"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 1
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - desktop_oss
+    offline_first: true
+    mobile_quick_capture: 1
+    encryption: none
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Pure local Markdown files with focus mode.
+        source_url: "https://world.pages.gitlab.gnome.org/apostrophe/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+      cloud_storage:
+        status: none
+      cross_device_sync:
+        status: none
+      collaboration:
+        status: none
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - markdown
+        - plain_text
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - docx
+        - latex
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-10"
+      commits_90d: 19
+      commits_6m: 39
+      releases_6m: 1
+      trust_notes: []
+  - slug: appflowy
+    name: AppFlowy
+    tagline: "Open-source, Flutter-built Notion alternative with local-first storage and self-hosting."
+    website_url: "https://appflowy.io/"
+    repo_url: "https://github.com/AppFlowy-IO/AppFlowy"
+    pricing_url: "https://appflowy.io/pricing"
+    primary_category: all_in_one
+    mental_models:
+      - pages_and_databases
+    upkeep_model: manual
+    learning_curve: 2
+    tinkering_ceiling: 3
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 3
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Markdown shortcuts supported; some complex formatting differs from plain .md.
+        source_url: "https://docs.appflowy.io/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://docs.appflowy.io/"
+      bidirectional_links:
+        status: native_free
+        source_url: "https://docs.appflowy.io/"
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: Native Kanban board database view.
+        source_url: "https://docs.appflowy.io/"
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        source_url: "https://docs.appflowy.io/"
+      local_storage:
+        status: native_free
+        note: "Local-first storage; AppFlowy Cloud can be self-hosted."
+        source_url: "https://docs.appflowy.io/docs/appflowy/install-appflowy/installation-methods/docker"
+      cloud_storage:
+        status: native_free
+        note: "Free tier on AppFlowy Cloud or self-host."
+        source_url: "https://appflowy.io/pricing"
+      cross_device_sync:
+        status: native_free
+        note: "Synced via AppFlowy Cloud or self-hosted server."
+        source_url: "https://appflowy.io/pricing"
+      collaboration:
+        status: native_free
+        note: Up to 2 members free; paid for larger teams.
+        source_url: "https://appflowy.io/pricing"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_paid
+        note: AppFlowy AI (supports local Ollama or cloud models on paid plans).
+        source_url: "https://appflowy.io/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        source_url: "https://appflowy.io/pricing"
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: Open source Rust/Flutter core; plugin ecosystem still early.
+    migration:
+      import_formats:
+        - markdown
+        - csv
+        - notion_zip
+      export_formats:
+        - markdown
+        - csv
+        - html
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-11"
+      commits_90d: 310
+      commits_6m: 2
+      releases_6m: 21
+      trust_notes: []
+  - slug: asana
+    name: Asana
+    tagline: "Enterprise project and task management platform with boards, timelines, and goals."
+    website_url: "https://asana.com/"
+    pricing_url: "https://asana.com/pricing"
+    primary_category: task_manager
+    mental_models:
+      - pages_and_databases
+    upkeep_model: semi_automated
+    learning_curve: 3
+    tinkering_ceiling: 3
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: none
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Limited Markdown shortcuts inside task descriptions.
+      code_blocks_syntax_highlighting:
+        status: none
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        source_url: "https://asana.com/"
+      gantt_chart:
+        status: native_paid
+        note: Timeline / Gantt view requires Starter tier or above.
+        source_url: "https://asana.com/pricing"
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        source_url: "https://asana.com/"
+      local_storage:
+        status: none
+      cloud_storage:
+        status: native_free
+        source_url: "https://asana.com/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://asana.com/"
+      collaboration:
+        status: native_free
+        note: Free for up to 10 teammates; paid for advanced workflows.
+        source_url: "https://asana.com/pricing"
+      slack_integration:
+        status: native_free
+        source_url: "https://asana.com/apps/slack"
+      ai_content_generation:
+        status: native_paid
+        note: Asana AI Studio on paid plans.
+        source_url: "https://asana.com/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        source_url: "https://asana.com/pricing"
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Full REST API and webhooks.
+        source_url: "https://developers.asana.com/"
+    migration:
+      import_formats:
+        - csv
+        - trello_json
+      export_formats:
+        - csv
+        - json
+      lock_in_risk: high
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-25"
+      trust_notes:
+        - date: "2024-01-20"
+          severity: warning
+          summary: "Community forum has locked critical feedback threads and restricted visibility to logged-in forum members."
+          source_url: "https://forum.asana.com/"
+  - slug: bear
+    name: Bear 2
+    tagline: "Fast, native Markdown notes app crafted exclusively for Apple devices with nested tags."
+    website_url: "https://bear.app/"
+    pricing_url: "https://bear.app/faq/#pricing"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - macos
+      - ios
+    offline_first: true
+    mobile_quick_capture: 5
+    encryption: e2ee_optional
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: "CommonMark-compatible Markdown with tables and folding."
+        source_url: "https://bear.app/faq/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        note: 150+ languages highlighted natively.
+        source_url: "https://bear.app/"
+      bidirectional_links:
+        status: native_free
+        note: Wiki links and Backlinks panel in Bear 2.
+        source_url: "https://bear.app/faq/"
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: Local SQLite store on Apple devices.
+      cloud_storage:
+        status: native_paid
+        note: iCloud sync requires Bear Pro ($2.99/mo).
+        source_url: "https://bear.app/faq/#pricing"
+      cross_device_sync:
+        status: native_paid
+        note: Requires Bear Pro subscription for iCloud sync.
+        source_url: "https://bear.app/faq/#pricing"
+      collaboration:
+        status: none
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "Rich x-callback-url API and Apple Shortcuts."
+        source_url: "https://bear.app/faq/x-callback-url-scheme-documentation/"
+    migration:
+      import_formats:
+        - markdown
+        - textbundle
+        - html
+        - evernote_enex
+      export_formats:
+        - markdown
+        - textbundle
+        - html
+        - pdf
+        - docx
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-01"
+      trust_notes:
+        - date: "2024-01-15"
+          severity: info
+          summary: "Apple ecosystem only (macOS, iOS, iPadOS); no Windows, Linux, or Android apps."
+          source_url: "https://bear.app/"
+  - slug: capacities
+    name: Capacities
+    tagline: "Object-based studio for networked notes, daily calendars, and structured media types."
+    website_url: "https://capacities.io/"
+    pricing_url: "https://capacities.io/pricing"
+    primary_category: pkm_networked
+    mental_models:
+      - object_based
+      - pages_and_databases
+    upkeep_model: semi_automated
+    learning_curve: 3
+    tinkering_ceiling: 3
+    pricing_model: freemium_generous
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown shortcuts in block editor with full Markdown export.
+        source_url: "https://docs.capacities.io/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://docs.capacities.io/"
+      bidirectional_links:
+        status: native_free
+        note: Object backlinks and contextual references.
+        source_url: "https://docs.capacities.io/"
+      graph_view:
+        status: native_free
+        note: Visual object connection graph.
+        source_url: "https://docs.capacities.io/"
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: "Built-in Daily Notes calendar timeline."
+        source_url: "https://docs.capacities.io/"
+      local_storage:
+        status: limited_buggy
+        note: "Offline cache on desktop/mobile; cloud-first sync architecture."
+      cloud_storage:
+        status: native_free
+        note: "Unlimited objects on Free plan; Pro/Believer unlocks AI, queries, and advanced integrations."
+        source_url: "https://capacities.io/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://capacities.io/pricing"
+      collaboration:
+        status: limited_buggy
+        note: "Public read-only web sharing; real-time multiplayer spaces not yet full team wiki."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_paid
+        note: Capacities AI Assistant requires Pro/Believer plan.
+        source_url: "https://capacities.io/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        source_url: "https://capacities.io/pricing"
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Official REST API for saving weblinks and daily notes.
+        source_url: "https://api.capacities.io/docs"
+    migration:
+      import_formats:
+        - markdown
+      export_formats:
+        - markdown
+        - json
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-28"
+      trust_notes:
+        - date: "2025-05-01"
+          severity: info
+          summary: "Cloud-first proprietary app without end-to-end encryption; offline mode caches data locally but is not local-first."
+          source_url: "https://docs.capacities.io/"
+  - slug: coda
+    name: Coda
+    tagline: "Doc-meets-app workspace combining rich documents, programmable tables, and Packs."
+    website_url: "https://coda.io/"
+    pricing_url: "https://coda.io/pricing"
+    primary_category: all_in_one
+    mental_models:
+      - pages_and_databases
+    upkeep_model: semi_automated
+    learning_curve: 4
+    tinkering_ceiling: 4
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 2
+    encryption: transit_and_rest_only
+    plain_text_export: limited_buggy
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Partial Markdown paste/shortcuts; proprietary doc model.
+        source_url: "https://help.coda.io/"
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: Basic code blocks; syntax highlighting requested by users for years.
+        source_url: "https://community.coda.io/"
+      bidirectional_links:
+        status: native_free
+        note: Page mentions and relational table lookups.
+        source_url: "https://help.coda.io/"
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: Card/board view on tables.
+        source_url: "https://help.coda.io/"
+      gantt_chart:
+        status: native_free
+        note: Timeline view on tables.
+        source_url: "https://help.coda.io/"
+      mindmap:
+        status: plugin
+        note: Via Packs / Mermaid embeds.
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        source_url: "https://help.coda.io/"
+      local_storage:
+        status: none
+      cloud_storage:
+        status: native_free
+        note: Doc size caps on Free plan; paid per Doc Maker.
+        source_url: "https://coda.io/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://coda.io/"
+      collaboration:
+        status: native_free
+        note: "Real-time multiplayer docs; editors are free, makers pay."
+        source_url: "https://coda.io/pricing"
+      slack_integration:
+        status: native_free
+        note: Official Slack Pack.
+        source_url: "https://coda.io/packs/slack-1003"
+      ai_content_generation:
+        status: native_paid
+        note: Coda AI included in paid tiers.
+        source_url: "https://coda.io/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        source_url: "https://coda.io/pricing"
+      plugin_marketplace:
+        status: native_free
+        note: Coda Packs gallery for integrations and custom building blocks.
+        source_url: "https://coda.io/packs"
+      mcp_or_api_extensibility:
+        status: native_free
+        note: REST API and custom Packs SDK.
+        source_url: "https://coda.io/developers"
+    migration:
+      import_formats:
+        - markdown
+        - csv
+        - notion_zip
+        - google_docs
+      export_formats:
+        - pdf
+        - csv
+        - html
+      lock_in_risk: high
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-05"
+      trust_notes:
+        - date: "2024-02-12"
+          severity: warning
+          summary: "Long-standing community requests (such as native code syntax highlighting) went unresolved for 4+ years."
+          source_url: "https://community.coda.io/"
+  - slug: craft
+    name: Craft
+    tagline: "Design-forward document and note app with deep Apple ecosystem polish and rich sharing."
+    website_url: "https://www.craft.do/"
+    pricing_url: "https://www.craft.do/pricing"
+    primary_category: all_in_one
+    mental_models:
+      - files_and_folders
+      - pages_and_databases
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - web
+      - ios
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown input and export; rich card/block UI.
+        source_url: "https://support.craft.do/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://support.craft.do/"
+      bidirectional_links:
+        status: native_free
+        note: "Backlinks and nested sub-pages."
+        source_url: "https://support.craft.do/"
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: native_free
+        note: "Built-in Whiteboards on Apple platforms."
+        source_url: "https://www.craft.do/"
+      calendar_view:
+        status: native_free
+        note: Daily Notes integrated with Apple/Google Calendar.
+        source_url: "https://www.craft.do/"
+      local_storage:
+        status: native_free
+        note: Supports External Locations (local folder storage) on Apple devices.
+        source_url: "https://support.craft.do/"
+      cloud_storage:
+        status: native_free
+        note: Free tier capped on docs/storage; Plus subscription unlocks unlimited.
+        source_url: "https://www.craft.do/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://www.craft.do/"
+      collaboration:
+        status: native_paid
+        note: "Team spaces and real-time collaboration require paid tiers."
+        source_url: "https://www.craft.do/pricing"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_paid
+        note: Craft AI Assistant on paid plans.
+        source_url: "https://www.craft.do/pricing"
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: limited_buggy
+        note: Limited Craft eXtensions ecosystem compared to Obsidian or Logseq.
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: URL schemes and Apple Shortcuts; limited server API.
+    migration:
+      import_formats:
+        - markdown
+        - textbundle
+        - bear_bear2bk
+      export_formats:
+        - markdown
+        - textbundle
+        - pdf
+        - docx
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-22"
+      trust_notes:
+        - date: "2025-01-10"
+          severity: info
+          summary: Best experience is on macOS/iOS; no native Android app (web only on Android).
+          source_url: "https://www.craft.do/"
+  - slug: daybridge
+    name: Daybridge
+    tagline: "Time-blocking calendar and personal planning workspace for events, notes, and schedules."
+    website_url: "https://daybridge.com/"
+    primary_category: task_manager
+    mental_models:
+      - pages_and_databases
+    upkeep_model: semi_automated
+    learning_curve: 1
+    tinkering_ceiling: 1
+    pricing_model: freemium_generous
+    license_type: proprietary
+    platforms:
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: none
+    features:
+      plain_text_syntax:
+        status: none
+      code_blocks_syntax_highlighting:
+        status: none
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: "Calendar-first time-blocking interface."
+        source_url: "https://daybridge.com/"
+      local_storage:
+        status: none
+      cloud_storage:
+        status: native_free
+        source_url: "https://daybridge.com/"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://daybridge.com/"
+      collaboration:
+        status: none
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - ical
+        - google_calendar
+      export_formats:
+        - ical
+      lock_in_risk: high
+    health:
+      maintenance_status: slowing
+      last_verified_date: "2026-12-13"
+      trust_notes:
+        - date: "2024-06-01"
+          severity: info
+          summary: "Long-running beta with narrow calendar focus rather than full PKM note management."
+          source_url: "https://daybridge.com/"
+  - slug: dendron
+    name: Dendron
+    tagline: "Hierarchical, developer-focused Markdown PKM built as a VS Code extension."
+    website_url: "https://www.dendron.so/"
+    repo_url: "https://github.com/dendronhq/dendron"
+    primary_category: pkm_networked
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 5
+    tinkering_ceiling: 5
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+    offline_first: true
+    mobile_quick_capture: 1
+    encryption: none
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: "Dot-delimited hierarchical local Markdown files."
+        source_url: "https://wiki.dendron.so/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        note: Full VS Code editor highlighting.
+      bidirectional_links:
+        status: native_free
+        source_url: "https://wiki.dendron.so/"
+      graph_view:
+        status: native_free
+        source_url: "https://wiki.dendron.so/"
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: "Built-in calendar view for daily journals."
+      local_storage:
+        status: native_free
+        note: "Local Git-backed Markdown files."
+      cloud_storage:
+        status: none
+        note: Sync via Git repositories.
+      cross_device_sync:
+        status: self_hosted_only
+        note: Manual/automated Git sync.
+      collaboration:
+        status: self_hosted_only
+        note: "Async collaboration via Git commits and pull requests (no live co-editing)."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: native_free
+        note: Full VS Code Extensions Marketplace.
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "CLI, Pods import/export, and VS Code API."
+    migration:
+      import_formats:
+        - markdown
+        - notion_zip
+        - obsidian
+        - airtable
+      export_formats:
+        - markdown
+        - html
+        - json
+      lock_in_risk: low
+    health:
+      maintenance_status: abandoned
+      last_verified_date: "2026-12-13"
+      last_release_date: "2025-11-13"
+      commits_90d: 0
+      commits_6m: 0
+      releases_6m: 0
+      trust_notes:
+        - date: "2023-03-15"
+          severity: warning
+          summary: Dendron team pivoted away from active development; project is in community maintenance mode.
+          source_url: "https://github.com/dendronhq/dendron"
+  - slug: docmost
+    name: Docmost
+    tagline: "Open-source, self-hosted collaborative wiki and documentation platform with real-time editing and diagrams."
+    website_url: "https://docmost.com/"
+    repo_url: "https://github.com/docmost/docmost"
+    pricing_url: "https://docmost.com/pricing"
+    primary_category: team_wiki
+    mental_models:
+      - files_and_folders
+      - pages_and_databases
+    upkeep_model: manual
+    learning_curve: 2
+    tinkering_ceiling: 3
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - web
+    offline_first: false
+    mobile_quick_capture: 2
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown shortcuts and export inside a rich block editor.
+        source_url: "https://docmost.com/docs"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://docmost.com/docs"
+      bidirectional_links:
+        status: native_free
+        note: Internal page links and mentions.
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: native_free
+        note: "Built-in Mermaid, Draw.io, and Excalidraw diagram blocks."
+        source_url: "https://docmost.com/"
+      whiteboard_canvas:
+        status: native_free
+        note: Embedded Excalidraw and Draw.io canvas blocks.
+        source_url: "https://docmost.com/"
+      calendar_view:
+        status: none
+      local_storage:
+        status: self_hosted_only
+        note: "Self-hosted via Docker Compose (Postgres + Redis)."
+        source_url: "https://docmost.com/docs/installation"
+      cloud_storage:
+        status: self_hosted_only
+      cross_device_sync:
+        status: self_hosted_only
+        note: "Web-based sync via your self-hosted instance."
+      collaboration:
+        status: native_free
+        note: "CRDT-powered real-time multiplayer editing, comments, and spaces."
+        source_url: "https://docmost.com/"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: API and enterprise SSO are evolving across Community and Enterprise editions.
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - notion_zip
+        - confluence
+      export_formats:
+        - markdown
+        - html
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-10"
+      trust_notes:
+        - date: "2025-03-01"
+          severity: info
+          summary: "Core app is AGPL-3.0 open source; enterprise SSO/SAML features are paid Enterprise add-ons."
+          source_url: "https://docmost.com/pricing"
+  - slug: fibery
+    name: Fibery
+    tagline: "Relational work and knowledge platform combining custom object databases, docs, and whiteboards."
+    website_url: "https://fibery.io/"
+    pricing_url: "https://fibery.io/pricing"
+    primary_category: all_in_one
+    mental_models:
+      - object_based
+      - pages_and_databases
+      - spatial_canvas
+    upkeep_model: semi_automated
+    learning_curve: 5
+    tinkering_ceiling: 5
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - web
+    offline_first: false
+    mobile_quick_capture: 2
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown shortcuts and export for rich text fields.
+        source_url: "https://the.fibery.io/@public/User_Guide"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://the.fibery.io/@public/User_Guide"
+      bidirectional_links:
+        status: native_free
+        note: "Entity mentions, bi-directional relations, and highlights."
+        source_url: "https://the.fibery.io/@public/User_Guide"
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        source_url: "https://fibery.io/"
+      gantt_chart:
+        status: native_free
+        note: Timeline / roadmap view.
+        source_url: "https://fibery.io/"
+      mindmap:
+        status: native_free
+        note: "Diagramming on built-in Whiteboards."
+        source_url: "https://fibery.io/"
+      whiteboard_canvas:
+        status: native_free
+        note: "Built-in Whiteboards linked to live database entities."
+        source_url: "https://fibery.io/"
+      calendar_view:
+        status: native_free
+        source_url: "https://fibery.io/"
+      local_storage:
+        status: none
+      cloud_storage:
+        status: native_free
+        note: "Free solo plan; per-seat pricing for teams."
+        source_url: "https://fibery.io/pricing"
+      cross_device_sync:
+        status: native_free
+        note: Web app only; mobile experience is limited.
+      collaboration:
+        status: native_paid
+        note: "Multi-user workspaces require paid seats."
+        source_url: "https://fibery.io/pricing"
+      slack_integration:
+        status: native_free
+        source_url: "https://fibery.io/"
+      ai_content_generation:
+        status: native_free
+        note: "Built-in AI assistant and automations."
+        source_url: "https://fibery.io/pricing"
+      ai_semantic_qa:
+        status: native_free
+        source_url: "https://fibery.io/pricing"
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: GraphQL/JSON API and custom webhooks.
+        source_url: "https://api.fibery.io/"
+    migration:
+      import_formats:
+        - markdown
+        - csv
+        - notion_zip
+        - jira
+      export_formats:
+        - markdown
+        - csv
+        - json
+      lock_in_risk: high
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-26"
+      trust_notes: []
+  - slug: foam
+    name: Foam
+    tagline: "Open-source, local-first Markdown knowledge base and graph extension for VS Code."
+    website_url: "https://foam.md/"
+    repo_url: "https://github.com/foambubble/foam"
+    primary_category: pkm_networked
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 4
+    tinkering_ceiling: 5
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+    offline_first: true
+    mobile_quick_capture: 1
+    encryption: none
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Pure local Markdown files edited directly in VS Code.
+        source_url: "https://foam.md/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        note: Full VS Code syntax highlighting and language tooling.
+      bidirectional_links:
+        status: native_free
+        note: "Wikilinks, auto-updated references, and backlinks panel."
+        source_url: "https://foam.md/"
+      graph_view:
+        status: native_free
+        note: "Built-in interactive note graph inside VS Code."
+        source_url: "https://foam.md/"
+      kanban_board:
+        status: plugin
+        note: "Via third-party VS Code extensions."
+      gantt_chart:
+        status: plugin
+        note: Via VS Code Mermaid preview extensions.
+      mindmap:
+        status: plugin
+        note: Via VS Code Markmap extensions.
+      whiteboard_canvas:
+        status: plugin
+        note: Via VS Code Excalidraw extension.
+      calendar_view:
+        status: native_free
+        note: Daily notes templates and commands.
+      local_storage:
+        status: native_free
+        note: "100% local Markdown files in any Git repo or folder."
+      cloud_storage:
+        status: none
+        note: "Sync via Git, iCloud, Syncthing, or Dropbox."
+      cross_device_sync:
+        status: self_hosted_only
+        note: BYO Git or folder sync.
+      collaboration:
+        status: self_hosted_only
+        note: Async collaboration via Git commits and pull requests (or VS Code Live Share).
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: plugin
+        note: Works with any VS Code AI coding assistant.
+      ai_semantic_qa:
+        status: plugin
+        note: Works with VS Code workspace chat/MCP extensions.
+      plugin_marketplace:
+        status: native_free
+        note: Full VS Code Extensions Marketplace.
+        source_url: "https://foam.md/"
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "Full VS Code extension ecosystem and plain-file CLI/MCP compatibility."
+    migration:
+      import_formats:
+        - markdown
+        - plain_text
+        - obsidian
+      export_formats:
+        - markdown
+        - plain_text
+        - html
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-01"
+      trust_notes: []
+  - slug: focalboard
+    name: Focalboard
+    tagline: "Open-source, self-hosted Trello/Notion board alternative originally developed by Mattermost."
+    website_url: "https://www.focalboard.com/"
+    repo_url: "https://github.com/mattermost-community/focalboard"
+    primary_category: task_manager
+    mental_models:
+      - pages_and_databases
+      - spatial_canvas
+    upkeep_model: manual
+    learning_curve: 2
+    tinkering_ceiling: 2
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+    offline_first: true
+    mobile_quick_capture: 1
+    encryption: none
+    plain_text_export: none
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown inside card content blocks.
+      code_blocks_syntax_highlighting:
+        status: native_free
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        source_url: "https://www.focalboard.com/"
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+      local_storage:
+        status: self_hosted_only
+        note: "Personal desktop or self-hosted server."
+      cloud_storage:
+        status: self_hosted_only
+      cross_device_sync:
+        status: self_hosted_only
+      collaboration:
+        status: self_hosted_only
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - trello_json
+        - notion_zip
+        - csv
+      export_formats:
+        - csv
+        - focalboard_archive
+      lock_in_risk: high
+    health:
+      maintenance_status: slowing
+      last_verified_date: "2026-12-13"
+      last_release_date: "2024-06-13"
+      commits_90d: 0
+      commits_6m: 0
+      releases_6m: 0
+      trust_notes:
+        - date: "2023-10-01"
+          severity: warning
+          summary: "Mattermost moved Focalboard to community-maintained status and stopped active official development."
+          source_url: "https://github.com/mattermost-community/focalboard"
+  - slug: ghostwriter
+    name: Ghostwriter
+    tagline: "Distraction-free open-source Markdown writer maintained by the KDE community."
+    website_url: "https://ghostwriter.kde.org/"
+    repo_url: "https://invent.kde.org/office/ghostwriter"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - desktop_oss
+    offline_first: true
+    mobile_quick_capture: 1
+    encryption: none
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Pure local Markdown editing with Hemingway mode and live HTML preview.
+        source_url: "https://ghostwriter.kde.org/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        source_url: "https://ghostwriter.kde.org/"
+      cloud_storage:
+        status: none
+      cross_device_sync:
+        status: none
+      collaboration:
+        status: none
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - markdown
+        - plain_text
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - docx
+        - epub
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-13"
+      commits_90d: 28
+      commits_6m: 63
+      releases_6m: 0
+      trust_notes: []
+  - slug: joplin
+    name: Joplin
+    tagline: "Open-source, end-to-end encrypted Markdown notebook with flexible sync targets."
+    website_url: "https://joplinapp.org/"
+    repo_url: "https://github.com/laurent22/joplin"
+    pricing_url: "https://joplinapp.org/plans/"
+    primary_category: pkm_networked
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 2
+    tinkering_ceiling: 4
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: e2ee_optional
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown notes stored in local SQLite with full .md export.
+        source_url: "https://joplinapp.org/help/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        note: Supported in Markdown view; occasional WYSIWYG mode quirks.
+        source_url: "https://joplinapp.org/help/"
+      bidirectional_links:
+        status: plugin
+        note: Note links native; automatic backlinks via community plugin.
+        source_url: "https://joplinapp.org/plugins/"
+      graph_view:
+        status: plugin
+        note: Via community Note Link System / Graph UI plugins.
+        source_url: "https://joplinapp.org/plugins/"
+      kanban_board:
+        status: plugin
+        note: Via community YesYouKan / Kanban plugins.
+        source_url: "https://joplinapp.org/plugins/"
+      gantt_chart:
+        status: native_free
+        note: Mermaid diagram rendering built in.
+      mindmap:
+        status: plugin
+        note: Via community plugins.
+      whiteboard_canvas:
+        status: plugin
+        note: Via community Freehand Drawing / Excalidraw plugins.
+      calendar_view:
+        status: plugin
+        note: Via community plugins.
+      local_storage:
+        status: native_free
+        note: "100% local SQLite database."
+        source_url: "https://joplinapp.org/"
+      cloud_storage:
+        status: native_free
+        note: "Sync free via WebDAV, Nextcloud, S3, Dropbox, OneDrive, or paid Joplin Cloud."
+        source_url: "https://joplinapp.org/help/apps/sync/"
+      cross_device_sync:
+        status: native_free
+        note: E2EE sync across all devices using your own cloud or Joplin Cloud.
+        source_url: "https://joplinapp.org/help/apps/sync/"
+      collaboration:
+        status: native_paid
+        note: "Shared notebooks via Joplin Cloud or self-hosted Joplin Server; async sync only (no live co-editing)."
+        source_url: "https://joplinapp.org/plans/"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: plugin
+        note: Via community plugins.
+      ai_semantic_qa:
+        status: plugin
+        note: Via community plugins.
+      plugin_marketplace:
+        status: native_free
+        note: "Built-in community plugin directory and one-click installer."
+        source_url: "https://joplinapp.org/plugins/"
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Local Clipper REST API and JS plugin API.
+        source_url: "https://joplinapp.org/api/references/rest_api/"
+    migration:
+      import_formats:
+        - markdown
+        - evernote_enex
+        - html
+        - jex
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - jex
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-26"
+      commits_90d: 260
+      commits_6m: 100
+      releases_6m: 17
+      trust_notes: []
+  - slug: logseq
+    name: Logseq
+    tagline: "Open-source, local-first outliner for daily journals, backlinks, and block-level knowledge graphs."
+    website_url: "https://logseq.com/"
+    repo_url: "https://github.com/logseq/logseq"
+    pricing_url: "https://logseq.com/pricing"
+    primary_category: pkm_networked
+    mental_models:
+      - outliner_blocks
+      - spatial_canvas
+    upkeep_model: manual
+    learning_curve: 4
+    tinkering_ceiling: 5
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 3
+    encryption: e2ee_optional
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: "Supports Markdown and Org-mode, but bullet-first outliner syntax has quirks in other editors."
+        source_url: "https://docs.logseq.com/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://docs.logseq.com/"
+      bidirectional_links:
+        status: native_free
+        note: "Block-level references, embeds, and page backlinks."
+        source_url: "https://docs.logseq.com/"
+      graph_view:
+        status: native_free
+        source_url: "https://docs.logseq.com/"
+      kanban_board:
+        status: plugin
+        note: Via community Kanban plugins.
+      gantt_chart:
+        status: plugin
+        note: Via community plugins.
+      mindmap:
+        status: plugin
+        note: Via Markmap / mindmap community plugins.
+      whiteboard_canvas:
+        status: native_free
+        note: "Built-in Whiteboards for spatial note arrangement."
+        source_url: "https://docs.logseq.com/"
+      calendar_view:
+        status: plugin
+        note: Daily journals built in; calendar grid via plugins.
+      local_storage:
+        status: native_free
+        note: "100% local Markdown/Org or local DB graph."
+        source_url: "https://docs.logseq.com/"
+      cloud_storage:
+        status: native_paid
+        note: Optional E2EE Logseq Sync via paid tier; or DIY via Git/Syncthing.
+        source_url: "https://logseq.com/pricing"
+      cross_device_sync:
+        status: native_paid
+        note: Official E2EE Sync is paid; free via Git/iCloud/Syncthing.
+        source_url: "https://logseq.com/pricing"
+      collaboration:
+        status: none
+        note: "Primarily single-user local graph."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: plugin
+        note: Via community LLM plugins.
+      ai_semantic_qa:
+        status: plugin
+        note: Via community plugins.
+      plugin_marketplace:
+        status: native_free
+        note: "Built-in community plugin and theme marketplace."
+        source_url: "https://docs.logseq.com/"
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Plugin SDK and Datalog query engine.
+        source_url: "https://docs.logseq.com/"
+    migration:
+      import_formats:
+        - markdown
+        - org_mode
+        - roam_json
+        - opml
+      export_formats:
+        - markdown
+        - org_mode
+        - edn
+        - json
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-13"
+      commits_90d: 190
+      commits_6m: 100
+      releases_6m: 5
+      trust_notes:
+        - date: "2025-06-01"
+          severity: info
+          summary: Ongoing architectural transition toward an optional SQLite DB graph alongside classic Markdown files.
+          source_url: "https://github.com/logseq/logseq"
+  - slug: memos
+    name: Memos
+    tagline: "Lightweight, self-hosted open-source personal note timeline built with Markdown and zero bloat."
+    website_url: "https://usememos.com/"
+    repo_url: "https://github.com/usememos/memos"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 3
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - web
+    offline_first: false
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: "Markdown-native short notes, tags, and checklists."
+        source_url: "https://usememos.com/docs"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://usememos.com/docs"
+      bidirectional_links:
+        status: native_free
+        note: "Memo-to-memo references and tag filtering."
+        source_url: "https://usememos.com/docs"
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: "Activity heatmap and date-filtered timeline."
+        source_url: "https://usememos.com/docs"
+      local_storage:
+        status: self_hosted_only
+        note: "Self-hosted single Go binary with SQLite, Postgres, or MySQL."
+        source_url: "https://usememos.com/docs/install/container-install"
+      cloud_storage:
+        status: self_hosted_only
+      cross_device_sync:
+        status: self_hosted_only
+        note: "Synced via your self-hosted Memos server and community mobile apps."
+      collaboration:
+        status: self_hosted_only
+        note: "Multi-user instances and public memo feeds; async only (no live co-editing)."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Full gRPC/REST API and webhooks.
+        source_url: "https://usememos.com/docs/api"
+    migration:
+      import_formats:
+        - markdown
+        - json
+      export_formats:
+        - markdown
+        - json
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-10"
+      trust_notes:
+        - date: "2025-02-01"
+          severity: info
+          summary: "Self-hosted web app only; native mobile experience relies on third-party community clients (e.g. Moe Memos)."
+          source_url: "https://github.com/usememos/memos"
+  - slug: notesnook
+    name: Notesnook
+    tagline: "Fully open-source, zero-knowledge end-to-end encrypted cross-platform note-taking app."
+    website_url: "https://notesnook.com/"
+    repo_url: "https://github.com/streetwriters/notesnook"
+    pricing_url: "https://notesnook.com/pricing"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: freemium_generous
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 5
+    encryption: e2ee_default
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Rich editor with Markdown shortcuts and clean Markdown export.
+        source_url: "https://help.notesnook.com/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://help.notesnook.com/"
+      bidirectional_links:
+        status: native_free
+        note: Internal note linking and references.
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: "Encrypted local offline database; sync server is also open source and self-hostable."
+        source_url: "https://github.com/streetwriters/notesnook"
+      cloud_storage:
+        status: native_free
+        note: "Unlimited encrypted notes on Free tier; Pro adds unlimited notebooks, attachments, and backups."
+        source_url: "https://notesnook.com/pricing"
+      cross_device_sync:
+        status: native_free
+        note: "Zero-knowledge E2EE sync across all devices included free."
+        source_url: "https://notesnook.com/pricing"
+      collaboration:
+        status: limited_buggy
+        note: "Password-protected read-only public monographs; no real-time multi-user editing."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - evernote_enex
+        - obsidian
+        - simplenote
+        - google_keep
+      export_formats:
+        - markdown
+        - plain_text
+        - html
+        - pdf
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-10"
+      trust_notes:
+        - date: "2025-01-10"
+          severity: info
+          summary: "Clients and sync server are GPL-3.0 open source with independently audited zero-knowledge E2EE."
+          source_url: "https://notesnook.com/security"
+  - slug: notion
+    name: Notion
+    tagline: "Modular pages, relational databases, and team wikis in a cloud workspace."
+    website_url: "https://www.notion.so/"
+    pricing_url: "https://www.notion.so/pricing"
+    primary_category: all_in_one
+    mental_models:
+      - pages_and_databases
+    upkeep_model: semi_automated
+    learning_curve: 3
+    tinkering_ceiling: 4
+    pricing_model: freemium_generous
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 3
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown shortcuts supported on input; stored as proprietary blocks.
+        source_url: "https://www.notion.so/help/writing-and-editing-basics"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://www.notion.so/help/code-blocks"
+      bidirectional_links:
+        status: native_free
+        note: "Automatic backlinks via @mentions and page links."
+        source_url: "https://www.notion.so/help/create-links-and-backlinks"
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: Board database view.
+        source_url: "https://www.notion.so/help/boards"
+      gantt_chart:
+        status: native_free
+        note: Timeline database view.
+        source_url: "https://www.notion.so/help/timelines"
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+        note: "Requires third-party embeds (e.g. Miro, Whimsical)."
+      calendar_view:
+        status: native_free
+        note: Database calendar view plus standalone Notion Calendar app.
+        source_url: "https://www.notion.so/help/calendars"
+      local_storage:
+        status: none
+        note: "Cloud-first architecture with limited offline caching."
+      cloud_storage:
+        status: native_free
+        source_url: "https://www.notion.so/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://www.notion.so/desktop"
+      collaboration:
+        status: native_free
+        note: Free for solo + guests; team block limits on Free plan.
+        source_url: "https://www.notion.so/pricing"
+      slack_integration:
+        status: native_free
+        source_url: "https://www.notion.so/integrations/slack"
+      ai_content_generation:
+        status: native_paid
+        note: "Notion AI requires paid add-on / Business tier."
+        source_url: "https://www.notion.so/product/ai"
+      ai_semantic_qa:
+        status: native_paid
+        note: "Workspace Q&A included with Notion AI."
+        source_url: "https://www.notion.so/product/ai"
+      plugin_marketplace:
+        status: limited_buggy
+        note: "External API integrations and embeds; no in-app editor plugin marketplace."
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Official REST API and Notion MCP server.
+        source_url: "https://developers.notion.com/"
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - csv
+        - evernote_enex
+        - confluence
+        - google_docs
+      export_formats:
+        - markdown
+        - html
+        - csv
+        - pdf
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-20"
+      trust_notes:
+        - date: "2025-01-15"
+          severity: info
+          summary: "Cloud-hosted without end-to-end encryption; offline mode remains limited compared to local-first tools."
+          source_url: "https://www.notion.so/help/security-and-privacy"
+  - slug: obsidian
+    name: Obsidian
+    tagline: "Local-first Markdown knowledge base with a massive plugin ecosystem and spatial canvas."
+    website_url: "https://obsidian.md/"
+    changelog_rss: "https://obsidian.md/changelog.xml"
+    pricing_url: "https://obsidian.md/pricing"
+    primary_category: pkm_networked
+    mental_models:
+      - files_and_folders
+      - spatial_canvas
+    upkeep_model: manual
+    learning_curve: 3
+    tinkering_ceiling: 5
+    pricing_model: freemium_generous
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 3
+    encryption: e2ee_optional
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Stores notes directly as local .md files.
+        source_url: "https://help.obsidian.md/Editing+and+formatting/Basic+formatting+syntax"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://help.obsidian.md/Editing+and+formatting/Basic+formatting+syntax#Code+blocks"
+      bidirectional_links:
+        status: native_free
+        note: "Wikilinks, unlinked mentions, and backlinks pane."
+        source_url: "https://help.obsidian.md/Plugins/Backlinks"
+      graph_view:
+        status: native_free
+        note: Global and local interactive graph views.
+        source_url: "https://help.obsidian.md/Plugins/Graph+view"
+      kanban_board:
+        status: plugin
+        note: Via community Kanban plugin.
+        source_url: "https://obsidian.md/plugins"
+      gantt_chart:
+        status: plugin
+        note: Mermaid Gantt syntax natively rendered; interactive charts via plugins.
+        source_url: "https://help.obsidian.md/Editing+and+formatting/Advanced+formatting+syntax#Diagram"
+      mindmap:
+        status: plugin
+        note: "Available via community plugins (e.g., Enhancing Mindmap)."
+        source_url: "https://obsidian.md/plugins"
+      whiteboard_canvas:
+        status: native_free
+        note: "Built-in Canvas core plugin using open JSON Canvas format."
+        source_url: "https://obsidian.md/canvas"
+      calendar_view:
+        status: plugin
+        note: Via community Calendar / Periodic Notes plugins.
+        source_url: "https://obsidian.md/plugins"
+      local_storage:
+        status: native_free
+        note: "100% local Markdown vault on disk."
+        source_url: "https://obsidian.md/"
+      cloud_storage:
+        status: native_paid
+        note: "Obsidian Sync ($4/mo Standard) or bring-your-own cloud/Git."
+        source_url: "https://obsidian.md/sync"
+      cross_device_sync:
+        status: native_paid
+        note: "Official E2EE Obsidian Sync is a paid add-on; DIY sync possible via iCloud/Syncthing/Git."
+        source_url: "https://obsidian.md/sync"
+      collaboration:
+        status: native_paid
+        note: "Shared vaults require Obsidian Sync; no live Google-Docs-style cursor co-editing."
+        source_url: "https://help.obsidian.md/Obsidian+Sync/Collaborate+on+a+shared+vault"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: plugin
+        note: "Community plugins (Copilot, Smart Connections) connect to local or cloud LLMs."
+        source_url: "https://obsidian.md/plugins"
+      ai_semantic_qa:
+        status: plugin
+        note: Available via community RAG/embedding plugins.
+        source_url: "https://obsidian.md/plugins"
+      plugin_marketplace:
+        status: native_free
+        note: "2,000+ community plugins and themes installable directly inside the app."
+        source_url: "https://obsidian.md/plugins"
+      mcp_or_api_extensibility:
+        status: plugin
+        note: "Rich TypeScript plugin API, Local REST API, and community MCP servers."
+        source_url: "https://docs.obsidian.md/"
+    migration:
+      import_formats:
+        - markdown
+        - plain_text
+        - html
+        - notion_zip
+        - evernote_enex
+        - roam_json
+        - bear_bear2bk
+      export_formats:
+        - markdown
+        - plain_text
+        - pdf
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-09"
+      trust_notes:
+        - date: "2025-02-20"
+          severity: info
+          summary: "Free for both personal and commercial use; closed-source app binary over open plain-text Markdown files."
+          source_url: "https://obsidian.md/blog/free-for-work/"
+  - slug: outline
+    name: Outline
+    tagline: "Fast, collaborative open-source team knowledge base with Markdown and Slack integration."
+    website_url: "https://www.getoutline.com/"
+    repo_url: "https://github.com/outline/outline"
+    pricing_url: "https://www.getoutline.com/pricing"
+    primary_category: team_wiki
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 2
+    tinkering_ceiling: 3
+    pricing_model: freemium_capped
+    license_type: source_available
+    platforms:
+      - web
+    offline_first: false
+    mobile_quick_capture: 2
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: "Markdown-compatible WYSIWYG editor."
+        source_url: "https://docs.getoutline.com/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://docs.getoutline.com/"
+      bidirectional_links:
+        status: native_free
+        note: Backlinks between wiki documents.
+        source_url: "https://docs.getoutline.com/"
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: self_hosted_only
+        note: "Self-host via Docker + Postgres + Redis."
+        source_url: "https://docs.getoutline.com/s/hosting"
+      cloud_storage:
+        status: native_paid
+        note: Managed Outline Cloud is paid per team tier.
+        source_url: "https://www.getoutline.com/pricing"
+      cross_device_sync:
+        status: native_free
+        note: "Web-based sync across browsers."
+      collaboration:
+        status: native_free
+        note: "Real-time multiplayer editing and comments."
+        source_url: "https://www.getoutline.com/"
+      slack_integration:
+        status: native_free
+        note: "Native Slack search, unfurls, and auth."
+        source_url: "https://docs.getoutline.com/"
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Full RPC API and webhooks.
+        source_url: "https://www.getoutline.com/developers"
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - notion_zip
+        - confluence
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - json
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-15"
+      commits_90d: 210
+      commits_6m: 100
+      releases_6m: 8
+      trust_notes:
+        - date: "2024-01-10"
+          severity: info
+          summary: "Licensed under BSL 1.1 (source-available, converts to Apache 2.0 after 4 years), not OSI open source."
+          source_url: "https://github.com/outline/outline/blob/main/LICENSE"
+  - slug: remnote
+    name: RemNote
+    tagline: "Outliner PKM built around integrated spaced-repetition flashcards and PDF annotation."
+    website_url: "https://www.remnote.com/"
+    pricing_url: "https://www.remnote.com/pricing"
+    primary_category: pkm_networked
+    mental_models:
+      - outliner_blocks
+    upkeep_model: semi_automated
+    learning_curve: 4
+    tinkering_ceiling: 3
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: "Outliner-native; Markdown export loses some flashcard/portal semantics."
+        source_url: "https://help.remnote.com/"
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: "Supported, though code block formatting has historically had edge-case bugs."
+      bidirectional_links:
+        status: native_free
+        note: "References, portals, and backlinks."
+        source_url: "https://help.remnote.com/"
+      graph_view:
+        status: plugin
+        note: Available via RemNote plugin marketplace.
+        source_url: "https://www.remnote.com/plugins"
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: Daily Documents calendar.
+        source_url: "https://help.remnote.com/"
+      local_storage:
+        status: native_free
+        note: "Local-only knowledge base mode available on desktop."
+        source_url: "https://help.remnote.com/"
+      cloud_storage:
+        status: native_free
+        source_url: "https://www.remnote.com/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://www.remnote.com/pricing"
+      collaboration:
+        status: native_free
+        note: Shared knowledge bases and flashcard decks.
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_paid
+        note: AI flashcard generation on Pro AI tier.
+        source_url: "https://www.remnote.com/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        source_url: "https://www.remnote.com/pricing"
+      plugin_marketplace:
+        status: native_free
+        note: "Built-in RemNote plugin marketplace."
+        source_url: "https://www.remnote.com/plugins"
+      mcp_or_api_extensibility:
+        status: plugin
+        note: Plugin SDK for custom extensions.
+        source_url: "https://plugins.remnote.com/"
+    migration:
+      import_formats:
+        - markdown
+        - opml
+        - anki_apkg
+        - roam_json
+        - notion_zip
+      export_formats:
+        - markdown
+        - html
+        - json
+        - anki_apkg
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-19"
+      trust_notes: []
+  - slug: "roam-research"
+    name: Roam Research
+    tagline: "Pioneering cloud-based networked outliner built around daily notes and block references."
+    website_url: "https://roamresearch.com/"
+    pricing_url: "https://roamresearch.com/#/app"
+    primary_category: pkm_networked
+    mental_models:
+      - outliner_blocks
+    upkeep_model: manual
+    learning_curve: 4
+    tinkering_ceiling: 4
+    pricing_model: subscription_only
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 3
+    encryption: e2ee_optional
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Custom Markdown dialect with block references; syntax quirks when exporting.
+        source_url: "https://roamresearch.com/"
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: Limited language support in fenced code blocks.
+      bidirectional_links:
+        status: native_free
+        note: "Deep page and block-level bidirectional linking."
+        source_url: "https://roamresearch.com/"
+      graph_view:
+        status: native_free
+        source_url: "https://roamresearch.com/"
+      kanban_board:
+        status: native_free
+        note: "Inline {{[[kanban]]}} component."
+      gantt_chart:
+        status: none
+      mindmap:
+        status: plugin
+        note: Via Roam Depot extensions.
+      whiteboard_canvas:
+        status: plugin
+        note: Via Roam Depot Excalidraw extension.
+      calendar_view:
+        status: native_free
+        note: Daily Notes calendar.
+      local_storage:
+        status: limited_buggy
+        note: "Offline encrypted graphs exist, but core product is cloud-first."
+      cloud_storage:
+        status: native_paid
+        note: "$15/mo Pro subscription after 31-day trial."
+        source_url: "https://roamresearch.com/"
+      cross_device_sync:
+        status: native_paid
+        source_url: "https://roamresearch.com/"
+      collaboration:
+        status: native_paid
+        note: Multiplayer graphs supported on paid plans.
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: plugin
+        note: Via Roam Depot community extensions.
+      ai_semantic_qa:
+        status: plugin
+        note: Via Roam Depot extensions.
+      plugin_marketplace:
+        status: native_paid
+        note: Roam Depot community extension marketplace (requires Roam subscription).
+        source_url: "https://roamresearch.com/"
+      mcp_or_api_extensibility:
+        status: native_paid
+        note: Roam Depot JS extensions and Backend API.
+        source_url: "https://roamresearch.com/"
+    migration:
+      import_formats:
+        - markdown
+        - json
+        - opml
+      export_formats:
+        - markdown
+        - json
+        - edn
+      lock_in_risk: medium
+    health:
+      maintenance_status: slowing
+      last_verified_date: "2026-12-13"
+      trust_notes:
+        - date: "2024-04-01"
+          severity: info
+          summary: "Subscription-only ($15/mo) with slower feature cadence compared to Obsidian, Logseq, and Tana."
+          source_url: "https://roamresearch.com/"
+  - slug: saga
+    name: Saga
+    tagline: "Lightweight connected workspace for notes, tasks, and automatic cross-linking."
+    website_url: "https://saga.so/"
+    pricing_url: "https://saga.so/pricing"
+    primary_category: pkm_networked
+    mental_models:
+      - pages_and_databases
+    upkeep_model: ai_automated
+    learning_curve: 2
+    tinkering_ceiling: 2
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - web
+    offline_first: false
+    mobile_quick_capture: 2
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Rich block editor with Markdown export.
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://saga.so/"
+      bidirectional_links:
+        status: native_free
+        note: Automatic autolinking of existing page titles.
+        source_url: "https://saga.so/"
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: none
+      cloud_storage:
+        status: native_free
+        source_url: "https://saga.so/pricing"
+      cross_device_sync:
+        status: native_free
+        note: "Web-based sync."
+        source_url: "https://saga.so/"
+      collaboration:
+        status: native_free
+        note: "Shared workspaces with real-time editing."
+        source_url: "https://saga.so/pricing"
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_paid
+        note: "Built-in AI assistant on paid plans."
+        source_url: "https://saga.so/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        source_url: "https://saga.so/pricing"
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - markdown
+        - notion_zip
+      export_formats:
+        - markdown
+        - html
+      lock_in_risk: medium
+    health:
+      maintenance_status: slowing
+      last_verified_date: "2026-12-13"
+      trust_notes: []
+  - slug: simplenote
+    name: Simplenote
+    tagline: "Minimalist, free cross-platform plain-text note app backed by Automattic."
+    website_url: "https://simplenote.com/"
+    repo_url: "https://github.com/Automattic/simplenote-electron"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 1
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 5
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Plain text with optional Markdown preview.
+        source_url: "https://simplenote.com/help/"
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: Basic monospace code blocks without rich syntax highlighting.
+      bidirectional_links:
+        status: limited_buggy
+        note: "Internal note links supported, but no automatic backlinks panel."
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: Local offline cache synced with Simplenote cloud.
+      cloud_storage:
+        status: native_free
+        source_url: "https://simplenote.com/"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://simplenote.com/"
+      collaboration:
+        status: native_free
+        note: "Share individual notes by email; async sync only (no live multi-cursor co-editing)."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - plain_text
+        - markdown
+        - evernote_enex
+        - json
+      export_formats:
+        - plain_text
+        - json
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-01"
+      commits_90d: 2
+      commits_6m: 100
+      releases_6m: 6
+      trust_notes:
+        - date: "2024-03-01"
+          severity: warning
+          summary: "Notes are NOT end-to-end encrypted and telemetry/analytics policies are broader than privacy-first alternatives; development has been minimal."
+          source_url: "https://simplenote.com/help/#encryption"
+  - slug: siyuan
+    name: SiYuan
+    tagline: "Open-source, local-first, self-hostable block-based PKM with backlinks, databases, and E2EE sync."
+    website_url: "https://b3log.org/siyuan/en/"
+    repo_url: "https://github.com/siyuan-note/siyuan"
+    pricing_url: "https://b3log.org/siyuan/en/pricing.html"
+    primary_category: pkm_networked
+    mental_models:
+      - outliner_blocks
+      - pages_and_databases
+    upkeep_model: manual
+    learning_curve: 4
+    tinkering_ceiling: 5
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 3
+    encryption: e2ee_optional
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: "Block-level JSON internally with lossless Markdown import/export and WYSIWYG editing."
+        source_url: "https://github.com/siyuan-note/siyuan"
+      code_blocks_syntax_highlighting:
+        status: native_free
+      bidirectional_links:
+        status: native_free
+        note: "Block-level references, embeds, and backlinks."
+        source_url: "https://github.com/siyuan-note/siyuan"
+      graph_view:
+        status: native_free
+      kanban_board:
+        status: native_free
+        note: Database views include table and Kanban layouts.
+      gantt_chart:
+        status: none
+      mindmap:
+        status: plugin
+        note: "Available via built-in Mermaid/Markmap or community plugins."
+      whiteboard_canvas:
+        status: plugin
+        note: Available via community plugins.
+      calendar_view:
+        status: native_free
+        note: Daily notes with calendar navigation.
+      local_storage:
+        status: native_free
+        note: "100% local-first workspace plus Docker self-hosting."
+        source_url: "https://github.com/siyuan-note/siyuan"
+      cloud_storage:
+        status: native_paid
+        note: "Official SiYuan Cloud or one-time license for S3/WebDAV E2EE sync; Docker self-hosting is free."
+        source_url: "https://b3log.org/siyuan/en/pricing.html"
+      cross_device_sync:
+        status: native_paid
+        note: "S3/WebDAV E2EE sync requires a one-time license or subscription; self-hosted Docker web access is free."
+        source_url: "https://b3log.org/siyuan/en/pricing.html"
+      collaboration:
+        status: none
+        note: "Single-user PKM architecture."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: native_free
+        note: "Built-in BYO-key OpenAI/local LLM integration."
+      ai_semantic_qa:
+        status: plugin
+        note: Via community RAG plugins.
+      plugin_marketplace:
+        status: native_free
+        note: "Built-in community Bazaar for plugins, themes, icons, and widgets."
+        source_url: "https://github.com/siyuan-note/siyuan"
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "Full local HTTP API, SQL queries over blocks, and plugin marketplace."
+        source_url: "https://github.com/siyuan-note/siyuan/blob/master/API.md"
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - notion_zip
+        - obsidian
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - docx
+        - json
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-10"
+      trust_notes:
+        - date: "2025-01-15"
+          severity: info
+          summary: "Core app is AGPL-3.0 open source and free locally/self-hosted, while built-in S3/WebDAV sync requires a paid license."
+          source_url: "https://b3log.org/siyuan/en/pricing.html"
+  - slug: slite
+    name: Slite
+    tagline: "Clean team knowledge base with doc verification and AI-powered workspace Q&A."
+    website_url: "https://slite.com/"
+    pricing_url: "https://slite.com/pricing"
+    primary_category: team_wiki
+    mental_models:
+      - files_and_folders
+    upkeep_model: ai_automated
+    learning_curve: 1
+    tinkering_ceiling: 1
+    pricing_model: subscription_only
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 3
+    encryption: transit_and_rest_only
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown shortcuts supported in editor.
+        source_url: "https://slite.com/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://slite.com/"
+      bidirectional_links:
+        status: native_free
+        note: Doc mentions and references.
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: none
+      cloud_storage:
+        status: native_paid
+        note: "Multi-tiered per-seat SaaS pricing."
+        source_url: "https://slite.com/pricing"
+      cross_device_sync:
+        status: native_paid
+        source_url: "https://slite.com/pricing"
+      collaboration:
+        status: native_paid
+        note: "Real-time team editing and verification workflows."
+        source_url: "https://slite.com/pricing"
+      slack_integration:
+        status: native_paid
+        source_url: "https://slite.com/integrations/slack"
+      ai_content_generation:
+        status: native_paid
+        note: Included in paid plans.
+        source_url: "https://slite.com/pricing"
+      ai_semantic_qa:
+        status: native_paid
+        note: Ask AI answers questions from verified team docs.
+        source_url: "https://slite.com/pricing"
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_paid
+        source_url: "https://developers.slite.com/"
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - notion_zip
+        - google_docs
+      export_formats:
+        - markdown
+        - html
+        - pdf
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-10-15"
+      trust_notes:
+        - date: "2024-02-01"
+          severity: info
+          summary: "Focused on B2B team wikis with multi-tiered per-seat pricing; overkill for solo PKM users."
+          source_url: "https://slite.com/pricing"
+  - slug: "super-productivity"
+    name: Super Productivity
+    tagline: "Open-source, offline-first personal task manager, time tracker, and daily planner."
+    website_url: "https://super-productivity.com/"
+    repo_url: "https://github.com/super-productivity/super-productivity"
+    primary_category: task_manager
+    mental_models:
+      - files_and_folders
+    upkeep_model: semi_automated
+    learning_curve: 2
+    tinkering_ceiling: 3
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: true
+    mobile_quick_capture: 4
+    encryption: e2ee_optional
+    plain_text_export: limited_buggy
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Markdown supported inside task and project notes.
+        source_url: "https://github.com/super-productivity/super-productivity"
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: Basic code blocks inside task notes.
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: "Built-in Boards view for organizing tasks across columns."
+      gantt_chart:
+        status: native_free
+        note: "Schedule timeline and time-blocking planner."
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: Planner and iCal calendar integration.
+      local_storage:
+        status: native_free
+        note: "100% local-first with zero account requirement."
+        source_url: "https://super-productivity.com/"
+      cloud_storage:
+        status: native_free
+        note: "Sync via WebDAV, Dropbox, Nextcloud, or local file."
+      cross_device_sync:
+        status: native_free
+        note: "Optional encrypted sync via WebDAV, Dropbox, or local folder."
+      collaboration:
+        status: none
+        note: "Personal productivity tool; integrates with Jira, GitHub, and GitLab issues."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: native_free
+        note: Plugin system for custom extensions and integrations.
+        source_url: "https://github.com/super-productivity/super-productivity"
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "Plugin API plus native GitHub, GitLab, Jira, and CalDAV integrations."
+        source_url: "https://github.com/super-productivity/super-productivity"
+    migration:
+      import_formats:
+        - json
+        - ical
+      export_formats:
+        - json
+        - csv
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-10"
+      trust_notes: []
+  - slug: "things-3"
+    name: Things 3
+    tagline: "Award-winning, one-time-purchase GTD task manager built natively for Apple devices."
+    website_url: "https://culturedcode.com/things/"
+    pricing_url: "https://culturedcode.com/things/pricing/"
+    primary_category: task_manager
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 1
+    pricing_model: one_time_purchase
+    license_type: proprietary
+    platforms:
+      - macos
+      - ios
+    offline_first: true
+    mobile_quick_capture: 5
+    encryption: transit_and_rest_only
+    plain_text_export: none
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Lightweight Markdown styling in task notes only.
+        source_url: "https://culturedcode.com/things/support/articles/4651820/"
+      code_blocks_syntax_highlighting:
+        status: none
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_free
+        note: Upcoming view displays Apple Calendar events alongside tasks.
+      local_storage:
+        status: native_free
+        note: "Local-first database on Apple devices."
+      cloud_storage:
+        status: native_free
+        note: Free Things Cloud sync included with purchase.
+      cross_device_sync:
+        status: native_free
+        note: "Fast Things Cloud sync across macOS, iOS, and iPadOS."
+        source_url: "https://culturedcode.com/things/features/#cloud"
+      collaboration:
+        status: none
+        note: "Strictly single-player personal task manager."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "URL scheme, AppleScript, and Apple Shortcuts."
+        source_url: "https://culturedcode.com/things/support/articles/2803573/"
+    migration:
+      import_formats:
+        - apple_reminders
+        - todoist
+        - wunderlist
+      export_formats:
+        - plain_text
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-10-20"
+      trust_notes:
+        - date: "2024-01-15"
+          severity: info
+          summary: "Apple ecosystem only; macOS, iOS, and iPadOS apps are sold as separate one-time purchases."
+          source_url: "https://culturedcode.com/things/"
+  - slug: ticktick
+    name: TickTick
+    tagline: "Cross-platform task manager with calendar, Pomodoro timer, and lightweight Markdown notes."
+    website_url: "https://ticktick.com/"
+    pricing_url: "https://ticktick.com/upgrade"
+    primary_category: task_manager
+    mental_models:
+      - files_and_folders
+    upkeep_model: semi_automated
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 5
+    encryption: transit_and_rest_only
+    plain_text_export: limited_buggy
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Basic Markdown formatting inside task descriptions and note lists.
+        source_url: "https://help.ticktick.com/"
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: "Inline code formatting supported; limited full-block highlighting."
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: Kanban view available per list.
+        source_url: "https://help.ticktick.com/"
+      gantt_chart:
+        status: native_paid
+        note: Timeline view requires TickTick Premium.
+        source_url: "https://ticktick.com/upgrade"
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_paid
+        note: "Full multi-calendar views require Premium."
+        source_url: "https://ticktick.com/upgrade"
+      local_storage:
+        status: none
+        note: "Cloud-synced account required."
+      cloud_storage:
+        status: native_free
+        source_url: "https://ticktick.com/"
+      cross_device_sync:
+        status: limited_buggy
+        note: "Cross-device sync works natively, though users occasionally report sync lag/conflicts."
+        source_url: "https://help.ticktick.com/"
+      collaboration:
+        status: native_free
+        note: "Shared task lists with assignments and comments; async only (no live document co-editing)."
+      slack_integration:
+        status: none
+        note: Only via Zapier/IFTTT.
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: native_free
+        note: Open REST API for tasks and projects.
+        source_url: "https://developer.ticktick.com/"
+    migration:
+      import_formats:
+        - csv
+        - todoist
+        - ical
+      export_formats:
+        - csv
+        - ical
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-10"
+      trust_notes: []
+  - slug: trello
+    name: Trello
+    tagline: Visual Kanban board tool by Atlassian for personal workflows and lightweight project tracking.
+    website_url: "https://trello.com/"
+    pricing_url: "https://trello.com/pricing"
+    primary_category: task_manager
+    mental_models:
+      - spatial_canvas
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 3
+    pricing_model: freemium_capped
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - web
+      - ios
+      - android
+    offline_first: false
+    mobile_quick_capture: 4
+    encryption: transit_and_rest_only
+    plain_text_export: none
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Basic Markdown inside card descriptions only.
+        source_url: "https://support.atlassian.com/trello/"
+      code_blocks_syntax_highlighting:
+        status: limited_buggy
+        note: Fenced code blocks without full language highlighting.
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: native_free
+        note: Core Kanban lists and cards.
+        source_url: "https://trello.com/"
+      gantt_chart:
+        status: native_paid
+        note: Timeline view requires Premium.
+        source_url: "https://trello.com/pricing"
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: native_paid
+        note: Calendar view requires Premium.
+        source_url: "https://trello.com/pricing"
+      local_storage:
+        status: none
+      cloud_storage:
+        status: native_free
+        note: Free tier limited to 10 boards per workspace.
+        source_url: "https://trello.com/pricing"
+      cross_device_sync:
+        status: native_free
+        source_url: "https://trello.com/"
+      collaboration:
+        status: native_free
+        note: "Shared boards with comments and assignments; card descriptions are async (no live co-editing)."
+        source_url: "https://trello.com/pricing"
+      slack_integration:
+        status: native_free
+        note: "Official Slack Power-Up."
+        source_url: "https://trello.com/power-ups"
+      ai_content_generation:
+        status: native_paid
+        note: Atlassian Intelligence on Premium/Enterprise.
+        source_url: "https://trello.com/pricing"
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: native_free
+        note: "Trello Power-Ups marketplace (some third-party Power-Ups are paid)."
+        source_url: "https://trello.com/power-ups"
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "Mature REST API and Power-Ups platform."
+        source_url: "https://developer.atlassian.com/cloud/trello/"
+    migration:
+      import_formats:
+        - csv
+        - json
+      export_formats:
+        - json
+        - csv
+      lock_in_risk: medium
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-11-15"
+      trust_notes: []
+  - slug: trilium
+    name: TriliumNext Notes
+    tagline: "Hierarchical, scriptable, self-hostable open-source knowledge base with cloning and attributes."
+    website_url: "https://triliumnotes.org/"
+    repo_url: "https://github.com/TriliumNext/Trilium"
+    primary_category: pkm_networked
+    mental_models:
+      - files_and_folders
+      - object_based
+    upkeep_model: manual
+    learning_curve: 4
+    tinkering_ceiling: 5
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+      - web
+    offline_first: true
+    mobile_quick_capture: 2
+    encryption: e2ee_optional
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: limited_buggy
+        note: Rich HTML/CKEditor under the hood; Markdown import/export works but tables have quirks.
+        source_url: "https://triliumnext.github.io/Docs/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        note: Dedicated Code notes with syntax highlighting.
+        source_url: "https://triliumnext.github.io/Docs/"
+      bidirectional_links:
+        status: native_free
+        note: "Note links, cloning, and relation attributes."
+        source_url: "https://triliumnext.github.io/Docs/"
+      graph_view:
+        status: native_free
+        note: Link map and relation map views.
+        source_url: "https://triliumnext.github.io/Docs/"
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: native_free
+        note: "Built-in Excalidraw canvas note type."
+        source_url: "https://triliumnext.github.io/Docs/"
+      calendar_view:
+        status: native_free
+        note: "Built-in Day Notes calendar."
+        source_url: "https://triliumnext.github.io/Docs/"
+      local_storage:
+        status: native_free
+        note: "Local SQLite database with optional note-level encryption."
+        source_url: "https://triliumnext.github.io/Docs/"
+      cloud_storage:
+        status: self_hosted_only
+        note: "Self-host a Trilium sync server (no official paid cloud)."
+      cross_device_sync:
+        status: self_hosted_only
+        note: "Requires self-hosting the Node.js sync server."
+        source_url: "https://triliumnext.github.io/Docs/Wiki/server-installation.html"
+      collaboration:
+        status: none
+        note: "Single-user architecture; can publish read-only shared notes."
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: limited_buggy
+        note: "Built-in JS scripting and community widgets, but no one-click in-app marketplace."
+      mcp_or_api_extensibility:
+        status: native_free
+        note: "Built-in JS scripting engine and ETAPI REST API."
+        source_url: "https://triliumnext.github.io/Docs/Wiki/etapi.html"
+    migration:
+      import_formats:
+        - markdown
+        - html
+        - evernote_enex
+        - opml
+      export_formats:
+        - markdown
+        - html
+        - opml
+      lock_in_risk: low
+    health:
+      maintenance_status: abandoned
+      last_verified_date: "2026-12-13"
+      last_release_date: "2025-06-15"
+      commits_90d: 145
+      commits_6m: 0
+      releases_6m: 0
+      trust_notes:
+        - date: "2024-05-01"
+          severity: info
+          summary: Original zadam/trilium entered maintenance mode; actively continued by the community fork TriliumNext.
+          source_url: "https://github.com/TriliumNext/Notes"
+  - slug: typora
+    name: Typora
+    tagline: "Distraction-free, seamless live-preview Markdown editor for local files."
+    website_url: "https://typora.io/"
+    pricing_url: "https://typora.io/#buy"
+    primary_category: minimal_editor
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 1
+    tinkering_ceiling: 2
+    pricing_model: one_time_purchase
+    license_type: proprietary
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+    offline_first: true
+    mobile_quick_capture: 1
+    encryption: none
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Direct local .md editing with live WYSIWYG rendering.
+        source_url: "https://support.typora.io/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://support.typora.io/Code-Fences/"
+      bidirectional_links:
+        status: none
+      graph_view:
+        status: none
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: native_free
+        note: Mermaid Gantt diagram rendering.
+        source_url: "https://support.typora.io/Draw-Diagrams-With-Markdown/"
+      mindmap:
+        status: native_free
+        note: Mermaid mindmap diagram rendering.
+        source_url: "https://support.typora.io/Draw-Diagrams-With-Markdown/"
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: Pure local files; no cloud account.
+        source_url: "https://typora.io/"
+      cloud_storage:
+        status: none
+      cross_device_sync:
+        status: none
+        note: "Bring your own folder sync (Dropbox, iCloud, Git)."
+      collaboration:
+        status: none
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: none
+    migration:
+      import_formats:
+        - markdown
+        - plain_text
+        - html
+        - docx
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - docx
+        - epub
+        - latex
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      last_release_date: "2026-10-08"
+      trust_notes:
+        - date: "2024-01-01"
+          severity: info
+          summary: "15-day free trial followed by a one-time $14.99 license for up to 3 devices; desktop only (no mobile apps)."
+          source_url: "https://typora.io/#buy"
+  - slug: zettlr
+    name: Zettlr
+    tagline: "Open-source, local-first Markdown PKM and academic writing IDE with Zettelkasten links and BibTeX."
+    website_url: "https://www.zettlr.com/"
+    repo_url: "https://github.com/Zettlr/Zettlr"
+    primary_category: pkm_networked
+    mental_models:
+      - files_and_folders
+    upkeep_model: manual
+    learning_curve: 2
+    tinkering_ceiling: 3
+    pricing_model: free_oss
+    license_type: open_source_osi
+    platforms:
+      - windows
+      - macos
+      - desktop_oss
+    offline_first: true
+    mobile_quick_capture: 1
+    encryption: none
+    plain_text_export: native_free
+    features:
+      plain_text_syntax:
+        status: native_free
+        note: Pure local Markdown files with YAML frontmatter and Pandoc support.
+        source_url: "https://docs.zettlr.com/"
+      code_blocks_syntax_highlighting:
+        status: native_free
+        source_url: "https://docs.zettlr.com/"
+      bidirectional_links:
+        status: native_free
+        note: "Zettelkasten IDs, [[wikilinks]], and related-files sidebar."
+        source_url: "https://docs.zettlr.com/en/core/zkn-method/"
+      graph_view:
+        status: native_free
+        note: "Built-in interactive link graph."
+        source_url: "https://docs.zettlr.com/"
+      kanban_board:
+        status: none
+      gantt_chart:
+        status: none
+      mindmap:
+        status: none
+      whiteboard_canvas:
+        status: none
+      calendar_view:
+        status: none
+      local_storage:
+        status: native_free
+        note: "100% local Markdown folders; no cloud account required."
+        source_url: "https://www.zettlr.com/"
+      cloud_storage:
+        status: none
+        note: "Bring your own sync folder (Nextcloud, Syncthing, Dropbox, Git)."
+      cross_device_sync:
+        status: none
+        note: Desktop only; sync via external folder sync tools.
+      collaboration:
+        status: none
+      slack_integration:
+        status: none
+      ai_content_generation:
+        status: none
+      ai_semantic_qa:
+        status: none
+      plugin_marketplace:
+        status: none
+      mcp_or_api_extensibility:
+        status: limited_buggy
+        note: "Custom CSS, Lua/Pandoc export profiles; no JS plugin marketplace."
+    migration:
+      import_formats:
+        - markdown
+        - plain_text
+        - html
+        - docx
+        - latex
+      export_formats:
+        - markdown
+        - html
+        - pdf
+        - docx
+        - latex
+        - epub
+      lock_in_risk: low
+    health:
+      maintenance_status: active
+      last_verified_date: "2026-12-13"
+      trust_notes:
+        - date: "2025-01-01"
+          severity: info
+          summary: "Desktop only (Windows, macOS, Linux); no official iOS, Android, or web apps."
+          source_url: "https://www.zettlr.com/"

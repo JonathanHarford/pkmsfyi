@@ -100,8 +100,12 @@
     },
     "mcp_or_api_extensibility": {
       "status": "native_free",
-      "note": "GraphQL API and MCP integration on self-hosted/cloud.",
+      "note": "GraphQL API and MCP integration on self-hosted/cloud; no end-user plugin marketplace (developer extensions via BlockSuite).",
       "source_url": "https://docs.affine.pro/"
+    },
+    "plugin_marketplace": {
+      "status": "none",
+      "note": "No end-user plugin marketplace yet; developer extensions via BlockSuite."
     }
   },
   "migration": {

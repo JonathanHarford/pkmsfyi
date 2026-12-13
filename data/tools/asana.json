@@ -90,6 +90,9 @@
       "status": "native_free",
       "note": "Full REST API and webhooks.",
       "source_url": "https://developers.asana.com/"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

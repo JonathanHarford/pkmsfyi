@@ -93,6 +93,9 @@
       "status": "native_free",
       "note": "Open REST API for tasks and projects.",
       "source_url": "https://developer.ticktick.com/"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

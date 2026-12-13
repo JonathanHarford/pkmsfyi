@@ -88,6 +88,9 @@
       "status": "native_free",
       "note": "Full RPC API and webhooks.",
       "source_url": "https://www.getoutline.com/developers"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

@@ -117,7 +117,7 @@
 		<section class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
 			<h2 class="text-base font-semibold">Pick 2–4 tools to compare</h2>
 			<p class="mt-1 text-sm text-[var(--fg-muted)]">
-				Choose tools from the dropdown above, from the <a href="/tools" class="text-[var(--accent)] hover:underline">Directory</a>,
+				Choose tools from the dropdown above, from <a href="/tools" class="text-[var(--accent)] hover:underline">All Tools</a>,
 				or start with a popular comparison:
 			</p>
 			<div class="mt-5 flex flex-wrap justify-center gap-2.5">

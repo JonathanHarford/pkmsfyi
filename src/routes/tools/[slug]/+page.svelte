@@ -20,7 +20,7 @@
 
 <div class="mx-auto max-w-4xl space-y-6">
 	<nav aria-label="Breadcrumb" class="text-xs text-[var(--fg-muted)]">
-		<a href="/tools" class="hover:text-[var(--fg)] hover:underline">Directory</a>
+		<a href="/tools" class="hover:text-[var(--fg)] hover:underline">All Tools</a>
 		<span class="mx-1.5">/</span>
 		<span class="text-[var(--fg)]">{tool.name}</span>
 	</nav>

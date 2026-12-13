@@ -84,6 +84,10 @@
     "mcp_or_api_extensibility": {
       "status": "native_free",
       "note": "CLI, Pods import/export, and VS Code API."
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Full VS Code Extensions Marketplace."
     }
   },
   "migration": {

@@ -102,6 +102,11 @@
       "status": "native_free",
       "note": "Local Clipper REST API and JS plugin API.",
       "source_url": "https://joplinapp.org/api/references/rest_api/"
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Built-in community plugin directory and one-click installer.",
+      "source_url": "https://joplinapp.org/plugins/"
     }
   },
   "migration": {

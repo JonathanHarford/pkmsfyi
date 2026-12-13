@@ -108,6 +108,11 @@
       "status": "plugin",
       "note": "Rich TypeScript plugin API, Local REST API, and community MCP servers.",
       "source_url": "https://docs.obsidian.md/"
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "2,000+ community plugins and themes installable directly inside the app.",
+      "source_url": "https://obsidian.md/plugins"
     }
   },
   "migration": {

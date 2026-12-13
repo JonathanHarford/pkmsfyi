@@ -96,6 +96,9 @@
     "mcp_or_api_extensibility": {
       "status": "limited_buggy",
       "note": "Open source Rust/Flutter core; plugin ecosystem still early."
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

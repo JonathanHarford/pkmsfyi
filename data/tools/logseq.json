@@ -100,6 +100,11 @@
       "status": "native_free",
       "note": "Plugin SDK and Datalog query engine.",
       "source_url": "https://docs.logseq.com/"
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Built-in community plugin and theme marketplace.",
+      "source_url": "https://docs.logseq.com/"
     }
   },
   "migration": {

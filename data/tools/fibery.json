@@ -97,6 +97,9 @@
       "status": "native_free",
       "note": "GraphQL/JSON API and custom webhooks.",
       "source_url": "https://api.fibery.io/"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

@@ -95,6 +95,11 @@
       "status": "plugin",
       "note": "Plugin SDK for custom extensions.",
       "source_url": "https://plugins.remnote.com/"
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Built-in RemNote plugin marketplace.",
+      "source_url": "https://www.remnote.com/plugins"
     }
   },
   "migration": {

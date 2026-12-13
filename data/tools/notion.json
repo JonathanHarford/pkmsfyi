@@ -99,6 +99,10 @@
       "status": "native_free",
       "note": "Official REST API and Notion MCP server.",
       "source_url": "https://developers.notion.com/"
+    },
+    "plugin_marketplace": {
+      "status": "limited_buggy",
+      "note": "External API integrations and embeds; no in-app editor plugin marketplace."
     }
   },
   "migration": {

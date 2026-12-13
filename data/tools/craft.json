@@ -94,6 +94,10 @@
     "mcp_or_api_extensibility": {
       "status": "limited_buggy",
       "note": "URL schemes and Apple Shortcuts; limited server API."
+    },
+    "plugin_marketplace": {
+      "status": "limited_buggy",
+      "note": "Limited Craft eXtensions ecosystem compared to Obsidian or Logseq."
     }
   },
   "migration": {

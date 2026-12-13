@@ -96,6 +96,9 @@
       "status": "native_free",
       "note": "Official REST API for saving weblinks and daily notes.",
       "source_url": "https://api.capacities.io/docs"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

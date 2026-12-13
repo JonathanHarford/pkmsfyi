@@ -92,6 +92,11 @@
     "mcp_or_api_extensibility": {
       "status": "native_free",
       "note": "Full VS Code extension ecosystem and plain-file CLI/MCP compatibility."
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Full VS Code Extensions Marketplace.",
+      "source_url": "https://foam.md/"
     }
   },
   "migration": {

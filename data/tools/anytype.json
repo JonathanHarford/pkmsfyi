@@ -97,6 +97,9 @@
     "mcp_or_api_extensibility": {
       "status": "limited_buggy",
       "note": "Local API / CLI still maturing compared to Obsidian or Notion."
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

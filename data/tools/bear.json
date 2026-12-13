@@ -85,6 +85,9 @@
       "status": "native_free",
       "note": "Rich x-callback-url API and Apple Shortcuts.",
       "source_url": "https://bear.app/faq/x-callback-url-scheme-documentation/"
+    },
+    "plugin_marketplace": {
+      "status": "none"
     }
   },
   "migration": {

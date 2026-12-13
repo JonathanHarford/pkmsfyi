@@ -97,6 +97,11 @@
       "status": "native_free",
       "note": "REST API and custom Packs SDK.",
       "source_url": "https://coda.io/developers"
+    },
+    "plugin_marketplace": {
+      "status": "native_free",
+      "note": "Coda Packs gallery for integrations and custom building blocks.",
+      "source_url": "https://coda.io/packs"
     }
   },
   "migration": {
