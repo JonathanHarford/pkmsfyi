@@ -108,7 +108,7 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-11-28",
+    "last_release_date": "2026-11-15",
     "commits_90d": 210,
     "trust_notes": [
       {
@@ -117,6 +117,8 @@
         "summary": "Licensed under BSL 1.1 (source-available, converts to Apache 2.0 after 4 years), not OSI open source.",
         "source_url": "https://github.com/outline/outline/blob/main/LICENSE"
       }
-    ]
+    ],
+    "commits_6m": 100,
+    "releases_6m": 8
   }
 }

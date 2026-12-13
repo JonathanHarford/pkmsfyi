@@ -1,0 +1,120 @@
+{
+  "slug": "zettlr",
+  "name": "Zettlr",
+  "tagline": "Open-source, local-first Markdown PKM and academic writing IDE with Zettelkasten links and BibTeX.",
+  "website_url": "https://www.zettlr.com/",
+  "repo_url": "https://github.com/Zettlr/Zettlr",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "files_and_folders"
+  ],
+  "upkeep_model": "manual",
+  "learning_curve": 2,
+  "tinkering_ceiling": 3,
+  "pricing_model": "free_oss",
+  "license_type": "open_source_osi",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 1,
+  "encryption": "none",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Pure local Markdown files with YAML frontmatter and Pandoc support.",
+      "source_url": "https://docs.zettlr.com/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://docs.zettlr.com/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Zettelkasten IDs, [[wikilinks]], and related-files sidebar.",
+      "source_url": "https://docs.zettlr.com/en/core/zkn-method/"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "note": "Built-in interactive link graph.",
+      "source_url": "https://docs.zettlr.com/"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "none"
+    },
+    "local_storage": {
+      "status": "native_free",
+      "note": "100% local Markdown folders; no cloud account required.",
+      "source_url": "https://www.zettlr.com/"
+    },
+    "cloud_storage": {
+      "status": "none",
+      "note": "Bring your own sync folder (Nextcloud, Syncthing, Dropbox, Git)."
+    },
+    "cross_device_sync": {
+      "status": "none",
+      "note": "Desktop only; sync via external folder sync tools."
+    },
+    "collaboration": {
+      "status": "none"
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "none"
+    },
+    "ai_semantic_qa": {
+      "status": "none"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "limited_buggy",
+      "note": "Custom CSS, Lua/Pandoc export profiles; no JS plugin marketplace."
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown",
+      "plain_text",
+      "html",
+      "docx",
+      "latex"
+    ],
+    "export_formats": [
+      "markdown",
+      "html",
+      "pdf",
+      "docx",
+      "latex",
+      "epub"
+    ],
+    "lock_in_risk": "low"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "trust_notes": [
+      {
+        "date": "2025-01-01",
+        "severity": "info",
+        "summary": "Desktop only (Windows, macOS, Linux); no official iOS, Android, or web apps.",
+        "source_url": "https://www.zettlr.com/"
+      }
+    ]
+  }
+}

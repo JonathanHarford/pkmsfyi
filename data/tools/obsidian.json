@@ -3,8 +3,8 @@
   "name": "Obsidian",
   "tagline": "Local-first Markdown knowledge base with a massive plugin ecosystem and spatial canvas.",
   "website_url": "https://obsidian.md/",
-  "pricing_url": "https://obsidian.md/pricing",
   "changelog_rss": "https://obsidian.md/changelog.xml",
+  "pricing_url": "https://obsidian.md/pricing",
   "primary_category": "pkm_networked",
   "mental_models": [
     "files_and_folders",
@@ -130,7 +130,7 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-01",
+    "last_release_date": "2026-12-09",
     "trust_notes": [
       {
         "date": "2025-02-20",

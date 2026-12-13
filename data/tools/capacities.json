@@ -1,0 +1,124 @@
+{
+  "slug": "capacities",
+  "name": "Capacities",
+  "tagline": "Object-based studio for networked notes, daily calendars, and structured media types.",
+  "website_url": "https://capacities.io/",
+  "pricing_url": "https://capacities.io/pricing",
+  "primary_category": "pkm_networked",
+  "mental_models": [
+    "object_based",
+    "pages_and_databases"
+  ],
+  "upkeep_model": "semi_automated",
+  "learning_curve": 3,
+  "tinkering_ceiling": 3,
+  "pricing_model": "freemium_generous",
+  "license_type": "proprietary",
+  "platforms": [
+    "windows",
+    "macos",
+    "desktop_oss",
+    "web",
+    "ios",
+    "android"
+  ],
+  "offline_first": true,
+  "mobile_quick_capture": 4,
+  "encryption": "transit_and_rest_only",
+  "plain_text_export": "native_free",
+  "features": {
+    "plain_text_syntax": {
+      "status": "native_free",
+      "note": "Markdown shortcuts in block editor with full Markdown export.",
+      "source_url": "https://docs.capacities.io/"
+    },
+    "code_blocks_syntax_highlighting": {
+      "status": "native_free",
+      "source_url": "https://docs.capacities.io/"
+    },
+    "bidirectional_links": {
+      "status": "native_free",
+      "note": "Object backlinks and contextual references.",
+      "source_url": "https://docs.capacities.io/"
+    },
+    "graph_view": {
+      "status": "native_free",
+      "note": "Visual object connection graph.",
+      "source_url": "https://docs.capacities.io/"
+    },
+    "kanban_board": {
+      "status": "none"
+    },
+    "gantt_chart": {
+      "status": "none"
+    },
+    "mindmap": {
+      "status": "none"
+    },
+    "whiteboard_canvas": {
+      "status": "none"
+    },
+    "calendar_view": {
+      "status": "native_free",
+      "note": "Built-in Daily Notes calendar timeline.",
+      "source_url": "https://docs.capacities.io/"
+    },
+    "local_storage": {
+      "status": "limited_buggy",
+      "note": "Offline cache on desktop/mobile; cloud-first sync architecture."
+    },
+    "cloud_storage": {
+      "status": "native_free",
+      "note": "Unlimited objects on Free plan; Pro/Believer unlocks AI, queries, and advanced integrations.",
+      "source_url": "https://capacities.io/pricing"
+    },
+    "cross_device_sync": {
+      "status": "native_free",
+      "source_url": "https://capacities.io/pricing"
+    },
+    "collaboration": {
+      "status": "limited_buggy",
+      "note": "Public read-only web sharing; real-time multiplayer spaces not yet full team wiki."
+    },
+    "slack_integration": {
+      "status": "none"
+    },
+    "ai_content_generation": {
+      "status": "native_paid",
+      "note": "Capacities AI Assistant requires Pro/Believer plan.",
+      "source_url": "https://capacities.io/pricing"
+    },
+    "ai_semantic_qa": {
+      "status": "native_paid",
+      "source_url": "https://capacities.io/pricing"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Official REST API for saving weblinks and daily notes.",
+      "source_url": "https://api.capacities.io/docs"
+    }
+  },
+  "migration": {
+    "import_formats": [
+      "markdown"
+    ],
+    "export_formats": [
+      "markdown",
+      "json"
+    ],
+    "lock_in_risk": "medium"
+  },
+  "health": {
+    "maintenance_status": "active",
+    "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-11-28",
+    "trust_notes": [
+      {
+        "date": "2025-05-01",
+        "severity": "info",
+        "summary": "Cloud-first proprietary app without end-to-end encryption; offline mode caches data locally but is not local-first.",
+        "source_url": "https://docs.capacities.io/"
+      }
+    ]
+  }
+}

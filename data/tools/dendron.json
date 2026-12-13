@@ -101,9 +101,9 @@
     "lock_in_risk": "low"
   },
   "health": {
-    "maintenance_status": "maintenance_mode",
+    "maintenance_status": "abandoned",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2023-03-01",
+    "last_release_date": "2025-11-13",
     "commits_90d": 0,
     "trust_notes": [
       {
@@ -112,6 +112,8 @@
         "summary": "Dendron team pivoted away from active development; project is in community maintenance mode.",
         "source_url": "https://github.com/dendronhq/dendron"
       }
-    ]
+    ],
+    "commits_6m": 0,
+    "releases_6m": 0
   }
 }

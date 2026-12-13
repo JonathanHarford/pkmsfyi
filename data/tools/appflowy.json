@@ -12,7 +12,7 @@
   "upkeep_model": "manual",
   "learning_curve": 2,
   "tinkering_ceiling": 3,
-  "pricing_model": "freemium_generous",
+  "pricing_model": "free_oss",
   "license_type": "open_source_osi",
   "platforms": [
     "windows",
@@ -114,8 +114,10 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-11-29",
+    "last_release_date": "2026-12-11",
     "commits_90d": 310,
-    "trust_notes": []
+    "trust_notes": [],
+    "commits_6m": 2,
+    "releases_6m": 21
   }
 }

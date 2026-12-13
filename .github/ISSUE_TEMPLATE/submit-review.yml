@@ -1,0 +1,45 @@
+name: Submit a Tool Review
+description: Share an independent, non-affiliate review or practitioner write-up for a tool on pkms.fyi.
+title: "[Review] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a recent, independent review, deep-dive essay, or video walkthrough for a PKM tool.
+        Affiliate listicles ("Top 10 Note Apps") will not be added.
+  - type: input
+    id: tool_slug
+    attributes:
+      label: Tool Slug
+      description: Lowercase slug from /tools/<slug> (e.g. obsidian, logseq, affine)
+    validations:
+      required: true
+  - type: input
+    id: review_title
+    attributes:
+      label: Review Title
+      placeholder: e.g. Two years with Obsidian for engineering notes
+    validations:
+      required: true
+  - type: input
+    id: review_source
+    attributes:
+      label: Publication / Author
+      placeholder: e.g. Author Name, Ars Technica, YouTube
+    validations:
+      required: true
+  - type: input
+    id: published_date
+    attributes:
+      label: Published Date (YYYY-MM-DD)
+      placeholder: "2026-11-15"
+    validations:
+      required: true
+  - type: input
+    id: review_url
+    attributes:
+      label: Review URL
+      placeholder: https://...
+    validations:
+      required: true

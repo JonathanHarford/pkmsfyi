@@ -38,26 +38,35 @@ async function fetchJson(url: string, headers: Record<string, string> = {}): Pro
 
 async function pollGitHub(owner: string, repo: string) {
 	const repoData = await fetchJson(`https://api.github.com/repos/${owner}/${repo}`, githubHeaders);
-	const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+	const sixMonthsAgoMs = Date.now() - 180 * 24 * 60 * 60 * 1000;
+	const since6m = new Date(sixMonthsAgoMs).toISOString();
 
 	let lastReleaseDate: string | undefined;
+	let releases6m: number | undefined;
 	try {
-		const rel = await fetchJson(
-			`https://api.github.com/repos/${owner}/${repo}/releases/latest`,
+		const releases = await fetchJson(
+			`https://api.github.com/repos/${owner}/${repo}/releases?per_page=30`,
 			githubHeaders
 		);
-		if (rel?.published_at) lastReleaseDate = String(rel.published_at).slice(0, 10);
+		if (Array.isArray(releases)) {
+			if (releases[0]?.published_at) {
+				lastReleaseDate = String(releases[0].published_at).slice(0, 10);
+			}
+			releases6m = releases.filter(
+				(r: any) => r?.published_at && Date.parse(r.published_at) >= sixMonthsAgoMs
+			).length;
+		}
 	} catch {
 		// Some repos use tags instead of GitHub Releases
 	}
 
-	let commits90d: number | undefined;
+	let commits6m: number | undefined;
 	try {
 		const commits = await fetchJson(
-			`https://api.github.com/repos/${owner}/${repo}/commits?since=${encodeURIComponent(since)}&per_page=100`,
+			`https://api.github.com/repos/${owner}/${repo}/commits?since=${encodeURIComponent(since6m)}&per_page=100`,
 			githubHeaders
 		);
-		if (Array.isArray(commits)) commits90d = commits.length;
+		if (Array.isArray(commits)) commits6m = commits.length;
 	} catch {
 		// Ignore commit count failure
 	}
@@ -67,7 +76,8 @@ async function pollGitHub(owner: string, repo: string) {
 		archived: Boolean(repoData?.archived),
 		lastReleaseDate: lastReleaseDate ?? pushedDate,
 		lastActivityIso: pushedDate ?? lastReleaseDate,
-		commits90d
+		commits6m,
+		releases6m
 	};
 }
 
@@ -76,15 +86,31 @@ async function pollGitLab(host: string, projectPath: string) {
 	const project = await fetchJson(`${host}/api/v4/projects/${encoded}`, {
 		'User-Agent': 'pkmsfyi-telemetry-bot'
 	});
-	const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+	const sixMonthsAgoMs = Date.now() - 180 * 24 * 60 * 60 * 1000;
+	const since6m = new Date(sixMonthsAgoMs).toISOString();
 
-	let commits90d: number | undefined;
+	let commits6m: number | undefined;
 	try {
 		const commits = await fetchJson(
-			`${host}/api/v4/projects/${encoded}/repository/commits?since=${encodeURIComponent(since)}&per_page=100`,
+			`${host}/api/v4/projects/${encoded}/repository/commits?since=${encodeURIComponent(since6m)}&per_page=100`,
 			{ 'User-Agent': 'pkmsfyi-telemetry-bot' }
 		);
-		if (Array.isArray(commits)) commits90d = commits.length;
+		if (Array.isArray(commits)) commits6m = commits.length;
+	} catch {
+		// Ignore
+	}
+
+	let releases6m: number | undefined;
+	try {
+		const releases = await fetchJson(
+			`${host}/api/v4/projects/${encoded}/releases?per_page=30`,
+			{ 'User-Agent': 'pkmsfyi-telemetry-bot' }
+		);
+		if (Array.isArray(releases)) {
+			releases6m = releases.filter(
+				(r: any) => r?.released_at && Date.parse(r.released_at) >= sixMonthsAgoMs
+			).length;
+		}
 	} catch {
 		// Ignore
 	}
@@ -96,7 +122,8 @@ async function pollGitLab(host: string, projectPath: string) {
 		archived: Boolean(project?.archived),
 		lastReleaseDate: lastActivity,
 		lastActivityIso: lastActivity,
-		commits90d
+		commits6m,
+		releases6m
 	};
 }
 
@@ -135,8 +162,11 @@ for (const file of files) {
 				if (stats.lastReleaseDate) {
 					tool.health.last_release_date = stats.lastReleaseDate;
 				}
-				if (stats.commits90d !== undefined) {
-					tool.health.commits_90d = stats.commits90d;
+				if (stats.commits6m !== undefined) {
+					tool.health.commits_6m = stats.commits6m;
+				}
+				if (stats.releases6m !== undefined) {
+					tool.health.releases_6m = stats.releases6m;
 				}
 
 				const prevStatus = tool.health.maintenance_status;

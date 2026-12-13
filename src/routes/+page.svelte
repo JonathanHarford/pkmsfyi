@@ -170,10 +170,8 @@
 		</div>
 		{#each ALL_PLATFORMS as p}
 			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
-				<div class="flex items-center gap-3">
-					<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-subtle)]">
-						<CriterionIcon name={p} class="h-4 w-4 text-[var(--fg-muted)]" />
-					</span>
+				<div class="flex items-center gap-3.5">
+					<CriterionIcon name={p} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
 					<span class="text-sm font-medium">{PLATFORM_LABELS[p]}</span>
 				</div>
 				<TriStateToggle
@@ -193,10 +191,8 @@
 		{#each CORE_CRITERION_KEYS as key}
 			{@const meta = CORE_CRITERIA_META[key]}
 			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
-				<div class="flex items-start gap-3">
-					<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-subtle)]">
-						<CriterionIcon name={key} class="h-4 w-4 text-[var(--fg-muted)]" />
-					</span>
+				<div class="flex items-center gap-3.5">
+					<CriterionIcon name={key} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
 					<div class="max-w-lg">
 						<div class="text-sm font-medium">{meta.label}</div>
 						<div class="text-xs text-[var(--fg-muted)]">{meta.hint}</div>
@@ -220,10 +216,8 @@
 			{#each featuresInGroup(group) as key}
 				{@const feat = FEATURE_LABELS[key]}
 				<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--surface-hover)]/60">
-					<div class="flex items-start gap-3">
-						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-subtle)]">
-							<CriterionIcon name={key} class="h-4 w-4 text-[var(--fg-muted)]" />
-						</span>
+					<div class="flex items-center gap-3.5">
+						<CriterionIcon name={key} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
 						<div class="max-w-lg">
 							<div class="text-sm font-medium">{feat.label}</div>
 							<div class="text-xs text-[var(--fg-muted)]">{feat.description}</div>

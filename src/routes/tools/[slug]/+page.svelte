@@ -1,9 +1,11 @@
 <script lang="ts">
 	import CriterionIcon from '$lib/components/CriterionIcon.svelte';
 	import HealthBadge from '$lib/components/HealthBadge.svelte';
+	import RepoIcon from '$lib/components/RepoIcon.svelte';
 	import SupportBadge from '$lib/components/SupportBadge.svelte';
 	import ToolIcon from '$lib/components/ToolIcon.svelte';
-	import { buildFlagIssueUrl } from '$lib/data/tools';
+	import { isReviewOlderThanMonths } from '$lib/automation/reviews';
+	import { buildFlagIssueUrl, buildSubmitReviewUrl } from '$lib/data/tools';
 	import { isSelfHostable } from '$lib/engine/scoring';
 	import {
 		CATEGORY_LABELS,
@@ -63,9 +65,11 @@
 					<span>·</span>
 					<span>Last release {tool.health.last_release_date}</span>
 				{/if}
-				{#if tool.health.commits_90d !== undefined}
+				{#if tool.health.maintenance_status === 'active' && (tool.health.commits_6m !== undefined || tool.health.releases_6m !== undefined)}
 					<span>·</span>
-					<span class="font-mono">{tool.health.commits_90d} commits (90d)</span>
+					<span class="font-mono">
+						{#if tool.health.commits_6m !== undefined}{tool.health.commits_6m} commits{/if}{#if tool.health.commits_6m !== undefined && tool.health.releases_6m !== undefined}, {/if}{#if tool.health.releases_6m !== undefined}{tool.health.releases_6m} {tool.health.releases_6m === 1 ? 'release' : 'releases'}{/if} in last 6m
+					</span>
 				{/if}
 			</div>
 		</div>
@@ -102,8 +106,9 @@
 					href={tool.repo_url}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-sm font-medium hover:bg-[var(--surface-hover)]"
+					class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-sm font-medium hover:bg-[var(--surface-hover)]"
 				>
+					<RepoIcon repoUrl={tool.repo_url} class="h-4 w-4 shrink-0" />
 					Source Repo ↗
 				</a>
 			{/if}
@@ -217,7 +222,7 @@
 							{@const entry = tool.features[key]}
 							<div class="flex items-start justify-between gap-4 px-4 py-3">
 								<dt class="flex items-start gap-2.5 text-sm font-medium">
-									<CriterionIcon name={key} class="mt-0.5 h-4 w-4 shrink-0 text-[var(--fg-muted)]" />
+									<CriterionIcon name={key} class="mt-0.5 h-5 w-5 shrink-0 text-[var(--fg-muted)]" />
 									<span>
 										{FEATURE_LABELS[key].label}
 										<a
@@ -249,19 +254,11 @@
 
 	<!-- Migration & Lock-in -->
 	<section class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-		<div class="flex flex-wrap items-center justify-between gap-2">
-			<h2 class="text-base font-semibold">Portability & Migration</h2>
-			<a
-				href={`/migrate?from=${tool.slug}`}
-				class="text-xs font-medium text-[var(--accent)] hover:underline"
-			>
-				Leaving {tool.name}? See migration paths →
-			</a>
-		</div>
+		<h2 class="text-base font-semibold">Portability & Lock-in</h2>
 		<div class="mt-4 grid gap-4 sm:grid-cols-3">
 			<div>
-				<div class="text-xs text-[var(--fg-subtle)]">Lock-in Risk</div>
-				<div class="mt-1 text-sm font-semibold capitalize">{tool.migration.lock_in_risk}</div>
+				<div class="text-xs text-[var(--fg-subtle)]">Lock-in Assessment</div>
+				<div class="mt-1 text-sm font-semibold capitalize">{tool.migration.lock_in_risk} risk</div>
 				<div class="mt-1">
 					<SupportBadge status={tool.plain_text_export} compact />
 					<span class="ml-1 text-xs text-[var(--fg-muted)]">plain-text export</span>
@@ -284,5 +281,55 @@
 				</div>
 			</div>
 		</div>
+	</section>
+
+	<!-- Recent Reviews -->
+	<section class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h2 class="text-base font-semibold">Recent Reviews</h2>
+			<a
+				href={buildSubmitReviewUrl(tool.slug, tool.name)}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-xs font-medium text-[var(--accent)] hover:underline"
+			>
+				+ Submit a review ↗
+			</a>
+		</div>
+
+		{#if tool.reviews && tool.reviews.length > 0}
+			{@const sortedReviews = [...tool.reviews].sort((a, b) => b.date.localeCompare(a.date))}
+			<ul class="mt-3 divide-y divide-[var(--border)]">
+				{#each sortedReviews as review}
+					{@const older = isReviewOlderThanMonths(review.date, 18)}
+					<li class="flex flex-wrap items-baseline justify-between gap-2 py-2.5 text-sm">
+						<div>
+							<a
+								href={review.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="font-medium hover:text-[var(--accent)] hover:underline"
+							>
+								{review.title} ↗
+							</a>
+							<span class="ml-2 text-xs text-[var(--fg-muted)]">{review.source}</span>
+							{#if older}
+								<span class="ml-1.5 rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--fg-subtle)]">
+									Older review
+								</span>
+							{/if}
+						</div>
+						<time datetime={review.date} class="font-mono text-xs text-[var(--fg-subtle)]">
+							{review.date}
+						</time>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="mt-2 text-sm text-[var(--fg-muted)]">
+				No curated reviews linked yet. Know a recent, independent write-up or video review for {tool.name}?
+				Submit the link and publication date above.
+			</p>
+		{/if}
 	</section>
 </div>

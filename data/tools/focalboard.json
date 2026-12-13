@@ -93,9 +93,9 @@
     "lock_in_risk": "high"
   },
   "health": {
-    "maintenance_status": "abandoned",
+    "maintenance_status": "slowing",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2023-09-15",
+    "last_release_date": "2024-06-13",
     "commits_90d": 0,
     "trust_notes": [
       {
@@ -104,6 +104,8 @@
         "summary": "Mattermost moved Focalboard to community-maintained status and stopped active official development.",
         "source_url": "https://github.com/mattermost-community/focalboard"
       }
-    ]
+    ],
+    "commits_6m": 0,
+    "releases_6m": 0
   }
 }

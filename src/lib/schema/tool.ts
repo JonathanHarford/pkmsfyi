@@ -105,6 +105,14 @@ export const TrustNoteSchema = z.object({
 });
 export type TrustNote = z.infer<typeof TrustNoteSchema>;
 
+export const ReviewLinkSchema = z.object({
+	title: z.string().min(1),
+	source: z.string().min(1),
+	date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected ISO date YYYY-MM-DD'),
+	url: z.string().url()
+});
+export type ReviewLink = z.infer<typeof ReviewLinkSchema>;
+
 export const FeaturesMapSchema = z.object({
 	plain_text_syntax: FeatureEntrySchema,
 	code_blocks_syntax_highlighting: FeatureEntrySchema,
@@ -168,9 +176,14 @@ export const PKMToolSchema = z.object({
 		last_verified_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected ISO date YYYY-MM-DD'),
 		last_release_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected ISO date YYYY-MM-DD').optional(),
 		commits_90d: z.number().int().nonnegative().optional(),
+		commits_6m: z.number().int().nonnegative().optional(),
+		releases_6m: z.number().int().nonnegative().optional(),
 		open_closed_issue_ratio: z.number().nonnegative().optional(),
 		trust_notes: z.array(TrustNoteSchema)
-	})
+	}),
+
+	// Curated recent reviews (newest first)
+	reviews: z.array(ReviewLinkSchema).optional()
 });
 
 export type PKMTool = z.infer<typeof PKMToolSchema>;
@@ -181,12 +194,12 @@ export const SUPPORT_LEVEL_META: Record<
 	SupportLevel,
 	{ label: string; shortLabel: string; tone: 'positive' | 'paid' | 'plugin' | 'selfhost' | 'warning' | 'muted' }
 > = {
-	native_free: { label: 'Native (Free)', shortLabel: 'Native Free', tone: 'positive' },
-	native_paid: { label: 'Native (Paid)', shortLabel: 'Paid', tone: 'paid' },
+	native_free: { label: 'Yes', shortLabel: 'Yes', tone: 'positive' },
+	native_paid: { label: 'Paid', shortLabel: 'Paid', tone: 'paid' },
 	plugin: { label: 'Plugin / Add-on', shortLabel: 'Plugin', tone: 'plugin' },
 	self_hosted_only: { label: 'Self-Hosted Only', shortLabel: 'Self-Host', tone: 'selfhost' },
 	limited_buggy: { label: 'Limited / Buggy', shortLabel: 'Limited', tone: 'warning' },
-	none: { label: 'Not Supported', shortLabel: 'None', tone: 'muted' }
+	none: { label: 'No', shortLabel: 'No', tone: 'muted' }
 };
 
 export const FEATURE_LABELS: Record<

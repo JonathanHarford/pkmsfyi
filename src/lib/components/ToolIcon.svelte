@@ -19,18 +19,18 @@
 	const showImage = $derived(!MISSING_ICON_SLUGS.has(slug) && !imgFailed);
 
 	const sizeClasses = {
-		sm: 'h-4 w-4 rounded text-[9px]',
-		md: 'h-6 w-6 rounded-md text-[11px]',
-		lg: 'h-10 w-10 rounded-lg text-base'
+		sm: 'h-5 w-5 rounded text-[10px]',
+		md: 'h-8 w-8 rounded-md text-xs',
+		lg: 'h-12 w-12 rounded-xl text-lg'
 	} as const;
 
 	const fallbackPalette = [
-		'bg-blue-100 text-blue-800 border-blue-200',
-		'bg-emerald-100 text-emerald-800 border-emerald-200',
-		'bg-violet-100 text-violet-800 border-violet-200',
-		'bg-amber-100 text-amber-800 border-amber-200',
-		'bg-rose-100 text-rose-800 border-rose-200',
-		'bg-cyan-100 text-cyan-800 border-cyan-200'
+		'bg-blue-100 text-blue-800',
+		'bg-emerald-100 text-emerald-800',
+		'bg-violet-100 text-violet-800',
+		'bg-amber-100 text-amber-800',
+		'bg-rose-100 text-rose-800',
+		'bg-cyan-100 text-cyan-800'
 	];
 
 	function hashSlug(s: string): number {
@@ -59,12 +59,12 @@
 		loading="lazy"
 		decoding="async"
 		onerror={() => (imgFailed = true)}
-		class={`${sizeClasses[size]} shrink-0 border border-[var(--border)] bg-white object-contain p-0.5`}
+		class={`${sizeClasses[size]} shrink-0 object-contain`}
 	/>
 {:else}
 	<span
 		aria-hidden="true"
-		class={`${sizeClasses[size]} ${fallbackClass} inline-flex shrink-0 items-center justify-center border font-mono font-bold`}
+		class={`${sizeClasses[size]} ${fallbackClass} inline-flex shrink-0 items-center justify-center font-mono font-bold`}
 	>
 		{monogram}
 	</span>

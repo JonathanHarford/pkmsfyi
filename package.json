@@ -10,6 +10,7 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "poll:telemetry": "tsx scripts/poll-telemetry.ts",
     "discover:tools": "tsx scripts/discover-tools.ts",
+    "discover:reviews": "tsx scripts/discover-reviews.ts",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",

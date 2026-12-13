@@ -92,8 +92,10 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-08-22",
+    "last_release_date": "2026-12-10",
     "commits_90d": 19,
-    "trust_notes": []
+    "trust_notes": [],
+    "commits_6m": 39,
+    "releases_6m": 1
   }
 }

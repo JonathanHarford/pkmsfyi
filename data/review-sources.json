@@ -1,0 +1,13 @@
+{
+  "$comment": "Curated independent review sources and blocked SEO/affiliate domains for scripts/discover-reviews.ts.",
+  "hn_min_points": 50,
+  "lookback_days": 540,
+  "blocked_domains": [
+    "g2.com",
+    "capterra.com",
+    "trustradius.com",
+    "alternativeto.net",
+    "softwareadvice.com"
+  ],
+  "rss_feeds": []
+}

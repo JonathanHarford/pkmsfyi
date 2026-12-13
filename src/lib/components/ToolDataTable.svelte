@@ -1,5 +1,6 @@
 <script lang="ts">
 	import HealthBadge from '$lib/components/HealthBadge.svelte';
+	import RepoIcon from '$lib/components/RepoIcon.svelte';
 	import SupportBadge from '$lib/components/SupportBadge.svelte';
 	import ToolIcon from '$lib/components/ToolIcon.svelte';
 	import {
@@ -45,7 +46,6 @@
 		| 'offline'
 		| 'self_host'
 		| 'license'
-		| 'lock_in'
 		| `feature:${FeatureKey}`;
 
 	let sortCol = $state<SortColumn>('name');
@@ -75,7 +75,6 @@
 		limited_buggy: 1,
 		none: 0
 	};
-	const lockInRank = { low: 1, medium: 2, high: 3 } as const;
 	const licenseRank: Record<LicenseType, number> = {
 		open_source_osi: 3,
 		source_available: 2,
@@ -93,7 +92,7 @@
 			sortDir = sortDir === 'asc' ? 'desc' : 'asc';
 		} else {
 			sortCol = col;
-			sortDir = col === 'name' || col === 'lock_in' ? 'asc' : 'desc';
+			sortDir = col === 'name' ? 'asc' : 'desc';
 		}
 	}
 
@@ -172,10 +171,6 @@
 				cmp = Number(isSelfHostable(a.tool)) - Number(isSelfHostable(b.tool));
 			} else if (sortCol === 'license') {
 				cmp = licenseRank[a.tool.license_type] - licenseRank[b.tool.license_type];
-			} else if (sortCol === 'lock_in') {
-				cmp =
-					lockInRank[a.tool.migration.lock_in_risk] -
-					lockInRank[b.tool.migration.lock_in_risk];
 			} else if (sortCol.startsWith('feature:')) {
 				const fk = sortCol.slice('feature:'.length) as FeatureKey;
 				cmp =
@@ -193,7 +188,7 @@
 		return sortDir === 'asc' ? '↑' : '↓';
 	}
 
-	const totalCols = $derived(9 + (showMatch ? 1 : 0) + visibleFeatureCols.length);
+	const totalCols = $derived(8 + (showMatch ? 1 : 0) + visibleFeatureCols.length);
 </script>
 
 <div class="space-y-3">
@@ -363,15 +358,6 @@
 							</button>
 						</th>
 					{/each}
-					<th class="px-3 py-3 font-semibold">
-						<button
-							type="button"
-							onclick={() => toggleSort('lock_in')}
-							class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
-						>
-							Lock-in <span class="font-mono text-[10px]">{sortIndicator('lock_in')}</span>
-						</button>
-					</th>
 					<th class="w-10 px-2 py-3 text-right font-semibold">
 						<span class="sr-only">Details</span>
 					</th>
@@ -466,16 +452,25 @@
 							<td class="px-3 py-3">
 								<div class="flex flex-col items-start gap-1">
 									<HealthBadge status={tool.health.maintenance_status} />
-									<span class="font-mono text-[10px] text-[var(--fg-subtle)]">
-										{#if tool.health.last_release_date}
-											Rel {tool.health.last_release_date.slice(0, 7)}
-										{:else}
-											Verified {tool.health.last_verified_date.slice(0, 7)}
-										{/if}
-										{#if tool.health.commits_90d !== undefined}
-											· {tool.health.commits_90d}c/90d
-										{/if}
-									</span>
+									{#if tool.health.maintenance_status === 'active' && (tool.health.commits_6m !== undefined || tool.health.releases_6m !== undefined)}
+										<div class="text-[11px] leading-tight text-[var(--fg-muted)]">
+											{#if tool.health.commits_6m !== undefined}
+												<div><span class="font-mono font-medium text-[var(--fg)]">{tool.health.commits_6m}</span> commits</div>
+											{/if}
+											{#if tool.health.releases_6m !== undefined}
+												<div><span class="font-mono font-medium text-[var(--fg)]">{tool.health.releases_6m}</span> {tool.health.releases_6m === 1 ? 'release' : 'releases'}</div>
+											{/if}
+											<div class="text-[10px] text-[var(--fg-subtle)]">in last 6m</div>
+										</div>
+									{:else}
+										<span class="font-mono text-[10px] text-[var(--fg-subtle)]">
+											{#if tool.health.last_release_date}
+												Rel {tool.health.last_release_date.slice(0, 7)}
+											{:else}
+												Verified {tool.health.last_verified_date.slice(0, 7)}
+											{/if}
+										</span>
+									{/if}
 								</div>
 							</td>
 
@@ -484,21 +479,26 @@
 							</td>
 
 							<td class="px-3 py-3">
-								<span
-									class={`inline-flex rounded border px-1.5 py-0.5 text-[11px] font-medium ${
-										tool.license_type === 'open_source_osi'
-											? 'border-[var(--pos-border)] bg-[var(--pos-bg)] text-[var(--pos-fg)]'
-											: tool.license_type === 'source_available'
-												? 'border-[var(--paid-border)] bg-[var(--paid-bg)] text-[var(--paid-fg)]'
-												: 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)]'
-									}`}
-								>
-									{tool.license_type === 'open_source_osi'
-										? 'OSS'
-										: tool.license_type === 'source_available'
-											? 'Source-Avail'
-											: 'Proprietary'}
-								</span>
+								{#if tool.repo_url}
+									<a
+										href={tool.repo_url}
+										target="_blank"
+										rel="noopener noreferrer"
+										title={`Open ${tool.name} source repository`}
+										class={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-medium transition hover:opacity-80 ${
+											tool.license_type === 'open_source_osi'
+												? 'border-[var(--pos-border)] bg-[var(--pos-bg)] text-[var(--pos-fg)]'
+												: 'border-[var(--paid-border)] bg-[var(--paid-bg)] text-[var(--paid-fg)]'
+										}`}
+									>
+										<RepoIcon repoUrl={tool.repo_url} class="h-3.5 w-3.5 shrink-0" />
+										{tool.license_type === 'open_source_osi' ? 'OSS' : 'Source-Avail'}
+									</a>
+								{:else}
+									<span class="inline-flex rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--fg-muted)]">
+										Proprietary
+									</span>
+								{/if}
 							</td>
 
 							<td class="px-3 py-3">
@@ -518,18 +518,6 @@
 									<SupportBadge status={tool.features[fk].status} compact />
 								</td>
 							{/each}
-
-							<td class="px-3 py-3 capitalize">
-								<span
-									class={tool.migration.lock_in_risk === 'low'
-										? 'font-medium text-[var(--pos-fg)]'
-										: tool.migration.lock_in_risk === 'high'
-											? 'font-medium text-[var(--warn-fg)]'
-											: 'text-[var(--fg-muted)]'}
-								>
-									{tool.migration.lock_in_risk}
-								</span>
-							</td>
 
 							<td class="px-2 py-3 text-right">
 								<button

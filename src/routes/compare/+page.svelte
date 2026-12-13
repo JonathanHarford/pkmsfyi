@@ -277,7 +277,7 @@
 						<tr class="hover:bg-[var(--surface-hover)]/60">
 							<th scope="row" class="px-4 py-3 align-top font-medium text-[var(--fg-muted)]">
 								<span class="inline-flex items-center gap-2">
-									<CriterionIcon name={key} class="h-3.5 w-3.5 shrink-0 text-[var(--fg-subtle)]" />
+									<CriterionIcon name={key} class="h-5 w-5 shrink-0 text-[var(--fg-subtle)]" />
 									{FEATURE_LABELS[key].label}
 								</span>
 							</th>

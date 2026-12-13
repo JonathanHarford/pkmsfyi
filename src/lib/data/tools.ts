@@ -27,3 +27,11 @@ export function buildFlagIssueUrl(params: {
 export function buildSuggestToolUrl(): string {
 	return `${GITHUB_REPO_URL}/issues/new?template=suggest-tool.yml`;
 }
+
+export function buildSubmitReviewUrl(slug: string, toolName: string): string {
+	const url = new URL(`${GITHUB_REPO_URL}/issues/new`);
+	url.searchParams.set('template', 'submit-review.yml');
+	url.searchParams.set('title', `[Review] ${toolName}: `);
+	url.searchParams.set('tool_slug', slug);
+	return url.toString();
+}
