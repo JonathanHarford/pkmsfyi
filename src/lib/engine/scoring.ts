@@ -1,44 +1,80 @@
 import {
+	FEATURE_KEYS,
 	FEATURE_LABELS,
-	MENTAL_MODEL_LABELS,
+	PLATFORM_LABELS,
 	SUPPORT_LEVEL_META,
 	type FeatureKey,
-	type MentalModel,
+	type MaintenanceStatus,
 	type PKMTool,
 	type Platform,
 	type SupportLevel,
-	type TrustNote,
-	type UpkeepModel
+	type TrustNote
 } from '$lib/schema/tool';
 
-export type BudgetCeiling = 'free_only' | 'one_time_ok' | 'subscription_ok';
-export type TinkeringTolerance = 'plug_and_play' | 'moderate' | 'power_user';
-export type CollaborationScope = 'solo' | 'occasional' | 'team';
-export type PriorityWeight = 0 | 1 | 3;
+export type PreferenceLevel = 'dc' | 'nth' | 'mh';
 
-export interface HardFilters {
-	platforms: Platform[];
-	budget: BudgetCeiling;
-	requireLocalStorage: boolean;
-	requireE2EE: boolean;
-	requireOSS: boolean;
-	requireOfflineFirst: boolean;
-	excludeAbandoned: boolean;
-}
+export type CoreCriterionKey =
+	| 'active_development'
+	| 'works_offline'
+	| 'self_hostable'
+	| 'open_source'
+	| 'subscription_free'
+	| 'e2ee'
+	| 'plain_text_export';
 
-export interface WorkflowPreferences {
-	mentalModels: MentalModel[];
-	tinkering: TinkeringTolerance;
-	upkeep: UpkeepModel | 'any';
-	collaboration: CollaborationScope;
-	featurePriorities: Partial<Record<FeatureKey, PriorityWeight>>;
-	mobileCapturePriority: PriorityWeight;
-	portabilityPriority: PriorityWeight;
-}
+export const CORE_CRITERIA_META: Record<
+	CoreCriterionKey,
+	{ label: string; hint: string }
+> = {
+	active_development: {
+		label: 'In active development',
+		hint: 'Actively maintained with recent releases and commits'
+	},
+	works_offline: {
+		label: 'Works offline',
+		hint: 'Reliable reading and writing without an internet connection'
+	},
+	self_hostable: {
+		label: 'Can be self-hosted',
+		hint: 'Run your own sync/web server or store files locally without vendor cloud'
+	},
+	open_source: {
+		label: 'Open source',
+		hint: 'OSI-approved open-source license (excludes proprietary & source-available)'
+	},
+	subscription_free: {
+		label: 'Subscription-free',
+		hint: 'Free OSS, usable free tier, or one-time purchase (no mandatory subscription)'
+	},
+	e2ee: {
+		label: 'End-to-end encrypted (E2EE)',
+		hint: 'Default or optional E2EE so the vendor cannot read your notes'
+	},
+	plain_text_export: {
+		label: 'Plain-text / Markdown export',
+		hint: 'Clean exit path without proprietary format lock-in'
+	}
+};
+
+export const CORE_CRITERION_KEYS = Object.keys(CORE_CRITERIA_META) as CoreCriterionKey[];
+
+export const ALL_PLATFORMS: Platform[] = [
+	'macos',
+	'windows',
+	'desktop_oss',
+	'web',
+	'ios',
+	'android'
+];
+
+export const QUIZ_FEATURE_KEYS: FeatureKey[] = FEATURE_KEYS.filter(
+	(k) => k !== 'local_storage'
+);
 
 export interface QuizState {
-	filters: HardFilters;
-	preferences: WorkflowPreferences;
+	platforms: Record<Platform, PreferenceLevel>;
+	core: Record<CoreCriterionKey, PreferenceLevel>;
+	features: Partial<Record<FeatureKey, PreferenceLevel>>;
 }
 
 export interface MatchReason {
@@ -71,7 +107,7 @@ export interface ConstraintRelaxation {
 	constraintKey: string;
 	label: string;
 	unlockedCount: number;
-	relax: (filters: HardFilters) => HardFilters;
+	relax: (state: QuizState) => QuizState;
 }
 
 export interface EvaluationResult {
@@ -82,25 +118,66 @@ export interface EvaluationResult {
 
 export function createDefaultQuizState(): QuizState {
 	return {
-		filters: {
-			platforms: [],
-			budget: 'subscription_ok',
-			requireLocalStorage: false,
-			requireE2EE: false,
-			requireOSS: false,
-			requireOfflineFirst: false,
-			excludeAbandoned: true
+		platforms: {
+			macos: 'dc',
+			windows: 'dc',
+			desktop_oss: 'dc',
+			web: 'dc',
+			ios: 'dc',
+			android: 'dc'
 		},
-		preferences: {
-			mentalModels: [],
-			tinkering: 'moderate',
-			upkeep: 'any',
-			collaboration: 'solo',
-			featurePriorities: {},
-			mobileCapturePriority: 0,
-			portabilityPriority: 0
-		}
+		core: {
+			active_development: 'nth',
+			works_offline: 'dc',
+			self_hostable: 'dc',
+			open_source: 'dc',
+			subscription_free: 'dc',
+			e2ee: 'dc',
+			plain_text_export: 'dc'
+		},
+		features: {}
 	};
+}
+
+export function isSelfHostable(tool: PKMTool): boolean {
+	if (
+		tool.features.local_storage.status === 'self_hosted_only' ||
+		tool.features.cloud_storage.status === 'self_hosted_only' ||
+		tool.features.cross_device_sync.status === 'self_hosted_only'
+	) {
+		return true;
+	}
+	if (tool.features.local_storage.status === 'native_free') {
+		if (tool.license_type !== 'proprietary') return true;
+		if (tool.features.cloud_storage.status === 'none' || tool.slug === 'obsidian') return true;
+	}
+	return false;
+}
+
+export function getActivityRank(status: MaintenanceStatus): number {
+	switch (status) {
+		case 'active':
+			return 4;
+		case 'slowing':
+			return 3;
+		case 'maintenance_mode':
+			return 2;
+		case 'abandoned':
+			return 1;
+	}
+}
+
+export function getActivityMultiplier(status: MaintenanceStatus): number {
+	switch (status) {
+		case 'active':
+			return 1.0;
+		case 'slowing':
+			return 0.4;
+		case 'maintenance_mode':
+			return 0.1;
+		case 'abandoned':
+			return 0.0;
+	}
 }
 
 const DEFAULT_MULTIPLIERS: Record<SupportLevel, number> = {
@@ -112,39 +189,17 @@ const DEFAULT_MULTIPLIERS: Record<SupportLevel, number> = {
 	none: 0.0
 };
 
-const NO_TINKERING_MULTIPLIERS: Record<SupportLevel, number> = {
-	native_free: 1.0,
-	native_paid: 0.75,
-	plugin: 0.25,
-	self_hosted_only: 0.1,
-	limited_buggy: 0.15,
-	none: 0.0
-};
-
-const FREE_ONLY_MULTIPLIERS: Record<SupportLevel, number> = {
-	native_free: 1.0,
-	native_paid: 0.0,
-	plugin: 0.65,
-	self_hosted_only: 0.5,
-	limited_buggy: 0.25,
-	none: 0.0
-};
-
 export function getSupportMultiplier(
 	status: SupportLevel,
-	options: { noTinkering: boolean; freeOnly: boolean }
+	options: { subscriptionFreeMustHave: boolean }
 ): number {
-	let m = DEFAULT_MULTIPLIERS[status];
-	if (options.noTinkering) {
-		m = Math.min(m, NO_TINKERING_MULTIPLIERS[status]);
+	if (options.subscriptionFreeMustHave && status === 'native_paid') {
+		return 0.0;
 	}
-	if (options.freeOnly) {
-		m = Math.min(m, FREE_ONLY_MULTIPLIERS[status]);
-	}
-	return m;
+	return DEFAULT_MULTIPLIERS[status];
 }
 
-export function getHealthPenalty(status: PKMTool['health']['maintenance_status']): number {
+export function getHealthPenalty(status: MaintenanceStatus): number {
 	switch (status) {
 		case 'active':
 			return 0;
@@ -157,46 +212,52 @@ export function getHealthPenalty(status: PKMTool['health']['maintenance_status']
 	}
 }
 
-export function passesHardFilters(tool: PKMTool, filters: HardFilters): boolean {
-	if (filters.excludeAbandoned && tool.health.maintenance_status === 'abandoned') {
+export function passesMustHaves(tool: PKMTool, state: QuizState): boolean {
+	// 1. Platforms
+	for (const p of ALL_PLATFORMS) {
+		if (state.platforms[p] === 'mh' && !tool.platforms.includes(p)) {
+			return false;
+		}
+	}
+
+	// 2. Core criteria
+	if (state.core.active_development === 'mh' && tool.health.maintenance_status !== 'active') {
+		return false;
+	}
+	if (state.core.works_offline === 'mh' && !tool.offline_first) {
+		return false;
+	}
+	if (state.core.self_hostable === 'mh' && !isSelfHostable(tool)) {
+		return false;
+	}
+	if (state.core.open_source === 'mh' && tool.license_type !== 'open_source_osi') {
+		return false;
+	}
+	if (state.core.subscription_free === 'mh' && tool.pricing_model === 'subscription_only') {
+		return false;
+	}
+	if (
+		state.core.e2ee === 'mh' &&
+		tool.encryption !== 'e2ee_default' &&
+		tool.encryption !== 'e2ee_optional'
+	) {
+		return false;
+	}
+	if (
+		state.core.plain_text_export === 'mh' &&
+		(tool.plain_text_export === 'none' || tool.plain_text_export === 'limited_buggy')
+	) {
 		return false;
 	}
 
-	if (filters.platforms.length > 0) {
-		for (const p of filters.platforms) {
-			if (!tool.platforms.includes(p)) return false;
-		}
-	}
-
-	if (filters.budget === 'free_only') {
-		if (tool.pricing_model === 'one_time_purchase' || tool.pricing_model === 'subscription_only') {
-			return false;
-		}
-	} else if (filters.budget === 'one_time_ok') {
-		if (tool.pricing_model === 'subscription_only') {
-			return false;
-		}
-	}
-
-	if (filters.requireLocalStorage) {
-		const localStatus = tool.features.local_storage.status;
-		if (localStatus !== 'native_free' && localStatus !== 'self_hosted_only') {
-			return false;
-		}
-	}
-
-	if (filters.requireE2EE) {
-		if (tool.encryption !== 'e2ee_default' && tool.encryption !== 'e2ee_optional') {
-			return false;
-		}
-	}
-
-	if (filters.requireOSS && tool.license_type !== 'open_source_osi') {
-		return false;
-	}
-
-	if (filters.requireOfflineFirst && !tool.offline_first) {
-		return false;
+	// 3. Features
+	const subFreeMH = state.core.subscription_free === 'mh';
+	for (const [rawKey, level] of Object.entries(state.features)) {
+		if (level !== 'mh') continue;
+		const key = rawKey as FeatureKey;
+		const status = tool.features[key].status;
+		if (status === 'none') return false;
+		if (subFreeMH && status === 'native_paid') return false;
 	}
 
 	return true;
@@ -204,78 +265,58 @@ export function passesHardFilters(tool: PKMTool, filters: HardFilters): boolean 
 
 export function computeRelaxationSuggestions(
 	tools: PKMTool[],
-	filters: HardFilters
+	state: QuizState
 ): ConstraintRelaxation[] {
-	const candidates: Array<{
-		constraintKey: string;
-		label: string;
-		active: boolean;
-		relax: (f: HardFilters) => HardFilters;
-	}> = [
-		{
-			constraintKey: 'requireOSS',
-			label: 'Require OSI Open-Source license',
-			active: filters.requireOSS,
-			relax: (f) => ({ ...f, requireOSS: false })
-		},
-		{
-			constraintKey: 'requireE2EE',
-			label: 'Require end-to-end encryption (E2EE)',
-			active: filters.requireE2EE,
-			relax: (f) => ({ ...f, requireE2EE: false })
-		},
-		{
-			constraintKey: 'requireLocalStorage',
-			label: 'Require local storage',
-			active: filters.requireLocalStorage,
-			relax: (f) => ({ ...f, requireLocalStorage: false })
-		},
-		{
-			constraintKey: 'requireOfflineFirst',
-			label: 'Require offline-first operation',
-			active: filters.requireOfflineFirst,
-			relax: (f) => ({ ...f, requireOfflineFirst: false })
-		},
-		{
-			constraintKey: 'budget',
-			label:
-				filters.budget === 'free_only'
-					? 'Budget: Free only'
-					: 'Budget: No subscriptions',
-			active: filters.budget !== 'subscription_ok',
-			relax: (f) => ({
-				...f,
-				budget: f.budget === 'free_only' ? 'one_time_ok' : 'subscription_ok'
-			})
-		},
-		{
-			constraintKey: 'excludeAbandoned',
-			label: 'Exclude abandoned tools',
-			active: filters.excludeAbandoned,
-			relax: (f) => ({ ...f, excludeAbandoned: false })
-		}
-	];
-
-	for (const platform of filters.platforms) {
-		candidates.push({
-			constraintKey: `platform:${platform}`,
-			label: `Require platform: ${platform}`,
-			active: true,
-			relax: (f) => ({ ...f, platforms: f.platforms.filter((p) => p !== platform) })
-		});
-	}
-
 	const suggestions: ConstraintRelaxation[] = [];
-	for (const candidate of candidates) {
-		if (!candidate.active) continue;
-		const relaxed = candidate.relax(filters);
-		const unlockedCount = tools.filter((t) => passesHardFilters(t, relaxed)).length;
+
+	for (const p of ALL_PLATFORMS) {
+		if (state.platforms[p] !== 'mh') continue;
+		const relax = (s: QuizState): QuizState => ({
+			...s,
+			platforms: { ...s.platforms, [p]: 'nth' }
+		});
+		const unlockedCount = tools.filter((t) => passesMustHaves(t, relax(state))).length;
 		if (unlockedCount > 0) {
 			suggestions.push({
-				constraintKey: candidate.constraintKey,
-				label: candidate.label,
+				constraintKey: `platform:${p}`,
+				label: `Platform: ${PLATFORM_LABELS[p]}`,
 				unlockedCount,
-				relax: candidate.relax
+				relax
+			});
+		}
+	}
+
+	for (const key of CORE_CRITERION_KEYS) {
+		if (state.core[key] !== 'mh') continue;
+		const relax = (s: QuizState): QuizState => ({
+			...s,
+			core: { ...s.core, [key]: 'nth' }
+		});
+		const unlockedCount = tools.filter((t) => passesMustHaves(t, relax(state))).length;
+		if (unlockedCount > 0) {
+			suggestions.push({
+				constraintKey: `core:${key}`,
+				label: CORE_CRITERIA_META[key].label,
+				unlockedCount,
+				relax
+			});
+		}
+	}
+
+	for (const [rawKey, level] of Object.entries(state.features)) {
+		if (level !== 'mh') continue;
+		const key = rawKey as FeatureKey;
+		const relax = (s: QuizState): QuizState => ({
+			...s,
+			features: { ...s.features, [key]: 'nth' }
+		});
+		const unlockedCount = tools.filter((t) => passesMustHaves(t, relax(state))).length;
+		if (unlockedCount > 0) {
+			suggestions.push({
+				constraintKey: `feature:${key}`,
+				label: FEATURE_LABELS[key].label,
+				unlockedCount,
+				relax
 			});
 		}
 	}
@@ -294,160 +335,191 @@ interface CriterionEval {
 }
 
 export function scoreTool(tool: PKMTool, state: QuizState): ScoredTool {
-	const { filters, preferences } = state;
-	const noTinkering = preferences.tinkering === 'plug_and_play';
-	const freeOnly = filters.budget === 'free_only';
 	const criteria: CriterionEval[] = [];
+	const subFreeMH = state.core.subscription_free === 'mh';
 
-	// 1. Mental models
-	if (preferences.mentalModels.length > 0) {
-		const matched = preferences.mentalModels.filter((m) => tool.mental_models.includes(m));
-		const multiplier = matched.length > 0 ? 1.0 : 0.2;
-		const wantedLabels = preferences.mentalModels.map((m) => MENTAL_MODEL_LABELS[m]).join(' or ');
-		const matchedLabels = matched.map((m) => MENTAL_MODEL_LABELS[m]).join(', ');
+	// 1. Platforms
+	for (const p of ALL_PLATFORMS) {
+		const level = state.platforms[p];
+		if (level === 'dc') continue;
+		const weight = level === 'mh' ? 3 : 1;
+		const has = tool.platforms.includes(p);
 		criteria.push({
-			key: 'mental_models',
-			label: 'Mental model',
-			weight: 3,
-			multiplier,
-			fitDetail: matched.length > 0 ? `Supports ${matchedLabels}` : undefined,
+			key: `platform:${p}`,
+			label: PLATFORM_LABELS[p],
+			weight,
+			multiplier: has ? 1.0 : 0.0,
+			fitDetail: has ? `Available on ${PLATFORM_LABELS[p]}` : undefined,
+			caveatReason: has ? undefined : `Not available on ${PLATFORM_LABELS[p]}`
+		});
+	}
+
+	// 2. Core criteria
+	if (state.core.active_development !== 'dc') {
+		const weight = state.core.active_development === 'mh' ? 3 : 1;
+		const mult = getActivityMultiplier(tool.health.maintenance_status);
+		criteria.push({
+			key: 'active_development',
+			label: 'In active development',
+			weight,
+			multiplier: mult,
+			fitDetail: mult === 1 ? 'Actively developed' : undefined,
 			caveatReason:
-				matched.length === 0
-					? `Uses ${tool.mental_models.map((m) => MENTAL_MODEL_LABELS[m]).join(', ')} rather than ${wantedLabels}`
+				mult < 1
+					? `Development status is "${tool.health.maintenance_status.replace('_', ' ')}"`
 					: undefined
 		});
 	}
 
-	// 2. Tinkering / Learning curve alignment
-	if (preferences.tinkering === 'plug_and_play') {
-		const curveScore =
-			tool.learning_curve <= 2 ? 1.0 : tool.learning_curve === 3 ? 0.6 : 0.2;
+	if (state.core.works_offline !== 'dc') {
+		const weight = state.core.works_offline === 'mh' ? 3 : 1;
+		const ok = tool.offline_first;
 		criteria.push({
-			key: 'learning_curve',
-			label: 'Out-of-the-box simplicity',
-			weight: 3,
-			multiplier: curveScore,
-			fitDetail: curveScore === 1 ? 'Low learning curve — ready out of the box' : undefined,
+			key: 'works_offline',
+			label: 'Works offline',
+			weight,
+			multiplier: ok ? 1.0 : 0.0,
+			fitDetail: ok ? 'Works offline' : undefined,
+			caveatReason: ok ? undefined : 'Cloud-dependent; limited or no offline support'
+		});
+	}
+
+	if (state.core.self_hostable !== 'dc') {
+		const weight = state.core.self_hostable === 'mh' ? 3 : 1;
+		const ok = isSelfHostable(tool);
+		criteria.push({
+			key: 'self_hostable',
+			label: 'Can be self-hosted',
+			weight,
+			multiplier: ok ? 1.0 : 0.0,
+			fitDetail: ok ? 'Can be self-hosted or stored locally' : undefined,
+			caveatReason: ok ? undefined : 'Vendor-hosted cloud only (cannot be self-hosted)'
+		});
+	}
+
+	if (state.core.open_source !== 'dc') {
+		const weight = state.core.open_source === 'mh' ? 3 : 1;
+		const mult =
+			tool.license_type === 'open_source_osi'
+				? 1.0
+				: tool.license_type === 'source_available'
+					? 0.4
+					: 0.0;
+		criteria.push({
+			key: 'open_source',
+			label: 'Open source',
+			weight,
+			multiplier: mult,
+			fitDetail: mult === 1 ? 'OSI-approved open-source license' : undefined,
 			caveatReason:
-				curveScore < 1
-					? `Learning curve is ${tool.learning_curve}/5 — requires more upfront setup`
+				mult === 0.4
+					? 'Source-available license, not OSI open source'
+					: mult === 0
+						? 'Proprietary closed-source license'
+						: undefined
+		});
+	}
+
+	if (state.core.subscription_free !== 'dc') {
+		const weight = state.core.subscription_free === 'mh' ? 3 : 1;
+		const mult =
+			tool.pricing_model === 'free_oss' || tool.pricing_model === 'one_time_purchase'
+				? 1.0
+				: tool.pricing_model === 'freemium_generous'
+					? 0.85
+					: tool.pricing_model === 'freemium_capped'
+						? 0.65
+						: 0.0;
+		criteria.push({
+			key: 'subscription_free',
+			label: 'Subscription-free',
+			weight,
+			multiplier: mult,
+			fitDetail:
+				mult === 1
+					? tool.pricing_model === 'free_oss'
+						? 'Free & open source'
+						: 'One-time purchase (no subscription)'
+					: undefined,
+			caveatReason:
+				mult < 1
+					? tool.pricing_model === 'subscription_only'
+						? 'Requires a recurring subscription'
+						: 'Free tier exists, but advanced features/sync require a subscription'
 					: undefined
 		});
-	} else if (preferences.tinkering === 'power_user') {
-		const ceilingScore =
-			tool.tinkering_ceiling >= 4 ? 1.0 : tool.tinkering_ceiling === 3 ? 0.65 : 0.25;
+	}
+
+	if (state.core.e2ee !== 'dc') {
+		const weight = state.core.e2ee === 'mh' ? 3 : 1;
+		const mult =
+			tool.encryption === 'e2ee_default'
+				? 1.0
+				: tool.encryption === 'e2ee_optional'
+					? 0.85
+					: tool.encryption === 'transit_and_rest_only'
+						? 0.2
+						: 0.0;
 		criteria.push({
-			key: 'tinkering_ceiling',
-			label: 'Extensibility & tinkering ceiling',
-			weight: 2,
-			multiplier: ceilingScore,
-			fitDetail: ceilingScore === 1 ? `High tinkering ceiling (${tool.tinkering_ceiling}/5)` : undefined,
+			key: 'e2ee',
+			label: 'End-to-end encrypted',
+			weight,
+			multiplier: mult,
+			fitDetail: mult === 1 ? 'End-to-end encrypted by default' : undefined,
 			caveatReason:
-				ceilingScore < 1
-					? `Fixed or lightly extensible UI (${tool.tinkering_ceiling}/5 ceiling)`
+				mult === 0.85
+					? 'E2EE is optional (not enabled by default)'
+					: mult < 0.85
+						? 'Not end-to-end encrypted'
+						: undefined
+		});
+	}
+
+	if (state.core.plain_text_export !== 'dc') {
+		const weight = state.core.plain_text_export === 'mh' ? 3 : 1;
+		const mult = getSupportMultiplier(tool.plain_text_export, {
+			subscriptionFreeMustHave: subFreeMH
+		});
+		criteria.push({
+			key: 'plain_text_export',
+			label: 'Plain-text / Markdown export',
+			weight,
+			multiplier: mult,
+			fitDetail: mult === 1 ? 'Native plain-text / Markdown export' : undefined,
+			caveatReason:
+				mult < 1
+					? `Plain-text export: ${SUPPORT_LEVEL_META[tool.plain_text_export].label}`
 					: undefined
 		});
 	}
 
-	// 3. Upkeep model
-	if (preferences.upkeep !== 'any') {
-		const matchesUpkeep = tool.upkeep_model === preferences.upkeep;
-		const multiplier = matchesUpkeep ? 1.0 : tool.upkeep_model === 'semi_automated' ? 0.6 : 0.3;
-		criteria.push({
-			key: 'upkeep_model',
-			label: 'Upkeep workflow',
-			weight: 1,
-			multiplier,
-			fitDetail: matchesUpkeep ? `Matches ${preferences.upkeep.replace('_', '-')} upkeep style` : undefined,
-			caveatReason: !matchesUpkeep
-				? `Designed for ${tool.upkeep_model.replace('_', '-')} upkeep`
-				: undefined
-		});
-	}
-
-	// 4. Collaboration scope (maps to collaboration feature unless overridden)
-	const effectiveFeatures: Partial<Record<FeatureKey, PriorityWeight>> = {
-		...preferences.featurePriorities
-	};
-	if (preferences.collaboration === 'occasional') {
-		effectiveFeatures.collaboration = Math.max(effectiveFeatures.collaboration ?? 0, 1) as PriorityWeight;
-	} else if (preferences.collaboration === 'team') {
-		effectiveFeatures.collaboration = 3;
-	}
-
-	// 5. Granular features
-	for (const [rawKey, weight] of Object.entries(effectiveFeatures)) {
-		if (!weight || weight <= 0) continue;
+	// 3. Features
+	for (const [rawKey, level] of Object.entries(state.features)) {
+		if (!level || level === 'dc') continue;
 		const key = rawKey as FeatureKey;
+		const weight = level === 'mh' ? 3 : 1;
 		const entry = tool.features[key];
-		const multiplier = getSupportMultiplier(entry.status, { noTinkering, freeOnly });
+		const mult = getSupportMultiplier(entry.status, {
+			subscriptionFreeMustHave: subFreeMH
+		});
 		const label = FEATURE_LABELS[key].label;
 		const statusMeta = SUPPORT_LEVEL_META[entry.status];
 
 		let caveatReason: string | undefined;
-		if (multiplier < 1) {
-			if (entry.note) {
-				caveatReason = `${label}: ${statusMeta.label} — ${entry.note}`;
-			} else {
-				caveatReason = `${label}: ${statusMeta.label}`;
-			}
+		if (mult < 1) {
+			caveatReason = entry.note
+				? `${label}: ${statusMeta.label} — ${entry.note}`
+				: `${label}: ${statusMeta.label}`;
 		}
 
 		criteria.push({
 			key,
 			label,
 			weight,
-			multiplier,
-			fitDetail: multiplier === 1 ? (entry.note ? `${label} (${entry.note})` : label) : undefined,
+			multiplier: mult,
+			fitDetail: mult === 1 ? (entry.note ? `${label} (${entry.note})` : label) : undefined,
 			caveatReason,
 			source_url: entry.source_url
-		});
-	}
-
-	// 6. Mobile quick capture
-	if (preferences.mobileCapturePriority > 0) {
-		const mult =
-			tool.mobile_quick_capture >= 4
-				? 1.0
-				: tool.mobile_quick_capture === 3
-					? 0.65
-					: tool.mobile_quick_capture === 2
-						? 0.3
-						: 0.0;
-		criteria.push({
-			key: 'mobile_quick_capture',
-			label: 'Mobile quick capture',
-			weight: preferences.mobileCapturePriority,
-			multiplier: mult,
-			fitDetail: mult === 1 ? `Fast mobile capture (${tool.mobile_quick_capture}/5)` : undefined,
-			caveatReason:
-				mult < 1
-					? `Mobile capture rated ${tool.mobile_quick_capture}/5`
-					: undefined
-		});
-	}
-
-	// 7. Plain-text portability & low lock-in
-	if (preferences.portabilityPriority > 0) {
-		const exportMult = getSupportMultiplier(tool.plain_text_export, { noTinkering, freeOnly });
-		const lockInMult =
-			tool.migration.lock_in_risk === 'low'
-				? 1.0
-				: tool.migration.lock_in_risk === 'medium'
-					? 0.6
-					: 0.15;
-		const combined = Math.round(((exportMult + lockInMult) / 2) * 100) / 100;
-		criteria.push({
-			key: 'portability',
-			label: 'Plain-text portability',
-			weight: preferences.portabilityPriority,
-			multiplier: combined,
-			fitDetail:
-				combined >= 0.99 ? 'Low lock-in with native plain-text export' : undefined,
-			caveatReason:
-				combined < 1
-					? `Lock-in risk is ${tool.migration.lock_in_risk}; plain-text export is ${SUPPORT_LEVEL_META[tool.plain_text_export].label.toLowerCase()}`
-					: undefined
 		});
 	}
 
@@ -457,7 +529,11 @@ export function scoreTool(tool: PKMTool, state: QuizState): ScoredTool {
 			? 100
 			: (criteria.reduce((acc, c) => acc + c.weight * c.multiplier, 0) / totalWeight) * 100;
 
-	const healthPenalty = getHealthPenalty(tool.health.maintenance_status);
+	const healthPenalty =
+		state.core.active_development === 'dc'
+			? 0
+			: getHealthPenalty(tool.health.maintenance_status);
+
 	const score = Math.max(0, Math.min(100, Math.round(rawScore - healthPenalty)));
 
 	const whyItFits: MatchReason[] = criteria
@@ -497,14 +573,14 @@ export function scoreTool(tool: PKMTool, state: QuizState): ScoredTool {
 }
 
 export function evaluateTools(tools: PKMTool[], state: QuizState): EvaluationResult {
-	const surviving = tools.filter((t) => passesHardFilters(t, state.filters));
+	const surviving = tools.filter((t) => passesMustHaves(t, state));
 	const eliminatedCount = tools.length - surviving.length;
 
 	if (surviving.length === 0) {
 		return {
 			matches: [],
 			eliminatedCount,
-			relaxationSuggestions: computeRelaxationSuggestions(tools, state.filters)
+			relaxationSuggestions: computeRelaxationSuggestions(tools, state)
 		};
 	}
 
@@ -512,10 +588,10 @@ export function evaluateTools(tools: PKMTool[], state: QuizState): EvaluationRes
 		.map((tool) => scoreTool(tool, state))
 		.sort((a, b) => {
 			if (b.score !== a.score) return b.score - a.score;
-			if (a.healthPenalty !== b.healthPenalty) return a.healthPenalty - b.healthPenalty;
-			if (a.tool.learning_curve !== b.tool.learning_curve) {
-				return a.tool.learning_curve - b.tool.learning_curve;
-			}
+			const actDiff =
+				getActivityRank(b.tool.health.maintenance_status) -
+				getActivityRank(a.tool.health.maintenance_status);
+			if (actDiff !== 0) return actDiff;
 			return a.tool.name.localeCompare(b.tool.name);
 		});
 

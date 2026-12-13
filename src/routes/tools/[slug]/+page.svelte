@@ -2,6 +2,7 @@
 	import HealthBadge from '$lib/components/HealthBadge.svelte';
 	import SupportBadge from '$lib/components/SupportBadge.svelte';
 	import { buildFlagIssueUrl } from '$lib/data/tools';
+	import { isSelfHostable } from '$lib/engine/scoring';
 	import {
 		CATEGORY_LABELS,
 		ENCRYPTION_LABELS,
@@ -175,18 +176,16 @@
 			</div>
 		</div>
 		<div>
-			<div class="text-xs text-[var(--fg-subtle)]">Offline-First</div>
+			<div class="text-xs text-[var(--fg-subtle)]">Works Offline</div>
 			<div class="mt-0.5 text-sm font-medium">{tool.offline_first ? 'Yes' : 'No'}</div>
+		</div>
+		<div>
+			<div class="text-xs text-[var(--fg-subtle)]">Can Be Self-Hosted</div>
+			<div class="mt-0.5 text-sm font-medium">{isSelfHostable(tool) ? 'Yes' : 'No'}</div>
 		</div>
 		<div>
 			<div class="text-xs text-[var(--fg-subtle)]">Encryption</div>
 			<div class="mt-0.5 text-sm font-medium">{ENCRYPTION_LABELS[tool.encryption]}</div>
-		</div>
-		<div>
-			<div class="text-xs text-[var(--fg-subtle)]">Learning Curve / Tinkering / Mobile</div>
-			<div class="mt-0.5 font-mono text-sm">
-				{tool.learning_curve}/5 · {tool.tinkering_ceiling}/5 · {tool.mobile_quick_capture}/5
-			</div>
 		</div>
 	</section>
 

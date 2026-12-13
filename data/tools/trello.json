@@ -75,7 +75,7 @@
     },
     "collaboration": {
       "status": "native_free",
-      "note": "Shared boards with comments and assignments.",
+      "note": "Shared boards with comments and assignments; card descriptions are async (no live co-editing).",
       "source_url": "https://trello.com/pricing"
     },
     "slack_integration": {

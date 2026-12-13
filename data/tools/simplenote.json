@@ -71,7 +71,7 @@
     },
     "collaboration": {
       "status": "native_free",
-      "note": "Share individual notes by email."
+      "note": "Share individual notes by email; async sync only (no live multi-cursor co-editing)."
     },
     "slack_integration": {
       "status": "none"

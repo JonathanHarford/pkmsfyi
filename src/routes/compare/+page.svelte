@@ -6,6 +6,7 @@
 	import HealthBadge from '$lib/components/HealthBadge.svelte';
 	import SupportBadge from '$lib/components/SupportBadge.svelte';
 	import { ALL_TOOLS, getToolBySlug } from '$lib/data/tools';
+	import { isSelfHostable } from '$lib/engine/scoring';
 	import {
 		CATEGORY_LABELS,
 		ENCRYPTION_LABELS,
@@ -98,24 +99,20 @@
 				values: tools.map((t) => t.platforms.map((p) => PLATFORM_LABELS[p]).join(', '))
 			},
 			{
-				label: 'Offline-First',
+				label: 'Works Offline',
 				values: tools.map((t) => (t.offline_first ? 'Yes' : 'No'))
+			},
+			{
+				label: 'Can Be Self-Hosted',
+				values: tools.map((t) => (isSelfHostable(t) ? 'Yes' : 'No'))
 			},
 			{
 				label: 'Encryption',
 				values: tools.map((t) => ENCRYPTION_LABELS[t.encryption])
 			},
 			{
-				label: 'Learning Curve',
-				values: tools.map((t) => `${t.learning_curve} / 5`)
-			},
-			{
-				label: 'Tinkering Ceiling',
-				values: tools.map((t) => `${t.tinkering_ceiling} / 5`)
-			},
-			{
-				label: 'Mobile Quick Capture',
-				values: tools.map((t) => `${t.mobile_quick_capture} / 5`)
+				label: 'Last Release',
+				values: tools.map((t) => t.health.last_release_date ?? 'N/A')
 			},
 			{
 				label: 'Lock-in Risk',

@@ -77,7 +77,7 @@
     },
     "collaboration": {
       "status": "native_free",
-      "note": "Shared task lists with assignment and comments."
+      "note": "Shared task lists with assignments and comments; async only (no live document co-editing)."
     },
     "slack_integration": {
       "status": "none",

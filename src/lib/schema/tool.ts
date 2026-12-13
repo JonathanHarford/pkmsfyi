@@ -189,24 +189,99 @@ export const SUPPORT_LEVEL_META: Record<
 	none: { label: 'Not Supported', shortLabel: 'None', tone: 'muted' }
 };
 
-export const FEATURE_LABELS: Record<FeatureKey, { label: string; group: 'Authoring' | 'Views' | 'Storage & Sync' | 'Collaboration & AI' }> = {
-	plain_text_syntax: { label: 'Markdown / Plain-text syntax', group: 'Authoring' },
-	code_blocks_syntax_highlighting: { label: 'Code blocks & syntax highlighting', group: 'Authoring' },
-	bidirectional_links: { label: 'Bidirectional links (backlinks)', group: 'Authoring' },
-	graph_view: { label: 'Graph view', group: 'Views' },
-	kanban_board: { label: 'Kanban board', group: 'Views' },
-	gantt_chart: { label: 'Gantt / timeline chart', group: 'Views' },
-	mindmap: { label: 'Mindmap view', group: 'Views' },
-	whiteboard_canvas: { label: 'Whiteboard / spatial canvas', group: 'Views' },
-	calendar_view: { label: 'Calendar view', group: 'Views' },
-	local_storage: { label: 'Local storage', group: 'Storage & Sync' },
-	cloud_storage: { label: 'Cloud storage', group: 'Storage & Sync' },
-	cross_device_sync: { label: 'Cross-device sync', group: 'Storage & Sync' },
-	collaboration: { label: 'Real-time collaboration', group: 'Collaboration & AI' },
-	slack_integration: { label: 'Slack integration', group: 'Collaboration & AI' },
-	ai_content_generation: { label: 'AI writing / generation', group: 'Collaboration & AI' },
-	ai_semantic_qa: { label: 'AI semantic Q&A', group: 'Collaboration & AI' },
-	mcp_or_api_extensibility: { label: 'API / MCP extensibility', group: 'Collaboration & AI' }
+export const FEATURE_LABELS: Record<
+	FeatureKey,
+	{
+		label: string;
+		description: string;
+		group: 'Authoring' | 'Views' | 'Storage & Sync' | 'Collaboration & AI';
+	}
+> = {
+	plain_text_syntax: {
+		label: 'Markdown / Plain-text syntax',
+		description: 'Write using portable Markdown formatting instead of a proprietary rich-text editor',
+		group: 'Authoring'
+	},
+	code_blocks_syntax_highlighting: {
+		label: 'Code blocks & syntax highlighting',
+		description: 'Format technical snippets with language-aware syntax highlighting',
+		group: 'Authoring'
+	},
+	bidirectional_links: {
+		label: 'Bidirectional links (backlinks)',
+		description: 'Link notes together and automatically see every note that references the current one',
+		group: 'Authoring'
+	},
+	graph_view: {
+		label: 'Graph view',
+		description: 'Visual node-and-edge map showing how your notes connect to one another',
+		group: 'Views'
+	},
+	kanban_board: {
+		label: 'Kanban board',
+		description: 'Column-based boards (e.g. To Do / Doing / Done) for tracking tasks and projects',
+		group: 'Views'
+	},
+	gantt_chart: {
+		label: 'Gantt / timeline chart',
+		description: 'Horizontal schedule bars showing dates, durations, and project timelines',
+		group: 'Views'
+	},
+	mindmap: {
+		label: 'Mindmap view',
+		description: 'Branching tree diagrams for brainstorming and outlining ideas visually',
+		group: 'Views'
+	},
+	whiteboard_canvas: {
+		label: 'Whiteboard / spatial canvas',
+		description: 'Freeform 2D board to arrange notes, cards, arrows, and sketches spatially',
+		group: 'Views'
+	},
+	calendar_view: {
+		label: 'Calendar view',
+		description: 'Browse daily notes, deadlines, or dated items on a calendar grid',
+		group: 'Views'
+	},
+	local_storage: {
+		label: 'Local storage',
+		description: "Keep a full copy of your notes directly on your device's disk",
+		group: 'Storage & Sync'
+	},
+	cloud_storage: {
+		label: 'Hosted cloud storage',
+		description: "Vendor stores and backs up your notes on their servers (not self-hosted)",
+		group: 'Storage & Sync'
+	},
+	cross_device_sync: {
+		label: 'Cross-device sync',
+		description: 'Keeps edits synced across desktop and mobile (via vendor cloud, P2P, or your own server)',
+		group: 'Storage & Sync'
+	},
+	collaboration: {
+		label: 'Collaboration & sharing',
+		description: 'Share notes or workspaces with others (real-time co-editing or async sharing)',
+		group: 'Collaboration & AI'
+	},
+	slack_integration: {
+		label: 'Slack integration',
+		description: 'Search, preview, or capture notes directly from Slack channels',
+		group: 'Collaboration & AI'
+	},
+	ai_content_generation: {
+		label: 'AI writing / generation',
+		description: 'Draft, summarize, or rewrite notes using built-in or plugin AI',
+		group: 'Collaboration & AI'
+	},
+	ai_semantic_qa: {
+		label: 'AI semantic Q&A',
+		description: 'Ask natural-language questions and get answers synthesized from your notes',
+		group: 'Collaboration & AI'
+	},
+	mcp_or_api_extensibility: {
+		label: 'API / MCP extensibility',
+		description: 'Official API, plugin SDK, or MCP server to automate workflows and connect external tools',
+		group: 'Collaboration & AI'
+	}
 };
 
 export const PLATFORM_LABELS: Record<Platform, string> = {

@@ -3,49 +3,42 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 :root {
-	color-scheme: light dark;
+	color-scheme: light;
 
-	&:has(> head > meta[name='color-scheme'][content='dark']) {
-		color-scheme: dark;
-	}
-	&:has(> head > meta[name='color-scheme'][content='light']) {
-		color-scheme: light;
-	}
+	--bg: #fafaf9;
+	--bg-subtle: #f4f4f1;
+	--surface: #ffffff;
+	--surface-hover: #f7f7f5;
+	--border: #e5e5e0;
+	--border-strong: #cfcfc7;
 
-	--bg: light-dark(#fafaf9, #111110);
-	--bg-subtle: light-dark(#f4f4f1, #191917);
-	--surface: light-dark(#ffffff, #1c1c1a);
-	--surface-hover: light-dark(#f7f7f5, #242421);
-	--border: light-dark(#e5e5e0, #2e2e2a);
-	--border-strong: light-dark(#cfcfc7, #42423c);
+	--fg: #171715;
+	--fg-muted: #57574f;
+	--fg-subtle: #78786e;
 
-	--fg: light-dark(#171715, #f2f2ee);
-	--fg-muted: light-dark(#57574f, #a3a399);
-	--fg-subtle: light-dark(#78786e, #7c7c72);
+	--accent: #1d4ed8;
+	--accent-fg: #ffffff;
+	--accent-soft: #eff6ff;
 
-	--accent: light-dark(#1d4ed8, #60a5fa);
-	--accent-fg: light-dark(#ffffff, #0b1220);
-	--accent-soft: light-dark(#eff6ff, #172554);
+	--pos-bg: #ecfdf5;
+	--pos-fg: #065f46;
+	--pos-border: #a7f3d0;
 
-	--pos-bg: light-dark(#ecfdf5, #052e16);
-	--pos-fg: light-dark(#065f46, #6ee7b7);
-	--pos-border: light-dark(#a7f3d0, #065f46);
+	--paid-bg: #fffbeb;
+	--paid-fg: #92400e;
+	--paid-border: #fde68a;
 
-	--paid-bg: light-dark(#fffbeb, #2e1f05);
-	--paid-fg: light-dark(#92400e, #fcd34d);
-	--paid-border: light-dark(#fde68a, #78350f);
+	--plugin-bg: #f5f3ff;
+	--plugin-fg: #5b21b6;
+	--plugin-border: #ddd6fe;
 
-	--plugin-bg: light-dark(#f5f3ff, #22153d);
-	--plugin-fg: light-dark(#5b21b6, #c4b5fd);
-	--plugin-border: light-dark(#ddd6fe, #4c1d95);
+	--selfhost-bg: #ecfeff;
+	--selfhost-fg: #155e75;
+	--selfhost-border: #a5f3fc;
 
-	--selfhost-bg: light-dark(#ecfeff, #082f49);
-	--selfhost-fg: light-dark(#155e75, #67e8f9);
-	--selfhost-border: light-dark(#a5f3fc, #155e75);
-
-	--warn-bg: light-dark(#fef2f2, #361214);
-	--warn-fg: light-dark(#991b1b, #fca5a5);
-	--warn-border: light-dark(#fecaca, #7f1d1d);
+	--warn-bg: #fef2f2;
+	--warn-fg: #991b1b;
+	--warn-border: #fecaca;
 
 	font-family: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
 	accent-color: var(--accent);
@@ -60,28 +53,4 @@ pre,
 body {
 	background-color: var(--bg);
 	color: var(--fg);
-}
-
-/* Theme toggle icon visibility without JS flicker */
-.theme-icon-dark {
-	display: none;
-}
-.theme-icon-light {
-	display: inline-flex;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-icon-dark {
-		display: inline-flex;
-	}
-	:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-icon-light {
-		display: none;
-	}
-}
-
-:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-icon-dark {
-	display: inline-flex;
-}
-:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-icon-light {
-	display: none;
 }

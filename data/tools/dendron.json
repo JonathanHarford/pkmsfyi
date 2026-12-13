@@ -70,7 +70,7 @@
     },
     "collaboration": {
       "status": "self_hosted_only",
-      "note": "Collaboration via Git pull requests."
+      "note": "Async collaboration via Git commits and pull requests (no live co-editing)."
     },
     "slack_integration": {
       "status": "none"

@@ -84,7 +84,7 @@
     },
     "collaboration": {
       "status": "native_paid",
-      "note": "Shared notebooks require Joplin Cloud or self-hosted Joplin Server.",
+      "note": "Shared notebooks via Joplin Cloud or self-hosted Joplin Server; async sync only (no live co-editing).",
       "source_url": "https://joplinapp.org/plans/"
     },
     "slack_integration": {

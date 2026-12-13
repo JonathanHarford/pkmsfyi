@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createDefaultQuizState } from './scoring';
 import { decodeQuizState, encodeQuizState } from './url-state';
 
-describe('URL state serialization', () => {
+describe('URL state serialization (DC/NTH/MH)', () => {
 	it('produces an empty query string for default quiz state', () => {
 		const state = createDefaultQuizState();
 		const params = encodeQuizState(state);
@@ -10,48 +10,35 @@ describe('URL state serialization', () => {
 		expect(decodeQuizState(params)).toEqual(state);
 	});
 
-	it('round-trips a fully populated quiz state', () => {
+	it('round-trips a full mix of DC, NTH, and MH selections', () => {
 		const state = createDefaultQuizState();
-		state.filters = {
-			platforms: ['macos', 'ios'],
-			budget: 'free_only',
-			requireLocalStorage: true,
-			requireE2EE: true,
-			requireOSS: true,
-			requireOfflineFirst: true,
-			excludeAbandoned: false
-		};
-		state.preferences = {
-			mentalModels: ['files_and_folders', 'spatial_canvas'],
-			tinkering: 'plug_and_play',
-			upkeep: 'ai_automated',
-			collaboration: 'team',
-			featurePriorities: {
-				graph_view: 3,
-				kanban_board: 1
-			},
-			mobileCapturePriority: 3,
-			portabilityPriority: 1
-		};
+		state.platforms.macos = 'mh';
+		state.platforms.ios = 'mh';
+		state.platforms.web = 'nth';
+		state.core.active_development = 'dc';
+		state.core.open_source = 'mh';
+		state.core.works_offline = 'mh';
+		state.core.self_hostable = 'nth';
+		state.core.subscription_free = 'nth';
+		state.features.kanban_board = 'mh';
+		state.features.graph_view = 'nth';
 
 		const params = encodeQuizState(state);
 		const decoded = decodeQuizState(params);
 		expect(decoded).toEqual(state);
 	});
 
-	it('gracefully ignores malformed or unknown query parameters', () => {
+	it('ignores unknown or malformed params gracefully', () => {
 		const params = new URLSearchParams(
-			'p=macos,bogus_os,macos&b=invalid&mm=not_a_model,outliner_blocks&t=nope&u=nope&c=nope&f=not_real:3,graph_view:9,kanban_board:1&mob=99&port=3'
+			'pmh=macos,bogus&pnth=ios,bad&cmh=open_source,fake&cnth=e2ee&cdc=active_development,nope&fmh=graph_view,not_a_feat&fnth=kanban_board'
 		);
 		const decoded = decodeQuizState(params);
-		expect(decoded.filters.platforms).toEqual(['macos']);
-		expect(decoded.filters.budget).toBe('subscription_ok');
-		expect(decoded.preferences.mentalModels).toEqual(['outliner_blocks']);
-		expect(decoded.preferences.tinkering).toBe('moderate');
-		expect(decoded.preferences.upkeep).toBe('any');
-		expect(decoded.preferences.collaboration).toBe('solo');
-		expect(decoded.preferences.featurePriorities).toEqual({ kanban_board: 1 });
-		expect(decoded.preferences.mobileCapturePriority).toBe(0);
-		expect(decoded.preferences.portabilityPriority).toBe(3);
+		expect(decoded.platforms.macos).toBe('mh');
+		expect(decoded.platforms.ios).toBe('nth');
+		expect(decoded.core.open_source).toBe('mh');
+		expect(decoded.core.e2ee).toBe('nth');
+		expect(decoded.core.active_development).toBe('dc');
+		expect(decoded.features.graph_view).toBe('mh');
+		expect(decoded.features.kanban_board).toBe('nth');
 	});
 });
