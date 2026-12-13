@@ -19,8 +19,8 @@
 	const showImage = $derived(!MISSING_ICON_SLUGS.has(slug) && !imgFailed);
 
 	const sizeClasses = {
-		sm: 'h-5 w-5 rounded text-[10px]',
-		md: 'h-8 w-8 rounded-md text-xs',
+		sm: 'h-6 w-6 rounded text-[10px]',
+		md: 'h-10 w-10 rounded-lg text-sm',
 		lg: 'h-12 w-12 rounded-xl text-lg'
 	} as const;
 

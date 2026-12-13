@@ -133,9 +133,9 @@
 	}
 </script>
 
-<div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
+<div class="overflow-x-auto border-t border-b border-[var(--border)] bg-[var(--surface)]">
 	<table class="w-full min-w-[880px] border-collapse text-left text-xs">
-		<thead class="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)]">
+		<thead class="border-b border-[var(--border)] text-[var(--fg-muted)]">
 			<tr>
 				{#if allowCompare}
 					<th class="w-9 px-3 py-3 text-center font-semibold" title="Select to compare">
@@ -144,11 +144,11 @@
 					</th>
 				{/if}
 				{#if showMatch}
-					<th class="w-24 px-3 py-3 font-semibold">
+					<th class="w-20 px-3 py-3 font-semibold">
 						<button
 							type="button"
 							onclick={() => toggleSort('score')}
-							class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+							class="inline-flex cursor-pointer items-center gap-1"
 						>
 							Match <span class="font-mono text-[10px]">{sortIndicator('score')}</span>
 						</button>
@@ -158,7 +158,7 @@
 					<button
 						type="button"
 						onclick={() => toggleSort('name')}
-						class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+						class="inline-flex cursor-pointer items-center gap-1"
 					>
 						Tool <span class="font-mono text-[10px]">{sortIndicator('name')}</span>
 					</button>
@@ -167,7 +167,7 @@
 					<button
 						type="button"
 						onclick={() => toggleSort('activity')}
-						class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+						class="inline-flex cursor-pointer items-center gap-1"
 					>
 						Activity <span class="font-mono text-[10px]">{sortIndicator('activity')}</span>
 					</button>
@@ -176,7 +176,7 @@
 					<button
 						type="button"
 						onclick={() => toggleSort('pricing')}
-						class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+						class="inline-flex cursor-pointer items-center gap-1"
 					>
 						Pricing <span class="font-mono text-[10px]">{sortIndicator('pricing')}</span>
 					</button>
@@ -185,7 +185,7 @@
 					<button
 						type="button"
 						onclick={() => toggleSort('license')}
-						class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+						class="inline-flex cursor-pointer items-center gap-1"
 					>
 						License <span class="font-mono text-[10px]">{sortIndicator('license')}</span>
 					</button>
@@ -194,7 +194,7 @@
 					<button
 						type="button"
 						onclick={() => toggleSort('offline')}
-						class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+						class="inline-flex cursor-pointer items-center gap-1"
 					>
 						Offline <span class="font-mono text-[10px]">{sortIndicator('offline')}</span>
 					</button>
@@ -203,7 +203,7 @@
 					<button
 						type="button"
 						onclick={() => toggleSort('self_host')}
-						class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+						class="inline-flex cursor-pointer items-center gap-1"
 					>
 						Self-Host <span class="font-mono text-[10px]">{sortIndicator('self_host')}</span>
 					</button>
@@ -213,7 +213,7 @@
 						<button
 							type="button"
 							onclick={() => toggleSort(`feature:${fk}`)}
-							class="inline-flex items-center gap-1 hover:text-[var(--fg)]"
+							class="inline-flex cursor-pointer items-center gap-1"
 						>
 							{FEATURE_LABELS[fk].label.split(' ')[0]}
 							<span class="font-mono text-[10px]">{sortIndicator(`feature:${fk}`)}</span>
@@ -234,7 +234,7 @@
 						].join('\n') || 'Meets all selected criteria without caveats'
 					: undefined}
 
-				<tr class="transition hover:bg-[var(--surface-hover)]">
+				<tr>
 					{#if allowCompare}
 						<td class="px-3 py-3 text-center">
 							<input
@@ -251,12 +251,12 @@
 						<td class="px-3 py-3">
 							<span
 								title={matchTooltip}
-								class={`inline-flex cursor-help rounded border px-2 py-0.5 font-mono text-xs font-bold tabular-nums ${
+								class={`cursor-help font-mono text-xs font-semibold tabular-nums ${
 									scored.score >= 80
-										? 'border-[var(--pos-border)] bg-[var(--pos-bg)] text-[var(--pos-fg)]'
+										? 'text-[var(--pos-fg)]'
 										: scored.score >= 60
-											? 'border-[var(--paid-border)] bg-[var(--paid-bg)] text-[var(--paid-fg)]'
-											: 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)]'
+											? 'text-[var(--paid-fg)]'
+											: 'text-[var(--fg-muted)]'
 								}`}
 							>
 								{scored.score}%
@@ -265,15 +265,13 @@
 					{/if}
 
 					<td class="px-3 py-3">
-						<div class="flex items-start gap-2.5">
-							<div class="mt-0.5">
-								<ToolIcon slug={tool.slug} name={tool.name} size="md" />
-							</div>
+						<div class="flex items-center gap-3">
+							<ToolIcon slug={tool.slug} name={tool.name} size="md" />
 							<div class="flex flex-col gap-0.5">
 								<div class="flex items-center gap-2">
 									<a
 										href={`/tools/${tool.slug}`}
-										class="text-sm font-semibold text-[var(--fg)] hover:text-[var(--accent)] hover:underline"
+										class="text-sm font-semibold text-[var(--fg)] underline-offset-2 hover:underline"
 									>
 										{tool.name}
 									</a>
@@ -281,7 +279,7 @@
 										href={tool.website_url}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="text-[11px] text-[var(--fg-subtle)] hover:text-[var(--fg)]"
+										class="text-[11px] text-[var(--fg-subtle)]"
 										title={`Visit ${tool.name} website`}
 									>
 										↗
@@ -298,7 +296,7 @@
 					</td>
 
 					<td class="px-3 py-3">
-						<div class="flex flex-col items-start gap-1">
+						<div class="flex flex-col items-start gap-0.5">
 							<HealthBadge status={tool.health.maintenance_status} />
 							{#if tool.health.maintenance_status === 'active' && (tool.health.commits_6m !== undefined || tool.health.releases_6m !== undefined)}
 								<div class="text-[11px] leading-tight text-[var(--fg-muted)]">
@@ -333,17 +331,17 @@
 								target="_blank"
 								rel="noopener noreferrer"
 								title={`Open ${tool.name} source repository`}
-								class={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-medium transition hover:opacity-80 ${
+								class={`inline-flex items-center gap-1.5 text-xs font-medium underline-offset-2 hover:underline ${
 									tool.license_type === 'open_source_osi'
-										? 'border-[var(--pos-border)] bg-[var(--pos-bg)] text-[var(--pos-fg)]'
-										: 'border-[var(--paid-border)] bg-[var(--paid-bg)] text-[var(--paid-fg)]'
+										? 'text-[var(--pos-fg)]'
+										: 'text-[var(--paid-fg)]'
 								}`}
 							>
-								<RepoIcon repoUrl={tool.repo_url} class="h-3.5 w-3.5 shrink-0" />
+								<RepoIcon repoUrl={tool.repo_url} class="h-4 w-4 shrink-0" />
 								{tool.license_type === 'open_source_osi' ? 'OSS' : 'Source-Avail'}
 							</a>
 						{:else}
-							<span class="inline-flex rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--fg-muted)]">
+							<span class="text-xs text-[var(--fg-muted)]">
 								Proprietary
 							</span>
 						{/if}

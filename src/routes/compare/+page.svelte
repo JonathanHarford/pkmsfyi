@@ -125,7 +125,7 @@
 					<button
 						type="button"
 						onclick={() => setSelection(preset.slugs)}
-						class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2 text-xs font-medium hover:bg-[var(--surface-hover)]"
+						class="cursor-pointer rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2 text-xs font-medium"
 					>
 						{preset.label}
 					</button>

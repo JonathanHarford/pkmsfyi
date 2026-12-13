@@ -48,7 +48,7 @@
 		<div class="flex flex-wrap items-center gap-3 pt-1">
 			<a
 				href="/data/tools.yaml"
-				class="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium text-[var(--fg)] hover:bg-[var(--surface-hover)]"
+				class="rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium text-[var(--fg)]"
 			>
 				Download tools.yaml
 			</a>
