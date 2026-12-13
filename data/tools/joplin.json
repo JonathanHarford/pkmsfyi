@@ -98,15 +98,15 @@
       "status": "plugin",
       "note": "Via community plugins."
     },
-    "mcp_or_api_extensibility": {
-      "status": "native_free",
-      "note": "Local Clipper REST API and JS plugin API.",
-      "source_url": "https://joplinapp.org/api/references/rest_api/"
-    },
     "plugin_marketplace": {
       "status": "native_free",
       "note": "Built-in community plugin directory and one-click installer.",
       "source_url": "https://joplinapp.org/plugins/"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Local Clipper REST API and JS plugin API.",
+      "source_url": "https://joplinapp.org/api/references/rest_api/"
     }
   },
   "migration": {
@@ -129,8 +129,8 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-11-26",
     "commits_90d": 260,
-    "trust_notes": [],
-    "commits_6m": 100,
-    "releases_6m": 17
+    "commits_6m": 1126,
+    "releases_6m": 17,
+    "trust_notes": []
   }
 }

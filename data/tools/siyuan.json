@@ -93,15 +93,15 @@
       "status": "plugin",
       "note": "Via community RAG plugins."
     },
-    "mcp_or_api_extensibility": {
-      "status": "native_free",
-      "note": "Full local HTTP API, SQL queries over blocks, and plugin marketplace.",
-      "source_url": "https://github.com/siyuan-note/siyuan/blob/master/API.md"
-    },
     "plugin_marketplace": {
       "status": "native_free",
       "note": "Built-in community Bazaar for plugins, themes, icons, and widgets.",
       "source_url": "https://github.com/siyuan-note/siyuan"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Full local HTTP API, SQL queries over blocks, and plugin marketplace.",
+      "source_url": "https://github.com/siyuan-note/siyuan/blob/master/API.md"
     }
   },
   "migration": {
@@ -123,7 +123,7 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-10",
+    "last_release_date": "2026-12-13",
     "trust_notes": [
       {
         "date": "2025-01-15",
@@ -131,6 +131,8 @@
         "summary": "Core app is AGPL-3.0 open source and free locally/self-hosted, while built-in S3/WebDAV sync requires a paid license.",
         "source_url": "https://b3log.org/siyuan/en/pricing.html"
       }
-    ]
+    ],
+    "commits_6m": 8615,
+    "releases_6m": 30
   }
 }

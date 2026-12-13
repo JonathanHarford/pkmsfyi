@@ -84,12 +84,12 @@
     "ai_semantic_qa": {
       "status": "none"
     },
+    "plugin_marketplace": {
+      "status": "none"
+    },
     "mcp_or_api_extensibility": {
       "status": "limited_buggy",
       "note": "API and enterprise SSO are evolving across Community and Enterprise editions."
-    },
-    "plugin_marketplace": {
-      "status": "none"
     }
   },
   "migration": {
@@ -108,7 +108,7 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-10",
+    "last_release_date": "2026-12-02",
     "trust_notes": [
       {
         "date": "2025-03-01",
@@ -116,6 +116,8 @@
         "summary": "Core app is AGPL-3.0 open source; enterprise SSO/SAML features are paid Enterprise add-ons.",
         "source_url": "https://docmost.com/pricing"
       }
-    ]
+    ],
+    "commits_6m": 100,
+    "releases_6m": 5
   }
 }

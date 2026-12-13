@@ -80,13 +80,13 @@
     "ai_semantic_qa": {
       "status": "none"
     },
+    "plugin_marketplace": {
+      "status": "none"
+    },
     "mcp_or_api_extensibility": {
       "status": "native_free",
       "note": "Full gRPC/REST API and webhooks.",
       "source_url": "https://usememos.com/docs/api"
-    },
-    "plugin_marketplace": {
-      "status": "none"
     }
   },
   "migration": {
@@ -103,7 +103,7 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-10",
+    "last_release_date": "2026-12-02",
     "trust_notes": [
       {
         "date": "2025-02-01",
@@ -111,6 +111,8 @@
         "summary": "Self-hosted web app only; native mobile experience relies on third-party community clients (e.g. Moe Memos).",
         "source_url": "https://github.com/usememos/memos"
       }
-    ]
+    ],
+    "commits_6m": 516,
+    "releases_6m": 14
   }
 }

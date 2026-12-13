@@ -227,7 +227,12 @@
 			{#each sortedRows as { tool, scored }}
 				{@const inCompare = compareStore.has(tool.slug)}
 				{@const selfHost = isSelfHostable(tool)}
-				{@const caveatCount = (scored?.caveats.length ?? 0) + (scored?.warningTrustNotes.length ?? 0)}
+				{@const matchTooltip = scored
+					? [
+							...scored.caveats.map((c) => `• ${c.reason}`),
+							...scored.warningTrustNotes.map((n) => `⚠ ${n.summary}`)
+						].join('\n') || 'Meets all selected criteria without caveats'
+					: undefined}
 
 				<tr class="transition hover:bg-[var(--surface-hover)]">
 					{#if allowCompare}
@@ -244,27 +249,18 @@
 
 					{#if showMatch && scored}
 						<td class="px-3 py-3">
-							<div class="flex flex-col items-start gap-0.5">
-								<span
-									class={`rounded border px-2 py-0.5 font-mono text-xs font-bold tabular-nums ${
-										scored.score >= 80
-											? 'border-[var(--pos-border)] bg-[var(--pos-bg)] text-[var(--pos-fg)]'
-											: scored.score >= 60
-												? 'border-[var(--paid-border)] bg-[var(--paid-bg)] text-[var(--paid-fg)]'
-												: 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)]'
-									}`}
-								>
-									{scored.score}%
-								</span>
-								{#if caveatCount > 0}
-									<a
-										href={`/tools/${tool.slug}`}
-										class="text-[10px] font-medium text-[var(--paid-fg)] hover:underline"
-									>
-										{caveatCount} {caveatCount === 1 ? 'caveat' : 'caveats'}
-									</a>
-								{/if}
-							</div>
+							<span
+								title={matchTooltip}
+								class={`inline-flex cursor-help rounded border px-2 py-0.5 font-mono text-xs font-bold tabular-nums ${
+									scored.score >= 80
+										? 'border-[var(--pos-border)] bg-[var(--pos-bg)] text-[var(--pos-fg)]'
+										: scored.score >= 60
+											? 'border-[var(--paid-border)] bg-[var(--paid-bg)] text-[var(--paid-fg)]'
+											: 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)]'
+								}`}
+							>
+								{scored.score}%
+							</span>
 						</td>
 					{/if}
 

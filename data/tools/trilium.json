@@ -91,14 +91,14 @@
     "ai_semantic_qa": {
       "status": "none"
     },
+    "plugin_marketplace": {
+      "status": "limited_buggy",
+      "note": "Built-in JS scripting and community widgets, but no one-click in-app marketplace."
+    },
     "mcp_or_api_extensibility": {
       "status": "native_free",
       "note": "Built-in JS scripting engine and ETAPI REST API.",
       "source_url": "https://triliumnext.github.io/Docs/Wiki/etapi.html"
-    },
-    "plugin_marketplace": {
-      "status": "limited_buggy",
-      "note": "Built-in JS scripting and community widgets, but no one-click in-app marketplace."
     }
   },
   "migration": {
@@ -116,10 +116,12 @@
     "lock_in_risk": "low"
   },
   "health": {
-    "maintenance_status": "abandoned",
+    "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2025-06-15",
+    "last_release_date": "2026-12-11",
     "commits_90d": 145,
+    "commits_6m": 16615,
+    "releases_6m": 10,
     "trust_notes": [
       {
         "date": "2024-05-01",
@@ -127,8 +129,6 @@
         "summary": "Original zadam/trilium entered maintenance mode; actively continued by the community fork TriliumNext.",
         "source_url": "https://github.com/TriliumNext/Notes"
       }
-    ],
-    "commits_6m": 0,
-    "releases_6m": 0
+    ]
   }
 }

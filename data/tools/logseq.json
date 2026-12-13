@@ -96,14 +96,14 @@
       "status": "plugin",
       "note": "Via community plugins."
     },
-    "mcp_or_api_extensibility": {
-      "status": "native_free",
-      "note": "Plugin SDK and Datalog query engine.",
-      "source_url": "https://docs.logseq.com/"
-    },
     "plugin_marketplace": {
       "status": "native_free",
       "note": "Built-in community plugin and theme marketplace.",
+      "source_url": "https://docs.logseq.com/"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Plugin SDK and Datalog query engine.",
       "source_url": "https://docs.logseq.com/"
     }
   },
@@ -127,6 +127,8 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-12-13",
     "commits_90d": 190,
+    "commits_6m": 1679,
+    "releases_6m": 5,
     "trust_notes": [
       {
         "date": "2025-06-01",
@@ -134,8 +136,6 @@
         "summary": "Ongoing architectural transition toward an optional SQLite DB graph alongside classic Markdown files.",
         "source_url": "https://github.com/logseq/logseq"
       }
-    ],
-    "commits_6m": 100,
-    "releases_6m": 5
+    ]
   }
 }

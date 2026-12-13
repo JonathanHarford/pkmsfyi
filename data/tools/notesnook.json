@@ -86,10 +86,10 @@
     "ai_semantic_qa": {
       "status": "none"
     },
-    "mcp_or_api_extensibility": {
+    "plugin_marketplace": {
       "status": "none"
     },
-    "plugin_marketplace": {
+    "mcp_or_api_extensibility": {
       "status": "none"
     }
   },
@@ -113,7 +113,7 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-10",
+    "last_release_date": "2026-12-12",
     "trust_notes": [
       {
         "date": "2025-01-10",
@@ -121,6 +121,8 @@
         "summary": "Clients and sync server are GPL-3.0 open source with independently audited zero-knowledge E2EE.",
         "source_url": "https://notesnook.com/security"
       }
-    ]
+    ],
+    "commits_6m": 538,
+    "releases_6m": 30
   }
 }

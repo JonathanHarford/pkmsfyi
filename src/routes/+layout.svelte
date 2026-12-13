@@ -8,8 +8,12 @@
 	let { children } = $props();
 
 	const navItems = $derived([
-		{ href: wizardStore.href, matchPath: '/', label: 'Wizard' },
-		{ href: '/tools', matchPath: '/tools', label: 'All Tools' }
+		{ href: wizardStore.wizardHref, matchPath: '/', label: 'Wizard' },
+		{
+			href: wizardStore.resultsHref,
+			matchPath: '/tools',
+			label: wizardStore.hasCriteria ? `Results (${wizardStore.matchCount})` : 'All Tools'
+		}
 	]);
 </script>
 

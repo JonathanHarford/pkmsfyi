@@ -102,7 +102,8 @@
 
 	function submitQuiz() {
 		const qs = encodeQuizState(quiz).toString();
-		goto(qs ? `/results?${qs}` : '/results');
+		wizardStore.setQuery(qs);
+		goto(qs ? `/tools?${qs}` : '/tools');
 	}
 
 	function resetQuiz() {
@@ -147,7 +148,7 @@
 				onclick={submitQuiz}
 				class="rounded-lg bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-[var(--accent-fg)] transition hover:opacity-90"
 			>
-				View Results Table ({survivingCount}) →
+				View Results
 			</button>
 		</div>
 	</div>
@@ -257,7 +258,7 @@
 			onclick={submitQuiz}
 			class="rounded-lg bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition hover:opacity-90"
 		>
-			View Results Table ({survivingCount}) →
+			View Results
 		</button>
 	</div>
 </div>

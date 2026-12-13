@@ -82,12 +82,12 @@
     "ai_semantic_qa": {
       "status": "none"
     },
+    "plugin_marketplace": {
+      "status": "none"
+    },
     "mcp_or_api_extensibility": {
       "status": "limited_buggy",
       "note": "Custom CSS, Lua/Pandoc export profiles; no JS plugin marketplace."
-    },
-    "plugin_marketplace": {
-      "status": "none"
     }
   },
   "migration": {
@@ -118,6 +118,9 @@
         "summary": "Desktop only (Windows, macOS, Linux); no official iOS, Android, or web apps.",
         "source_url": "https://www.zettlr.com/"
       }
-    ]
+    ],
+    "last_release_date": "2026-12-11",
+    "commits_6m": 296,
+    "releases_6m": 6
   }
 }

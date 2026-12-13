@@ -94,12 +94,12 @@
     "ai_semantic_qa": {
       "status": "none"
     },
+    "plugin_marketplace": {
+      "status": "none"
+    },
     "mcp_or_api_extensibility": {
       "status": "limited_buggy",
       "note": "Local API / CLI still maturing compared to Obsidian or Notion."
-    },
-    "plugin_marketplace": {
-      "status": "none"
     }
   },
   "migration": {
@@ -120,6 +120,8 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-12-06",
     "commits_90d": 185,
+    "commits_6m": 598,
+    "releases_6m": 22,
     "trust_notes": [
       {
         "date": "2024-03-01",
@@ -127,8 +129,6 @@
         "summary": "Uses Any Source Available License (ASAL), not an OSI-approved open-source license; product feels more closed than traditional OSS.",
         "source_url": "https://github.com/anyproto/anytype-ts/blob/main/LICENSE.md"
       }
-    ],
-    "commits_6m": 100,
-    "releases_6m": 22
+    ]
   }
 }

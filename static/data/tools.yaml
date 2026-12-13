@@ -108,7 +108,7 @@ tools:
       last_verified_date: "2026-12-13"
       last_release_date: "2026-12-12"
       commits_90d: 420
-      commits_6m: 100
+      commits_6m: 434
       releases_6m: 29
       trust_notes: []
   - slug: anytype
@@ -208,7 +208,7 @@ tools:
       last_verified_date: "2026-12-13"
       last_release_date: "2026-12-06"
       commits_90d: 185
-      commits_6m: 100
+      commits_6m: 598
       releases_6m: 22
       trust_notes:
         - date: "2024-03-01"
@@ -1130,7 +1130,9 @@ tools:
     health:
       maintenance_status: active
       last_verified_date: "2026-12-13"
-      last_release_date: "2026-12-10"
+      last_release_date: "2026-12-02"
+      commits_6m: 100
+      releases_6m: 5
       trust_notes:
         - date: "2025-03-01"
           severity: info
@@ -1326,7 +1328,9 @@ tools:
     health:
       maintenance_status: active
       last_verified_date: "2026-12-13"
-      last_release_date: "2026-12-01"
+      last_release_date: "2026-12-07"
+      commits_6m: 229
+      releases_6m: 16
       trust_notes: []
   - slug: focalboard
     name: Focalboard
@@ -1597,7 +1601,7 @@ tools:
       last_verified_date: "2026-12-13"
       last_release_date: "2026-11-26"
       commits_90d: 260
-      commits_6m: 100
+      commits_6m: 1126
       releases_6m: 17
       trust_notes: []
   - slug: logseq
@@ -1704,7 +1708,7 @@ tools:
       last_verified_date: "2026-12-13"
       last_release_date: "2026-12-13"
       commits_90d: 190
-      commits_6m: 100
+      commits_6m: 1679
       releases_6m: 5
       trust_notes:
         - date: "2025-06-01"
@@ -1791,7 +1795,9 @@ tools:
     health:
       maintenance_status: active
       last_verified_date: "2026-12-13"
-      last_release_date: "2026-12-10"
+      last_release_date: "2026-12-02"
+      commits_6m: 516
+      releases_6m: 14
       trust_notes:
         - date: "2025-02-01"
           severity: info
@@ -1887,7 +1893,9 @@ tools:
     health:
       maintenance_status: active
       last_verified_date: "2026-12-13"
-      last_release_date: "2026-12-10"
+      last_release_date: "2026-12-12"
+      commits_6m: 538
+      releases_6m: 30
       trust_notes:
         - date: "2025-01-10"
           severity: info
@@ -2209,7 +2217,7 @@ tools:
       last_verified_date: "2026-12-13"
       last_release_date: "2026-11-15"
       commits_90d: 210
-      commits_6m: 100
+      commits_6m: 1824
       releases_6m: 8
       trust_notes:
         - date: "2024-01-10"
@@ -2580,7 +2588,7 @@ tools:
       last_verified_date: "2026-12-13"
       last_release_date: "2026-12-01"
       commits_90d: 2
-      commits_6m: 100
+      commits_6m: 90
       releases_6m: 6
       trust_notes:
         - date: "2024-03-01"
@@ -2687,7 +2695,9 @@ tools:
     health:
       maintenance_status: active
       last_verified_date: "2026-12-13"
-      last_release_date: "2026-12-10"
+      last_release_date: "2026-12-13"
+      commits_6m: 8615
+      releases_6m: 30
       trust_notes:
         - date: "2025-01-15"
           severity: info
@@ -2875,7 +2885,9 @@ tools:
     health:
       maintenance_status: active
       last_verified_date: "2026-12-13"
-      last_release_date: "2026-12-10"
+      last_release_date: "2026-12-06"
+      commits_6m: 2891
+      releases_6m: 18
       trust_notes: []
   - slug: "things-3"
     name: Things 3
@@ -3241,12 +3253,12 @@ tools:
         - opml
       lock_in_risk: low
     health:
-      maintenance_status: abandoned
+      maintenance_status: active
       last_verified_date: "2026-12-13"
-      last_release_date: "2025-06-15"
+      last_release_date: "2026-12-11"
       commits_90d: 145
-      commits_6m: 0
-      releases_6m: 0
+      commits_6m: 16615
+      releases_6m: 10
       trust_notes:
         - date: "2024-05-01"
           severity: info
@@ -3431,6 +3443,9 @@ tools:
     health:
       maintenance_status: active
       last_verified_date: "2026-12-13"
+      last_release_date: "2026-12-11"
+      commits_6m: 296
+      releases_6m: 6
       trust_notes:
         - date: "2025-01-01"
           severity: info

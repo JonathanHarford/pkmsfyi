@@ -84,13 +84,13 @@
     "ai_semantic_qa": {
       "status": "none"
     },
+    "plugin_marketplace": {
+      "status": "none"
+    },
     "mcp_or_api_extensibility": {
       "status": "native_free",
       "note": "Full RPC API and webhooks.",
       "source_url": "https://www.getoutline.com/developers"
-    },
-    "plugin_marketplace": {
-      "status": "none"
     }
   },
   "migration": {
@@ -113,6 +113,8 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-11-15",
     "commits_90d": 210,
+    "commits_6m": 1824,
+    "releases_6m": 8,
     "trust_notes": [
       {
         "date": "2024-01-10",
@@ -120,8 +122,6 @@
         "summary": "Licensed under BSL 1.1 (source-available, converts to Apache 2.0 after 4 years), not OSI open source.",
         "source_url": "https://github.com/outline/outline/blob/main/LICENSE"
       }
-    ],
-    "commits_6m": 100,
-    "releases_6m": 8
+    ]
   }
 }

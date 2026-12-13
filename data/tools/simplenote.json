@@ -82,10 +82,10 @@
     "ai_semantic_qa": {
       "status": "none"
     },
-    "mcp_or_api_extensibility": {
+    "plugin_marketplace": {
       "status": "none"
     },
-    "plugin_marketplace": {
+    "mcp_or_api_extensibility": {
       "status": "none"
     }
   },
@@ -107,6 +107,8 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-12-01",
     "commits_90d": 2,
+    "commits_6m": 90,
+    "releases_6m": 6,
     "trust_notes": [
       {
         "date": "2024-03-01",
@@ -114,8 +116,6 @@
         "summary": "Notes are NOT end-to-end encrypted and telemetry/analytics policies are broader than privacy-first alternatives; development has been minimal.",
         "source_url": "https://simplenote.com/help/#encryption"
       }
-    ],
-    "commits_6m": 100,
-    "releases_6m": 6
+    ]
   }
 }

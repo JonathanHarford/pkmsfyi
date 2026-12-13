@@ -89,14 +89,14 @@
       "status": "plugin",
       "note": "Works with VS Code workspace chat/MCP extensions."
     },
-    "mcp_or_api_extensibility": {
-      "status": "native_free",
-      "note": "Full VS Code extension ecosystem and plain-file CLI/MCP compatibility."
-    },
     "plugin_marketplace": {
       "status": "native_free",
       "note": "Full VS Code Extensions Marketplace.",
       "source_url": "https://foam.md/"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Full VS Code extension ecosystem and plain-file CLI/MCP compatibility."
     }
   },
   "migration": {
@@ -115,7 +115,9 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-01",
-    "trust_notes": []
+    "last_release_date": "2026-12-07",
+    "trust_notes": [],
+    "commits_6m": 229,
+    "releases_6m": 16
   }
 }

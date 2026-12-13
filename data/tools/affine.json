@@ -98,14 +98,14 @@
       "status": "native_paid",
       "source_url": "https://affine.pro/pricing"
     },
+    "plugin_marketplace": {
+      "status": "none",
+      "note": "No end-user plugin marketplace yet; developer extensions via BlockSuite."
+    },
     "mcp_or_api_extensibility": {
       "status": "native_free",
       "note": "GraphQL API and MCP integration on self-hosted/cloud; no end-user plugin marketplace (developer extensions via BlockSuite).",
       "source_url": "https://docs.affine.pro/"
-    },
-    "plugin_marketplace": {
-      "status": "none",
-      "note": "No end-user plugin marketplace yet; developer extensions via BlockSuite."
     }
   },
   "migration": {
@@ -127,8 +127,8 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-12-12",
     "commits_90d": 420,
-    "trust_notes": [],
-    "commits_6m": 100,
-    "releases_6m": 29
+    "commits_6m": 434,
+    "releases_6m": 29,
+    "trust_notes": []
   }
 }

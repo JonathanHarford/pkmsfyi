@@ -85,14 +85,14 @@
     "ai_semantic_qa": {
       "status": "none"
     },
-    "mcp_or_api_extensibility": {
-      "status": "native_free",
-      "note": "Plugin API plus native GitHub, GitLab, Jira, and CalDAV integrations.",
-      "source_url": "https://github.com/super-productivity/super-productivity"
-    },
     "plugin_marketplace": {
       "status": "native_free",
       "note": "Plugin system for custom extensions and integrations.",
+      "source_url": "https://github.com/super-productivity/super-productivity"
+    },
+    "mcp_or_api_extensibility": {
+      "status": "native_free",
+      "note": "Plugin API plus native GitHub, GitLab, Jira, and CalDAV integrations.",
       "source_url": "https://github.com/super-productivity/super-productivity"
     }
   },
@@ -110,7 +110,9 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-10",
-    "trust_notes": []
+    "last_release_date": "2026-12-06",
+    "trust_notes": [],
+    "commits_6m": 2891,
+    "releases_6m": 18
   }
 }

@@ -62,13 +62,29 @@ async function pollGitHub(owner: string, repo: string) {
 
 	let commits6m: number | undefined;
 	try {
-		const commits = await fetchJson(
-			`https://api.github.com/repos/${owner}/${repo}/commits?since=${encodeURIComponent(since6m)}&per_page=100`,
-			githubHeaders
+		const statsRes = await fetch(
+			`https://api.github.com/repos/${owner}/${repo}/stats/commit_activity`,
+			{ headers: githubHeaders, signal: AbortSignal.timeout(15000) }
 		);
-		if (Array.isArray(commits)) commits6m = commits.length;
+		if (statsRes.status === 200) {
+			const weeks = (await statsRes.json()) as Array<{ total?: number }>;
+			if (Array.isArray(weeks) && weeks.length > 0) {
+				commits6m = weeks.slice(-26).reduce((sum, w) => sum + (w.total ?? 0), 0);
+			}
+		}
 	} catch {
-		// Ignore commit count failure
+		// Fall through to commits list
+	}
+	if (commits6m === undefined) {
+		try {
+			const commits = await fetchJson(
+				`https://api.github.com/repos/${owner}/${repo}/commits?since=${encodeURIComponent(since6m)}&per_page=100`,
+				githubHeaders
+			);
+			if (Array.isArray(commits)) commits6m = commits.length;
+		} catch {
+			// Ignore commit count failure
+		}
 	}
 
 	const pushedDate = repoData?.pushed_at ? String(repoData.pushed_at).slice(0, 10) : undefined;
