@@ -249,7 +249,15 @@
 
 	<!-- Migration & Lock-in -->
 	<section class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-		<h2 class="text-base font-semibold">Portability & Migration</h2>
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h2 class="text-base font-semibold">Portability & Migration</h2>
+			<a
+				href={`/migrate?from=${tool.slug}`}
+				class="text-xs font-medium text-[var(--accent)] hover:underline"
+			>
+				Leaving {tool.name}? See migration paths →
+			</a>
+		</div>
 		<div class="mt-4 grid gap-4 sm:grid-cols-3">
 			<div>
 				<div class="text-xs text-[var(--fg-subtle)]">Lock-in Risk</div>

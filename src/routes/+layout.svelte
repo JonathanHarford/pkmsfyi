@@ -10,7 +10,8 @@
 	const navItems = [
 		{ href: '/', label: 'Finder Quiz' },
 		{ href: '/tools', label: 'Directory' },
-		{ href: '/compare', label: 'Compare' }
+		{ href: '/compare', label: 'Compare' },
+		{ href: '/migrate', label: 'Migrate' }
 	];
 </script>
 
