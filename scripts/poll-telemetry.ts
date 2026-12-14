@@ -6,7 +6,12 @@ import {
 	parseLatestRssDate,
 	parseRepoUrl
 } from '../src/lib/automation/telemetry.ts';
+import {
+	buildTelemetryUpdateEntry,
+	upsertUpdateEntry
+} from '../src/lib/automation/updates.ts';
 import { PKMToolSchema, type PKMTool } from '../src/lib/schema/tool.ts';
+import { UpdatesFileSchema } from '../src/lib/schema/update.ts';
 
 interface TelemetryReport {
 	runDate: string;
@@ -18,6 +23,7 @@ interface TelemetryReport {
 
 const toolsDir = join(process.cwd(), 'data', 'tools');
 const pricingHashesPath = join(process.cwd(), 'data', '.pricing-hashes.json');
+const updatesPath = join(process.cwd(), 'data', 'updates.json');
 const reportArgIdx = process.argv.indexOf('--report');
 const reportOutPath = reportArgIdx !== -1 ? process.argv[reportArgIdx + 1] : null;
 const dryRun = process.argv.includes('--dry-run');
@@ -148,13 +154,16 @@ const existingHashes: Record<string, string> = existsSync(pricingHashesPath)
 	: {};
 const nextHashes: Record<string, string> = { ...existingHashes };
 
+const runNow = new Date();
 const report: TelemetryReport = {
-	runDate: new Date().toISOString().slice(0, 10),
+	runDate: runNow.toISOString().slice(0, 10),
 	updatedTools: [],
 	abandonedAlerts: [],
 	pricingAlerts: [],
 	errors: []
 };
+const updatedToolNames: string[] = [];
+const statusChanges: Array<{ name: string; from: string; to: string }> = [];
 
 const files = readdirSync(toolsDir)
 	.filter((f) => f.endsWith('.json'))
@@ -192,6 +201,10 @@ for (const file of files) {
 					lastActivityIso: stats.lastActivityIso
 				});
 				tool.health.maintenance_status = nextStatus;
+
+				if (nextStatus !== prevStatus) {
+					statusChanges.push({ name: tool.name, from: prevStatus, to: nextStatus });
+				}
 
 				if (nextStatus === 'abandoned' && prevStatus !== 'abandoned') {
 					report.abandonedAlerts.push({
@@ -269,6 +282,23 @@ for (const file of files) {
 			writeFileSync(fullPath, JSON.stringify(tool, null, 2) + '\n');
 		}
 		report.updatedTools.push(tool.slug);
+		updatedToolNames.push(tool.name);
+	}
+}
+
+if (!dryRun && updatedToolNames.length > 0) {
+	const existingUpdates = existsSync(updatesPath)
+		? UpdatesFileSchema.parse(JSON.parse(readFileSync(updatesPath, 'utf-8')))
+		: [];
+	const entry = buildTelemetryUpdateEntry({
+		runDate: report.runDate,
+		runIso: runNow.toISOString(),
+		updatedToolNames,
+		statusChanges
+	});
+	if (entry) {
+		const nextUpdates = UpdatesFileSchema.parse(upsertUpdateEntry(existingUpdates, entry));
+		writeFileSync(updatesPath, JSON.stringify(nextUpdates, null, 2) + '\n');
 	}
 }
 

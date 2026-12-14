@@ -12,7 +12,11 @@ import {
 	SUPPORT_LEVEL_META,
 	type PKMTool
 } from '../src/lib/schema/tool.ts';
-import { loadAndValidateTools } from './validate-data.ts';
+import {
+	generateRssXml,
+	sortUpdatesNewestFirst
+} from '../src/lib/automation/updates.ts';
+import { loadAndValidateTools, loadAndValidateUpdates } from './validate-data.ts';
 
 function toYaml(value: unknown, indent = 0): string {
 	const pad = '  '.repeat(indent);
@@ -144,7 +148,9 @@ function toCsv(tools: PKMTool[]): string {
 	return lines.join('\n') + '\n';
 }
 
-const { tools, errors } = loadAndValidateTools();
+const { tools, errors: toolErrors } = loadAndValidateTools();
+const { updates, errors: updateErrors } = loadAndValidateUpdates();
+const errors = [...toolErrors, ...updateErrors];
 
 if (errors.length > 0) {
 	console.error(`Build failed: ${errors.length} schema error(s):`);
@@ -153,11 +159,14 @@ if (errors.length > 0) {
 }
 
 const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
+const sortedUpdates = sortUpdatesNewestFirst(updates);
 
 const genDir = join(process.cwd(), 'src', 'lib', 'generated');
 mkdirSync(genDir, { recursive: true });
 const jsonPath = join(genDir, 'tools.json');
 writeFileSync(jsonPath, JSON.stringify(sorted));
+const updatesJsonPath = join(genDir, 'updates.json');
+writeFileSync(updatesJsonPath, JSON.stringify(sortedUpdates));
 
 const publicDataDir = join(process.cwd(), 'static', 'data');
 mkdirSync(publicDataDir, { recursive: true });
@@ -193,6 +202,9 @@ writeFileSync(
 	`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`
 );
 
+const rssPath = join(process.cwd(), 'static', 'rss.xml');
+writeFileSync(rssPath, generateRssXml(sortedUpdates));
+
 console.log(
-	`✓ Bundled ${sorted.length} tools into tools.json, static/data/tools.yaml, static/data/tools.csv, and static/sitemap.xml`
+	`✓ Bundled ${sorted.length} tools and ${sortedUpdates.length} updates into generated JSON, static/data/tools.{yaml,csv}, static/sitemap.xml, and static/rss.xml`
 );

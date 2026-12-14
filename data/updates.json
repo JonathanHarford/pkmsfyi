@@ -1,0 +1,9 @@
+[
+  {
+    "id": "2026-12-14-launch",
+    "date": "2026-12-14",
+    "title": "Initial release",
+    "body": "Launched pkms.fyi with 41 personal knowledge management tools, requirement-based filtering, side-by-side comparison, and open YAML/CSV exports. Weekly automated telemetry updates will be logged here.",
+    "source": "manual"
+  }
+]

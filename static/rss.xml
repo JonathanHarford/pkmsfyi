@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>pkms.fyi</title>
+    <link>https://pkms.fyi/about</link>
+    <description>Updates and automated telemetry notes from pkms.fyi.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://pkms.fyi/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Initial release</title>
+      <link>https://pkms.fyi/about#2026-12-14-launch</link>
+      <guid isPermaLink="true">https://pkms.fyi/about#2026-12-14-launch</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Launched pkms.fyi with 41 personal knowledge management tools, requirement-based filtering, side-by-side comparison, and open YAML/CSV exports. Weekly automated telemetry updates will be logged here.</description>
+    </item>
+  </channel>
+</rss>

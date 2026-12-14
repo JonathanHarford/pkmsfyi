@@ -1,6 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { PKMToolSchema, type PKMTool } from '../src/lib/schema/tool.ts';
+import { UpdatesFileSchema, type UpdateEntry } from '../src/lib/schema/update.ts';
 
 export function loadAndValidateTools(toolsDir = join(process.cwd(), 'data', 'tools')): {
 	tools: PKMTool[];
@@ -50,12 +51,58 @@ export function loadAndValidateTools(toolsDir = join(process.cwd(), 'data', 'too
 	return { tools, errors };
 }
 
+export function loadAndValidateUpdates(
+	updatesPath = join(process.cwd(), 'data', 'updates.json')
+): {
+	updates: UpdateEntry[];
+	errors: string[];
+} {
+	if (!existsSync(updatesPath)) {
+		return { updates: [], errors: [] };
+	}
+
+	let raw: unknown;
+	try {
+		raw = JSON.parse(readFileSync(updatesPath, 'utf-8'));
+	} catch (err) {
+		return {
+			updates: [],
+			errors: [`updates.json: Invalid JSON — ${(err as Error).message}`]
+		};
+	}
+
+	const parsed = UpdatesFileSchema.safeParse(raw);
+	if (!parsed.success) {
+		return {
+			updates: [],
+			errors: parsed.error.issues.map(
+				(issue) => `updates.json [${issue.path.join('.')}]: ${issue.message}`
+			)
+		};
+	}
+
+	const errors: string[] = [];
+	const seenIds = new Set<string>();
+	for (const entry of parsed.data) {
+		if (seenIds.has(entry.id)) {
+			errors.push(`updates.json: duplicate id "${entry.id}"`);
+		}
+		seenIds.add(entry.id);
+	}
+
+	return { updates: parsed.data, errors };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-	const { tools, errors } = loadAndValidateTools();
+	const { tools, errors: toolErrors } = loadAndValidateTools();
+	const { updates, errors: updateErrors } = loadAndValidateUpdates();
+	const errors = [...toolErrors, ...updateErrors];
 	if (errors.length > 0) {
 		console.error(`Validation failed with ${errors.length} error(s):`);
 		for (const e of errors) console.error(`  - ${e}`);
 		process.exit(1);
 	}
-	console.log(`✓ Validated ${tools.length} tool files in data/tools/`);
+	console.log(
+		`✓ Validated ${tools.length} tool files in data/tools/ and ${updates.length} entries in data/updates.json`
+	);
 }
