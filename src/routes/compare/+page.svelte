@@ -82,7 +82,7 @@
 
 		<div class="flex flex-wrap items-center gap-3">
 			{#if tools.length >= 2}
-				<label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium">
+				<label class="inline-flex cursor-pointer items-center gap-2 border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium">
 					<input type="checkbox" bind:checked={differencesOnly} />
 					Show differences only
 				</label>
@@ -93,7 +93,7 @@
 					<select
 						bind:value={addSlug}
 						aria-label="Add a tool to compare"
-						class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
+						class="border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs"
 					>
 						<option value="">+ Add tool…</option>
 						{#each availableToAdd as t}
@@ -104,7 +104,7 @@
 						type="button"
 						onclick={addTool}
 						disabled={!addSlug}
-						class="rounded-lg bg-[var(--fg)] px-3 py-2 text-xs font-medium text-[var(--bg)] disabled:opacity-40"
+						class="cursor-pointer bg-[var(--fg)] px-3 py-1.5 text-xs font-medium text-[var(--bg)] disabled:opacity-40"
 					>
 						Add
 					</button>
@@ -114,7 +114,7 @@
 	</div>
 
 	{#if tools.length === 0}
-		<section class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+		<section class="border-t border-b border-[var(--border)] py-8 text-center">
 			<h2 class="text-base font-semibold">Pick 2–4 tools to compare</h2>
 			<p class="mt-1 text-sm text-[var(--fg-muted)]">
 				Choose tools from the dropdown above, from <a href="/tools" class="text-[var(--accent)] hover:underline">All Tools</a>,
@@ -125,7 +125,7 @@
 					<button
 						type="button"
 						onclick={() => setSelection(preset.slugs)}
-						class="cursor-pointer rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2 text-xs font-medium"
+						class="cursor-pointer border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-xs font-medium"
 					>
 						{preset.label}
 					</button>

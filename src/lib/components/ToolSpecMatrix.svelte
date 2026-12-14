@@ -128,10 +128,10 @@
 	}
 </script>
 
-<div class="overflow-x-auto border-t border-b border-[var(--border)] bg-[var(--surface)]">
+<div class="overflow-x-auto border-t-2 border-b border-t-[var(--fg)] border-b-[var(--border)] bg-[var(--bg)]">
 	<table class={`w-full border-collapse text-left text-xs ${isSingle ? '' : 'min-w-[640px]'}`}>
 		{#if showToolHeaders}
-			<thead class="border-b border-[var(--border)]">
+			<thead class="border-b border-[var(--fg)]">
 				<tr>
 					<th class="w-56 px-4 py-4 font-semibold text-[var(--fg-muted)]">Attribute</th>
 					{#each tools as tool}
@@ -175,10 +175,10 @@
 
 		<tbody class="divide-y divide-[var(--border)]">
 			{#if overviewRows.length > 0}
-				<tr class="bg-[var(--bg-subtle)]/50">
+				<tr class="border-b border-[var(--fg)]">
 					<td
 						colspan={tools.length + 1}
-						class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--fg-muted)]"
+						class="px-4 pt-5 pb-1.5 text-xs font-bold tracking-tight text-[var(--fg)]"
 					>
 						Overview & Ownership
 					</td>
@@ -222,10 +222,10 @@
 			{#each featureGroups as group}
 				{@const keys = visibleKeysForGroup(group)}
 				{#if keys.length > 0}
-					<tr class="bg-[var(--bg-subtle)]/50">
+					<tr class="border-b border-[var(--fg)]">
 						<td
 							colspan={tools.length + 1}
-							class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--fg-muted)]"
+							class="px-4 pt-5 pb-1.5 text-xs font-bold tracking-tight text-[var(--fg)]"
 						>
 							{group}
 						</td>

@@ -133,9 +133,9 @@
 	}
 </script>
 
-<div class="overflow-x-auto border-t border-b border-[var(--border)] bg-[var(--surface)]">
+<div class="overflow-x-auto border-t-2 border-b border-t-[var(--fg)] border-b-[var(--border)] bg-[var(--bg)]">
 	<table class="w-full min-w-[880px] border-collapse text-left text-xs">
-		<thead class="border-b border-[var(--border)] text-[var(--fg-muted)]">
+		<thead class="border-b border-[var(--fg)] text-[var(--fg)]">
 			<tr>
 				{#if allowCompare}
 					<th class="w-9 px-3 py-3 text-center font-semibold" title="Select to compare">

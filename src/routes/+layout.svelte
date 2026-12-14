@@ -36,7 +36,7 @@
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">
-	<header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]">
+	<header class="sticky top-0 z-30 border-b border-[var(--fg)] bg-[var(--bg)]">
 		<div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
 			<a href="/" class="font-mono text-base font-bold tracking-tight">
 				pkms.fyi

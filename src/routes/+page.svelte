@@ -111,11 +111,13 @@
 	}
 </script>
 
-<div class="mx-auto max-w-4xl space-y-6">
+<div class="mx-auto max-w-4xl space-y-8">
 	<!-- Editorial Hero -->
-	<section class="space-y-2.5">
-		<p>There are just too many god-danged PKMSes out there. It's enough to drive a certain kind of sicko around the bend.</p>
-		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+	<section class="space-y-3 pt-2">
+		<p class="text-sm text-[var(--fg-muted)]">
+			There are just too many god-danged PKMSes out there. It's enough to drive a certain kind of sicko around the bend.
+		</p>
+		<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
 			Find your perfect <br />Personal Knowledge Management System.
 		</h1>
 	</section>
@@ -124,7 +126,7 @@
 	{#if survivingCount === 0}
 		<div
 			role="alert"
-			class="rounded-xl border border-[var(--warn-border)] bg-[var(--warn-bg)] p-5 text-sm"
+			class="border-l-2 border-[var(--warn-fg)] py-2 pl-4 text-sm"
 		>
 			<p class="font-semibold text-[var(--warn-fg)]">
 				No tool meets every Must Have requirement simultaneously.
@@ -132,12 +134,12 @@
 			<p class="mt-1 text-xs text-[var(--fg-muted)]">
 				Downgrade one Must Have to Nice to Have to immediately unlock candidates:
 			</p>
-			<div class="mt-3 flex flex-wrap gap-2">
+			<div class="mt-3 flex flex-wrap gap-3">
 				{#each liveResult.relaxationSuggestions as suggestion}
 					<button
 						type="button"
 						onclick={() => (quiz = suggestion.relax(quiz))}
-						class="cursor-pointer font-medium text-[var(--accent)] underline underline-offset-2"
+						class="cursor-pointer text-xs font-medium text-[var(--accent)] underline underline-offset-2"
 					>
 						Downgrade "{suggestion.label}" (+{suggestion.unlockedCount} {suggestion.unlockedCount === 1 ? 'tool' : 'tools'})
 					</button>
@@ -146,82 +148,88 @@
 		</div>
 	{/if}
 
-	<!-- Single Vertical Checklist -->
-	<div class="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] divide-y divide-[var(--border)]">
-		<!-- Platforms Header -->
-		<div class="bg-[var(--bg-subtle)] px-5 py-2.5">
-			<h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
+	<!-- Unboxed Single Vertical Checklist -->
+	<div class="space-y-8">
+		<!-- Platforms -->
+		<section>
+			<h2 class="border-b-2 border-[var(--fg)] pb-1.5 text-sm font-bold tracking-tight">
 				Platforms
 			</h2>
-		</div>
-		{#each ALL_PLATFORMS as p}
-			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-				<div class="flex items-center gap-3.5">
-					<CriterionIcon name={p} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
-					<span class="text-sm font-medium">{PLATFORM_LABELS[p]}</span>
-				</div>
-				<TriStateToggle
-					value={quiz.platforms[p]}
-					label={`${PLATFORM_LABELS[p]} priority`}
-					onchange={(v) => setPlatform(p, v)}
-				/>
+			<div class="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+				{#each ALL_PLATFORMS as p}
+					<div class="flex flex-wrap items-center justify-between gap-3 py-3">
+						<div class="flex items-center gap-3">
+							<CriterionIcon name={p} class="h-5 w-5 shrink-0 text-[var(--fg-muted)]" />
+							<span class="text-sm font-medium">{PLATFORM_LABELS[p]}</span>
+						</div>
+						<TriStateToggle
+							value={quiz.platforms[p]}
+							label={`${PLATFORM_LABELS[p]} priority`}
+							onchange={(v) => setPlatform(p, v)}
+						/>
+					</div>
+				{/each}
 			</div>
-		{/each}
+		</section>
 
-		<!-- Ownership, Cost & Development Activity Header -->
-		<div class="bg-[var(--bg-subtle)] px-5 py-2.5">
-			<h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
+		<!-- Ownership, Cost & Development Activity -->
+		<section>
+			<h2 class="border-b-2 border-[var(--fg)] pb-1.5 text-sm font-bold tracking-tight">
 				Ownership, Cost & Development Activity
 			</h2>
-		</div>
-		{#each CORE_CRITERION_KEYS as key}
-			{@const meta = CORE_CRITERIA_META[key]}
-			<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-				<div class="flex items-center gap-3.5">
-					<CriterionIcon name={key} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
-					<div class="max-w-lg">
-						<div class="text-sm font-medium">{meta.label}</div>
-						<div class="text-xs text-[var(--fg-muted)]">{meta.hint}</div>
+			<div class="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+				{#each CORE_CRITERION_KEYS as key}
+					{@const meta = CORE_CRITERIA_META[key]}
+					<div class="flex flex-wrap items-center justify-between gap-3 py-3">
+						<div class="flex items-center gap-3">
+							<CriterionIcon name={key} class="h-5 w-5 shrink-0 text-[var(--fg-muted)]" />
+							<div class="max-w-lg">
+								<div class="text-sm font-medium">{meta.label}</div>
+								<div class="text-xs text-[var(--fg-muted)]">{meta.hint}</div>
+							</div>
+						</div>
+						<TriStateToggle
+							value={quiz.core[key]}
+							label={`${meta.label} priority`}
+							onchange={(v) => setCore(key, v)}
+						/>
 					</div>
-				</div>
-				<TriStateToggle
-					value={quiz.core[key]}
-					label={`${meta.label} priority`}
-					onchange={(v) => setCore(key, v)}
-				/>
+				{/each}
 			</div>
-		{/each}
+		</section>
 
 		<!-- Feature Groups -->
 		{#each featureGroups as group}
-			<div class="bg-[var(--bg-subtle)] px-5 py-2.5">
-				<h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
+			<section>
+				<h2 class="border-b-2 border-[var(--fg)] pb-1.5 text-sm font-bold tracking-tight">
 					{group}
 				</h2>
-			</div>
-			{#each featuresInGroup(group) as key}
-				{@const feat = FEATURE_LABELS[key]}
-				<div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-					<div class="flex items-center gap-3.5">
-						<CriterionIcon name={key} class="h-6 w-6 shrink-0 text-[var(--fg-muted)]" />
-						<div class="max-w-lg">
-							<div class="text-sm font-medium">{feat.label}</div>
-							<div class="text-xs text-[var(--fg-muted)]">{feat.description}</div>
+				<div class="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+					{#each featuresInGroup(group) as key}
+						{@const feat = FEATURE_LABELS[key]}
+						<div class="flex flex-wrap items-center justify-between gap-3 py-3">
+							<div class="flex items-center gap-3">
+								<CriterionIcon name={key} class="h-5 w-5 shrink-0 text-[var(--fg-muted)]" />
+								<div class="max-w-lg">
+									<div class="text-sm font-medium">{feat.label}</div>
+									<div class="text-xs text-[var(--fg-muted)]">{feat.description}</div>
+								</div>
+							</div>
+							<TriStateToggle
+								value={quiz.features[key] ?? 'dc'}
+								label={`${feat.label} priority`}
+								onchange={(v) => setFeature(key, v)}
+							/>
 						</div>
-					</div>
-					<TriStateToggle
-						value={quiz.features[key] ?? 'dc'}
-						label={`${feat.label} priority`}
-						onchange={(v) => setFeature(key, v)}
-					/>
+					{/each}
 				</div>
-			{/each}
+			</section>
 		{/each}
 	</div>
 
 	<!-- Floating Match & Action Bar (sticks to viewport bottom, lands below list above footer) -->
-	<aside aria-label="Wizard match summary" class="sticky bottom-4 z-40">
-		<div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 shadow-md">
+	<aside aria-label="Wizard match summary" class="sticky bottom-3 z-40">
+		<div class="flex flex-wrap items-center justify-between gap-3 border border-[var(--fg)] bg-[var(--bg)] px-4 py-2.5">
 			<div class="flex flex-wrap items-center gap-3 text-xs">
 				<span class="font-mono text-sm">
 					<strong class={survivingCount === 0 ? 'text-[var(--warn-fg)]' : 'text-[var(--fg)]'}>
@@ -229,14 +237,14 @@
 					</strong>
 					<span class="text-[var(--fg-muted)]">of {ALL_TOOLS.length} tools match</span>
 				</span>
-				<span class="text-[var(--border-strong)]">|</span>
+				<span class="text-[var(--border)]">|</span>
 				<span class="text-[var(--fg-muted)]">
 					<strong class="text-[var(--accent)]">{counts.mh}</strong> Must Have ·
 					<strong class="text-[var(--fg)]">{counts.nth}</strong> Nice to Have
 				</span>
 			</div>
 
-			<div class="flex items-center gap-3">
+			<div class="flex items-center gap-4">
 				<button
 					type="button"
 					onclick={resetQuiz}
@@ -247,7 +255,7 @@
 				<button
 					type="button"
 					onclick={submitQuiz}
-					class="cursor-pointer rounded-md bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-[var(--accent-fg)]"
+					class="cursor-pointer bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-[var(--accent-fg)]"
 				>
 					View Results
 				</button>

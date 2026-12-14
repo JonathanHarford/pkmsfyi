@@ -14,7 +14,7 @@
 		class="fixed inset-x-0 bottom-4 z-40 mx-auto max-w-4xl px-4"
 	>
 		<div
-			class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 shadow-md"
+			class="flex flex-wrap items-center justify-between gap-3 border border-[var(--fg)] bg-[var(--bg)] px-4 py-2.5"
 		>
 			<div class="flex flex-wrap items-center gap-3">
 				<span class="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
@@ -38,7 +38,7 @@
 					{/if}
 				{/each}
 			</div>
-			<div class="flex items-center gap-3">
+			<div class="flex items-center gap-4">
 				<button
 					type="button"
 					onclick={() => compareStore.clear()}
@@ -48,7 +48,7 @@
 				</button>
 				<a
 					href={compareHref}
-					class="rounded-md bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)]"
+					class="bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)]"
 				>
 					Compare {compareStore.slugs.length} {compareStore.slugs.length === 1 ? 'tool' : 'tools'} →
 				</a>

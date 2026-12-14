@@ -23,7 +23,7 @@
 			<a
 				href="/data/tools.yaml"
 				download="pkmsfyi-tools.yaml"
-				class="rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)]"
+				class="bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)]"
 			>
 				pkmsfyi-tools.yaml
 			</a>
@@ -40,7 +40,7 @@
 			<a
 				href="/data/tools.csv"
 				download="pkmsfyi-tools.csv"
-				class="rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)]"
+				class="bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)]"
 			>
 				pkmsfyi-tools.csv
 			</a>
