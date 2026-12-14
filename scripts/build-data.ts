@@ -176,4 +176,23 @@ writeFileSync(yamlPath, yamlHeader + toYaml({ tools: sorted }) + '\n');
 const csvPath = join(publicDataDir, 'tools.csv');
 writeFileSync(csvPath, toCsv(sorted));
 
-console.log(`✓ Bundled ${sorted.length} tools into tools.json, static/data/tools.yaml, and static/data/tools.csv`);
+const today = new Date().toISOString().slice(0, 10);
+const staticRoutes = ['/', '/tools', '/compare', '/open-data', '/about'];
+const sitemapEntries = [
+	...staticRoutes.map(
+		(path) => `  <url><loc>https://pkms.fyi${path}</loc><lastmod>${today}</lastmod></url>`
+	),
+	...sorted.map(
+		(t) =>
+			`  <url><loc>https://pkms.fyi/tools/${t.slug}</loc><lastmod>${t.health.last_verified_date}</lastmod></url>`
+	)
+];
+const sitemapPath = join(process.cwd(), 'static', 'sitemap.xml');
+writeFileSync(
+	sitemapPath,
+	`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`
+);
+
+console.log(
+	`✓ Bundled ${sorted.length} tools into tools.json, static/data/tools.yaml, static/data/tools.csv, and static/sitemap.xml`
+);

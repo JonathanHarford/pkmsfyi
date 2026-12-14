@@ -23,6 +23,16 @@
 		name="description"
 		content="Find personal knowledge management software suited to your actual workflows, technical constraints, and privacy requirements — without affiliate bias."
 	/>
+	<link rel="canonical" href={`https://pkms.fyi${page.url.pathname}`} />
+	<meta property="og:site_name" content="pkms.fyi" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="pkms.fyi — Independent, Evidence-Backed PKM Comparison" />
+	<meta
+		property="og:description"
+		content="Find personal knowledge management software suited to your actual workflows, technical constraints, and privacy requirements — without affiliate bias."
+	/>
+	<meta property="og:url" content={`https://pkms.fyi${page.url.pathname}`} />
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">
