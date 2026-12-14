@@ -18,18 +18,18 @@
 </script>
 
 <svelte:head>
-	<title>pkms.fyi — Independent, Evidence-Backed PKM Comparison</title>
+	<title>Personal Knowledge Management Systems For Your Information</title>
 	<meta
 		name="description"
-		content="Find personal knowledge management software suited to your actual workflows, technical constraints, and privacy requirements — without affiliate bias."
+		content="Find personal knowledge management software suited to your tastes."
 	/>
 	<link rel="canonical" href={`https://pkms.fyi${page.url.pathname}`} />
 	<meta property="og:site_name" content="pkms.fyi" />
 	<meta property="og:type" content="website" />
-	<meta property="og:title" content="pkms.fyi — Independent, Evidence-Backed PKM Comparison" />
+	<meta property="og:title" content="Personal Knowledge Management Systems For Your Information" />
 	<meta
 		property="og:description"
-		content="Find personal knowledge management software suited to your actual workflows, technical constraints, and privacy requirements — without affiliate bias."
+		content="Find personal knowledge management software suited to your tastes."
 	/>
 	<meta property="og:url" content={`https://pkms.fyi${page.url.pathname}`} />
 	<meta name="twitter:card" content="summary" />
@@ -66,21 +66,26 @@
 	</main>
 
 	<footer class="mt-16 border-t border-[var(--border)]">
-		<div class="mx-auto flex max-w-7xl items-center justify-center gap-6 px-4 py-6 text-xs text-[var(--fg-muted)] sm:px-6">
-			<a
-				href={buildSuggestToolUrl()}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="underline-offset-2 hover:underline"
-			>
-				Suggest a Tool
-			</a>
-			<a href="/open-data" class="underline-offset-2 hover:underline">
-				Open Data
-			</a>
-			<a href="/about" class="underline-offset-2 hover:underline">
-				About
-			</a>
+		<div class="mx-auto flex max-w-7xl flex-col items-center gap-2.5 px-4 py-6 text-center text-xs text-[var(--fg-muted)] sm:px-6">
+			<div class="flex items-center justify-center gap-6">
+				<a
+					href={buildSuggestToolUrl()}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="underline-offset-2 hover:underline"
+				>
+					Suggest a Tool
+				</a>
+				<a href="/open-data" class="underline-offset-2 hover:underline">
+					Open Data
+				</a>
+				<a href="/about" class="underline-offset-2 hover:underline">
+					About
+				</a>
+			</div>
+			<p class="text-[var(--fg-subtle)]">
+				pkms.fyi has never accepted affiliate commissions, sponsorships, or paid placements.
+			</p>
 		</div>
 	</footer>
 

@@ -10,10 +10,8 @@
 	<header class="space-y-2 border-b border-[var(--border)] pb-6">
 		<h1 class="text-3xl font-semibold tracking-tight">About pkms.fyi</h1>
 		<p class="text-base leading-relaxed text-[var(--fg-muted)]">
-			An independent, evidence-backed guide to personal knowledge management (PKM) software—built to
-			help you choose tools by real requirements instead of affiliate rankings.
+			As long as I was doing a big comparison of all the options, I figured I might as well share my work.
 		</p>
-		<p>More to come.</p>
 	</header>
 
 </article>
