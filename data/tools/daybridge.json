@@ -75,7 +75,9 @@
       "status": "none"
     },
     "mcp_or_api_extensibility": {
-      "status": "none"
+      "status": "planned",
+      "note": "Listed on Daybridge's official Notion Public Roadmap as Public Developer API and Automation.",
+      "source_url": "https://daybridge.notion.site"
     },
     "plugin_marketplace": {
       "status": "none"

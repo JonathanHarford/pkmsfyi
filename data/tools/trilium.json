@@ -80,8 +80,9 @@
       "source_url": "https://triliumnext.github.io/Docs/Wiki/server-installation.html"
     },
     "collaboration": {
-      "status": "none",
-      "note": "Single-user architecture; can publish read-only shared notes."
+      "status": "planned",
+      "note": "Tracked in official Milestone: Multi-user support (#4956) as a long-term architectural goal.",
+      "source_url": "https://github.com/TriliumNext/Trilium/issues/4956"
     },
     "slack_integration": {
       "status": "none"

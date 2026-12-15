@@ -88,10 +88,14 @@
       "status": "none"
     },
     "plugin_marketplace": {
-      "status": "none"
+      "status": "planned",
+      "note": "Notesnook Extensions API is listed as Planned on the official roadmap for third-party client extensions.",
+      "source_url": "https://notesnook.com/roadmap"
     },
     "mcp_or_api_extensibility": {
-      "status": "none"
+      "status": "planned",
+      "note": "Notesnook Extensions API is listed as Planned on the official roadmap (Inbox API for note capture already shipped).",
+      "source_url": "https://notesnook.com/roadmap"
     }
   },
   "migration": {

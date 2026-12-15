@@ -186,6 +186,7 @@ const DEFAULT_MULTIPLIERS: Record<SupportLevel, number> = {
 	plugin: 0.65,
 	self_hosted_only: 0.5,
 	limited_buggy: 0.25,
+	planned: 0.0,
 	none: 0.0
 };
 
@@ -245,7 +246,9 @@ export function passesMustHaves(tool: PKMTool, state: QuizState): boolean {
 	}
 	if (
 		state.core.plain_text_export === 'mh' &&
-		(tool.plain_text_export === 'none' || tool.plain_text_export === 'limited_buggy')
+		(tool.plain_text_export === 'none' ||
+			tool.plain_text_export === 'limited_buggy' ||
+			tool.plain_text_export === 'planned')
 	) {
 		return false;
 	}
@@ -256,7 +259,7 @@ export function passesMustHaves(tool: PKMTool, state: QuizState): boolean {
 		if (level !== 'mh') continue;
 		const key = rawKey as FeatureKey;
 		const status = tool.features[key].status;
-		if (status === 'none') return false;
+		if (status === 'none' || status === 'planned') return false;
 		if (subFreeMH && status === 'native_paid') return false;
 	}
 

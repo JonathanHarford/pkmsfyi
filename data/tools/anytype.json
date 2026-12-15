@@ -90,10 +90,14 @@
       "status": "none"
     },
     "ai_content_generation": {
-      "status": "none"
+      "status": "planned",
+      "note": "Official roadmap & alpha demo ('Bobrick' AI Ally) for native local-first AI agent generating/editing objects.",
+      "source_url": "https://community.anytype.io/c/any-news/roadmap/17"
     },
     "ai_semantic_qa": {
-      "status": "none"
+      "status": "planned",
+      "note": "Official roadmap & alpha demo ('Bobrick' AI Ally) for context-aware native chat/Q&A over local spaces & objects.",
+      "source_url": "https://community.anytype.io/c/any-news/roadmap/17"
     },
     "plugin_marketplace": {
       "status": "none"

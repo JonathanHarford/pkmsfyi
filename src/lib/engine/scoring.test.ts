@@ -20,6 +20,7 @@ describe('multipliers & helpers', () => {
 		expect(getSupportMultiplier('plugin', { subscriptionFreeMustHave: true })).toBe(0.65);
 		expect(getSupportMultiplier('self_hosted_only', { subscriptionFreeMustHave: false })).toBe(0.5);
 		expect(getSupportMultiplier('limited_buggy', { subscriptionFreeMustHave: false })).toBe(0.25);
+		expect(getSupportMultiplier('planned', { subscriptionFreeMustHave: false })).toBe(0.0);
 		expect(getSupportMultiplier('none', { subscriptionFreeMustHave: false })).toBe(0.0);
 	});
 
@@ -110,6 +111,15 @@ describe('passesMustHaves', () => {
 		state.features.cross_device_sync = 'mh';
 		// Obsidian sync is native_paid, so eliminated when both subscription_free and cross_device_sync are MH
 		expect(passesMustHaves(obsidian, state)).toBe(false);
+
+		const plannedTool = structuredClone(obsidian);
+		plannedTool.features.gantt_chart = {
+			status: 'planned',
+			source_url: 'https://example.com/roadmap'
+		};
+		const plannedState = createDefaultQuizState();
+		plannedState.features.gantt_chart = 'mh';
+		expect(passesMustHaves(plannedTool, plannedState)).toBe(false);
 	});
 });
 

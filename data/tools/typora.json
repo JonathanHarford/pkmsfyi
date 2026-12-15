@@ -76,7 +76,9 @@
       "status": "none"
     },
     "ai_content_generation": {
-      "status": "none"
+      "status": "planned",
+      "note": "Typora 2.0 Beta introduces Settings > Intelligence for local/cloud LLM writing & text transforms; not yet GA.",
+      "source_url": "https://v2.typora.io"
     },
     "ai_semantic_qa": {
       "status": "none"
@@ -85,7 +87,9 @@
       "status": "none"
     },
     "plugin_marketplace": {
-      "status": "none"
+      "status": "planned",
+      "note": "Typora 2.0 Beta adds a native Extensions system & catalog (Settings > Extensions); not yet GA.",
+      "source_url": "https://extensions.typora.io"
     }
   },
   "migration": {

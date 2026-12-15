@@ -40,3 +40,34 @@ jobs:
           gh issue create \
             --title "[Discovery] New PKM candidates (${DATE})" \
             --body-file discovery-digest.md
+
+  discover-features:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run weekly feature tracking radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run discover:features -- --out feature-radar.md
+
+      - name: Publish weekly feature tracking digest issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if grep -q "No new feature tracking signals" feature-radar.md; then
+            echo "No new feature signals; skipping issue creation."
+            exit 0
+          fi
+          DATE=$(date -u +%Y-%m-%d)
+          gh issue create \
+            --title "[Features] Weekly feature tracking radar (${DATE})" \
+            --body-file feature-radar.md

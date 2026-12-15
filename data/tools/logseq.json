@@ -83,8 +83,9 @@
       "source_url": "https://logseq.com/pricing"
     },
     "collaboration": {
-      "status": "none",
-      "note": "Primarily single-user local graph."
+      "status": "planned",
+      "note": "DB version Real-Time Collaboration (RTC) with E2EE is in active beta/development on Logseq's public roadmap.",
+      "source_url": "https://logseq.io/p/NX4mc_ggEV"
     },
     "slack_integration": {
       "status": "none"

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	FEATURE_KEYS,
 	FEATURE_LABELS,
+	FeatureEntrySchema,
 	PKMToolSchema,
 	SUPPORT_LEVEL_META
 } from './tool';
@@ -35,6 +36,21 @@ describe('PKMToolSchema', () => {
 		for (const key of FEATURE_KEYS) {
 			expect(FEATURE_LABELS[key].label.length).toBeGreaterThan(0);
 		}
-		expect(Object.keys(SUPPORT_LEVEL_META)).toHaveLength(6);
+		expect(Object.keys(SUPPORT_LEVEL_META)).toHaveLength(7);
+	});
+
+	it('requires a source_url with evidence when a feature status is planned', () => {
+		const missingUrl = FeatureEntrySchema.safeParse({
+			status: 'planned',
+			note: 'On the public roadmap.'
+		});
+		expect(missingUrl.success).toBe(false);
+
+		const withUrl = FeatureEntrySchema.safeParse({
+			status: 'planned',
+			note: 'On the public roadmap.',
+			source_url: 'https://example.com/roadmap'
+		});
+		expect(withUrl.success).toBe(true);
 	});
 });

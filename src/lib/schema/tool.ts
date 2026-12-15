@@ -6,15 +6,21 @@ export const SupportLevelSchema = z.enum([
 	'plugin',
 	'self_hosted_only',
 	'limited_buggy',
+	'planned',
 	'none'
 ]);
 export type SupportLevel = z.infer<typeof SupportLevelSchema>;
 
-export const FeatureEntrySchema = z.object({
-	status: SupportLevelSchema,
-	note: z.string().min(1).optional(),
-	source_url: z.string().url().optional()
-});
+export const FeatureEntrySchema = z
+	.object({
+		status: SupportLevelSchema,
+		note: z.string().min(1).optional(),
+		source_url: z.string().url().optional()
+	})
+	.refine((entry) => entry.status !== 'planned' || Boolean(entry.source_url), {
+		message: 'Planned features must include a source_url with evidence of the plan',
+		path: ['source_url']
+	});
 export type FeatureEntry = z.infer<typeof FeatureEntrySchema>;
 
 export const MentalModelSchema = z.enum([
@@ -194,13 +200,18 @@ export const FEATURE_KEYS = Object.keys(FeaturesMapSchema.shape) as FeatureKey[]
 
 export const SUPPORT_LEVEL_META: Record<
 	SupportLevel,
-	{ label: string; shortLabel: string; tone: 'positive' | 'paid' | 'plugin' | 'selfhost' | 'warning' | 'muted' }
+	{
+		label: string;
+		shortLabel: string;
+		tone: 'positive' | 'paid' | 'plugin' | 'selfhost' | 'warning' | 'planned' | 'muted';
+	}
 > = {
 	native_free: { label: 'Yes', shortLabel: 'Yes', tone: 'positive' },
 	native_paid: { label: 'Paid', shortLabel: 'Paid', tone: 'paid' },
 	plugin: { label: 'Plugin / Add-on', shortLabel: 'Plugin', tone: 'plugin' },
 	self_hosted_only: { label: 'Self-Hosted Only', shortLabel: 'Self-Host', tone: 'selfhost' },
 	limited_buggy: { label: 'Limited / Buggy', shortLabel: 'Limited', tone: 'warning' },
+	planned: { label: 'Planned', shortLabel: 'Planned', tone: 'planned' },
 	none: { label: 'No', shortLabel: 'No', tone: 'muted' }
 };
 

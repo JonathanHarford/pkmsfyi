@@ -59,11 +59,12 @@
 	});
 
 	const supportRank: Record<SupportLevel, number> = {
-		native_free: 5,
-		native_paid: 4,
-		plugin: 3,
-		self_hosted_only: 2,
-		limited_buggy: 1,
+		native_free: 6,
+		native_paid: 5,
+		plugin: 4,
+		self_hosted_only: 3,
+		limited_buggy: 2,
+		planned: 1,
 		none: 0
 	};
 	const licenseRank: Record<LicenseType, number> = {
@@ -361,7 +362,11 @@
 
 					{#each visibleFeatureCols as fk}
 						<td class="px-3 py-3">
-							<SupportBadge status={tool.features[fk].status} compact />
+							<SupportBadge
+								status={tool.features[fk].status}
+								sourceUrl={tool.features[fk].source_url}
+								compact
+							/>
 						</td>
 					{/each}
 				</tr>

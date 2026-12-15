@@ -1,6 +1,6 @@
 # pkms.fyi — Open PKM Dataset
 # Tools: 41
-# Generated: 2026-12-14
+# Generated: 2026-12-15
 # License: Open data — primary source URLs included per claim.
 
 tools:
@@ -187,9 +187,13 @@ tools:
       slack_integration:
         status: none
       ai_content_generation:
-        status: none
+        status: planned
+        note: "Official roadmap & alpha demo ('Bobrick' AI Ally) for native local-first AI agent generating/editing objects."
+        source_url: "https://community.anytype.io/c/any-news/roadmap/17"
       ai_semantic_qa:
-        status: none
+        status: planned
+        note: "Official roadmap & alpha demo ('Bobrick' AI Ally) for context-aware native chat/Q&A over local spaces & objects."
+        source_url: "https://community.anytype.io/c/any-news/roadmap/17"
       plugin_marketplace:
         status: none
       mcp_or_api_extensibility:
@@ -1138,7 +1142,9 @@ tools:
       plugin_marketplace:
         status: none
       mcp_or_api_extensibility:
-        status: none
+        status: planned
+        note: "Listed on Daybridge's official Notion Public Roadmap as Public Developer API and Automation."
+        source_url: "https://daybridge.notion.site"
     migration:
       import_formats:
         - ical
@@ -1311,7 +1317,9 @@ tools:
         note: "CRDT-powered real-time multiplayer editing, comments, and spaces."
         source_url: "https://docmost.com/"
       slack_integration:
-        status: none
+        status: planned
+        note: Official roadmap schedules Slack integration for 2027 Q1.
+        source_url: "https://docmost.com/roadmap"
       ai_content_generation:
         status: none
       ai_semantic_qa:
@@ -1978,8 +1986,9 @@ tools:
         note: Official E2EE Sync is paid; free via Git/iCloud/Syncthing.
         source_url: "https://logseq.com/pricing"
       collaboration:
-        status: none
-        note: "Primarily single-user local graph."
+        status: planned
+        note: "DB version Real-Time Collaboration (RTC) with E2EE is in active beta/development on Logseq's public roadmap."
+        source_url: "https://logseq.io/p/NX4mc_ggEV"
       slack_integration:
         status: none
       ai_content_generation:
@@ -2273,9 +2282,13 @@ tools:
       ai_semantic_qa:
         status: none
       plugin_marketplace:
-        status: none
+        status: planned
+        note: "Notesnook Extensions API is listed as Planned on the official roadmap for third-party client extensions."
+        source_url: "https://notesnook.com/roadmap"
       mcp_or_api_extensibility:
-        status: none
+        status: planned
+        note: Notesnook Extensions API is listed as Planned on the official roadmap (Inbox API for note capture already shipped).
+        source_url: "https://notesnook.com/roadmap"
     migration:
       import_formats:
         - markdown
@@ -3727,8 +3740,9 @@ tools:
         note: "Requires self-hosting the Node.js sync server."
         source_url: "https://triliumnext.github.io/Docs/Wiki/server-installation.html"
       collaboration:
-        status: none
-        note: "Single-user architecture; can publish read-only shared notes."
+        status: planned
+        note: "Tracked in official Milestone: Multi-user support (#4956) as a long-term architectural goal."
+        source_url: "https://github.com/TriliumNext/Trilium/issues/4956"
       slack_integration:
         status: none
       ai_content_generation:
@@ -3826,11 +3840,15 @@ tools:
       slack_integration:
         status: none
       ai_content_generation:
-        status: none
+        status: planned
+        note: "Typora 2.0 Beta introduces Settings > Intelligence for local/cloud LLM writing & text transforms; not yet GA."
+        source_url: "https://v2.typora.io"
       ai_semantic_qa:
         status: none
       plugin_marketplace:
-        status: none
+        status: planned
+        note: "Typora 2.0 Beta adds a native Extensions system & catalog (Settings > Extensions); not yet GA."
+        source_url: "https://extensions.typora.io"
       mcp_or_api_extensibility:
         status: none
     migration:
