@@ -19,6 +19,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: npm run validate:data
+      - run: npm run build:data
       - run: npm run check
       - run: npm run test
       - run: npm run build
