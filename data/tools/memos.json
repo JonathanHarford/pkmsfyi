@@ -105,6 +105,8 @@
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-12-02",
+    "commits_6m": 552,
+    "releases_6m": 14,
     "trust_notes": [
       {
         "date": "2025-02-01",
@@ -112,8 +114,6 @@
         "summary": "Self-hosted web app only; native mobile experience relies on third-party community clients (e.g. Moe Memos).",
         "source_url": "https://github.com/usememos/memos"
       }
-    ],
-    "commits_6m": 516,
-    "releases_6m": 14
+    ]
   }
 }

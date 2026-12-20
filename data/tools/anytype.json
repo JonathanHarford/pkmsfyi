@@ -123,10 +123,10 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-06",
+    "last_release_date": "2026-12-17",
     "commits_90d": 185,
-    "commits_6m": 598,
-    "releases_6m": 22,
+    "commits_6m": 568,
+    "releases_6m": 24,
     "trust_notes": [
       {
         "date": "2024-03-01",

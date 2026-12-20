@@ -74,10 +74,10 @@
     "ai_semantic_qa": {
       "status": "none"
     },
-    "mcp_or_api_extensibility": {
+    "plugin_marketplace": {
       "status": "none"
     },
-    "plugin_marketplace": {
+    "mcp_or_api_extensibility": {
       "status": "none"
     }
   },
@@ -98,10 +98,10 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-13",
+    "last_release_date": "2026-12-18",
     "commits_90d": 28,
-    "trust_notes": [],
     "commits_6m": 63,
-    "releases_6m": 0
+    "releases_6m": 0,
+    "trust_notes": []
   }
 }

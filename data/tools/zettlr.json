@@ -112,6 +112,9 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
+    "last_release_date": "2026-12-11",
+    "commits_6m": 100,
+    "releases_6m": 6,
     "trust_notes": [
       {
         "date": "2025-01-01",
@@ -119,9 +122,6 @@
         "summary": "Desktop only (Windows, macOS, Linux); no official iOS, Android, or web apps.",
         "source_url": "https://www.zettlr.com/"
       }
-    ],
-    "last_release_date": "2026-12-11",
-    "commits_6m": 296,
-    "releases_6m": 6
+    ]
   }
 }

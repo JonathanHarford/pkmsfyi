@@ -128,10 +128,10 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-11-26",
+    "last_release_date": "2026-12-18",
     "commits_90d": 260,
     "commits_6m": 1126,
-    "releases_6m": 17,
+    "releases_6m": 16,
     "trust_notes": []
   }
 }

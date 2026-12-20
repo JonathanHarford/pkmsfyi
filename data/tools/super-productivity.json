@@ -111,9 +111,9 @@
   "health": {
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
-    "last_release_date": "2026-12-06",
-    "trust_notes": [],
-    "commits_6m": 2891,
-    "releases_6m": 18
+    "last_release_date": "2026-12-18",
+    "commits_6m": 2885,
+    "releases_6m": 17,
+    "trust_notes": []
   }
 }

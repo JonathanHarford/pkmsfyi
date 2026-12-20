@@ -94,12 +94,12 @@
       "status": "native_paid",
       "source_url": "https://appflowy.io/pricing"
     },
+    "plugin_marketplace": {
+      "status": "none"
+    },
     "mcp_or_api_extensibility": {
       "status": "limited_buggy",
       "note": "Open source Rust/Flutter core; plugin ecosystem still early."
-    },
-    "plugin_marketplace": {
-      "status": "none"
     }
   },
   "migration": {
@@ -120,8 +120,8 @@
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-12-11",
     "commits_90d": 310,
-    "trust_notes": [],
-    "commits_6m": 2,
-    "releases_6m": 21
+    "commits_6m": 1,
+    "releases_6m": 19,
+    "trust_notes": []
   }
 }

@@ -112,6 +112,8 @@
     "maintenance_status": "active",
     "last_verified_date": "2026-12-13",
     "last_release_date": "2026-12-05",
+    "commits_6m": 115,
+    "releases_6m": 30,
     "trust_notes": [
       {
         "date": "2024-04-10",
@@ -119,8 +121,6 @@
         "summary": "Acquired by Proton in 2024; core plain-text app is free and AGPL-3.0 open source, while rich/Markdown/code editors require a paid subscription ($90+/yr).",
         "source_url": "https://standardnotes.com/plans"
       }
-    ],
-    "commits_6m": 119,
-    "releases_6m": 30
+    ]
   }
 }

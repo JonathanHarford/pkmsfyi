@@ -1,5 +1,12 @@
 [
   {
+    "id": "telemetry-2026-12-20",
+    "date": "2026-12-20T11:26:51.615Z",
+    "title": "Telemetry update (2026-12-20)",
+    "body": "Automated telemetry refreshed activity data for 18 tools (AFFiNE, Anytype, Apostrophe, AppFlowy, Docmost, and 13 more).",
+    "source": "telemetry"
+  },
+  {
     "id": "2026-12-14-launch",
     "date": "2026-12-14",
     "title": "Initial release",
