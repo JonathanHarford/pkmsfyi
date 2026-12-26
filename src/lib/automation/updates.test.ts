@@ -1,45 +1,165 @@
 import { describe, expect, it } from 'vitest';
 import {
 	buildTelemetryUpdateEntry,
+	buildToolDiffUpdateEntry,
+	diffSubstantiveToolChanges,
 	generateRssXml,
 	upsertUpdateEntry
 } from './updates';
+import type { PKMTool } from '../schema/tool';
 import { UpdateEntrySchema } from '../schema/update';
 
+function makeTool(overrides: Partial<PKMTool> = {}): PKMTool {
+	const feature = { status: 'none' as const };
+	return {
+		slug: 'affine',
+		name: 'AFFiNE',
+		tagline: 'Workspace.',
+		website_url: 'https://affine.pro',
+		primary_category: 'all_in_one',
+		mental_models: ['pages_and_databases'],
+		upkeep_model: 'manual',
+		learning_curve: 2,
+		tinkering_ceiling: 3,
+		pricing_model: 'freemium_generous',
+		license_type: 'open_source_osi',
+		platforms: ['macos', 'web'],
+		offline_first: true,
+		mobile_quick_capture: 3,
+		encryption: 'transit_and_rest_only',
+		plain_text_export: 'native_free',
+		features: {
+			plain_text_syntax: feature,
+			code_blocks_syntax_highlighting: feature,
+			bidirectional_links: feature,
+			graph_view: feature,
+			kanban_board: feature,
+			gantt_chart: feature,
+			mindmap: feature,
+			whiteboard_canvas: feature,
+			calendar_view: feature,
+			local_storage: feature,
+			cloud_storage: feature,
+			cross_device_sync: feature,
+			collaboration: feature,
+			slack_integration: feature,
+			ai_content_generation: feature,
+			ai_semantic_qa: feature,
+			plugin_marketplace: feature,
+			mcp_or_api_extensibility: feature
+		},
+		migration: { import_formats: ['Markdown'], export_formats: ['Markdown'], lock_in_risk: 'low' },
+		health: {
+			maintenance_status: 'active',
+			last_verified_date: '2026-12-13',
+			last_release_date: '2026-12-12',
+			commits_6m: 434,
+			releases_6m: 29,
+			trust_notes: []
+		},
+		...overrides
+	};
+}
+
 describe('updates microblog & RSS helpers', () => {
-	it('returns null when no tools changed', () => {
+	it('returns null when no maintenance statuses changed', () => {
 		expect(
 			buildTelemetryUpdateEntry({
 				runDate: '2026-12-20',
-				updatedToolNames: []
+				statusChanges: []
 			})
 		).toBeNull();
 	});
 
-	it('builds a concise telemetry entry for a few tools and status changes', () => {
+	it('lists exact per-tool maintenance status changes sorted by tool name', () => {
 		const entry = buildTelemetryUpdateEntry({
 			runDate: '2026-12-20',
 			runIso: '2026-12-20T06:00:00Z',
-			updatedToolNames: ['Obsidian', 'Logseq', 'Logseq'],
-			statusChanges: [{ name: 'Dendron', from: 'slowing', to: 'abandoned' }]
+			statusChanges: [
+				{ name: 'Obsidian', from: 'slowing', to: 'active' },
+				{ name: 'Dendron', from: 'slowing', to: 'abandoned' },
+				{ name: 'Unchanged', from: 'active', to: 'active' }
+			]
 		});
 
 		expect(entry).not.toBeNull();
 		expect(UpdateEntrySchema.parse(entry)).toEqual(entry);
 		expect(entry?.id).toBe('telemetry-2026-12-20');
 		expect(entry?.source).toBe('telemetry');
-		expect(entry?.body).toContain('2 tools (Logseq, Obsidian)');
-		expect(entry?.body).toContain('Dendron (slowing → abandoned)');
+		expect(entry?.body).toBe(
+			['Dendron: status Slowing → Abandoned', 'Obsidian: status Slowing → Active'].join('\n')
+		);
 	});
 
-	it('truncates long tool lists cleanly', () => {
+	it('never truncates long status-change lists', () => {
 		const entry = buildTelemetryUpdateEntry({
 			runDate: '2026-12-20',
-			updatedToolNames: ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+			statusChanges: ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((name) => ({
+				name,
+				from: 'active',
+				to: 'slowing'
+			}))
 		});
 
+		const lines = entry?.body.split('\n') ?? [];
+		expect(lines).toHaveLength(7);
+		expect(entry?.body).not.toContain('more');
+		expect(lines[6]).toBe('G: status Active → Slowing');
+	});
+
+	it('ignores commit, release, and date telemetry noise in substantive diffs', () => {
+		const before = makeTool();
+		const after = makeTool({
+			health: {
+				...before.health,
+				last_verified_date: '2026-12-20',
+				last_release_date: '2026-12-20',
+				commits_6m: 999,
+				releases_6m: 40
+			}
+		});
+
+		expect(diffSubstantiveToolChanges([before], [after])).toEqual([]);
+		expect(
+			buildToolDiffUpdateEntry({
+				runDate: '2026-12-20',
+				beforeTools: [before],
+				afterTools: [after]
+			})
+		).toBeNull();
+	});
+
+	it('reports feature, pricing, platform, status, and added/removed tool changes', () => {
+		const affineBefore = makeTool();
+		const affineAfter = makeTool({
+			pricing_model: 'subscription_only',
+			platforms: ['macos', 'web', 'ios'],
+			features: {
+				...affineBefore.features,
+				plugin_marketplace: { status: 'native_free' }
+			},
+			health: {
+				...affineBefore.health,
+				maintenance_status: 'slowing'
+			}
+		});
+		const removed = makeTool({ slug: 'old-tool', name: 'Old Tool' });
+		const added = makeTool({ slug: 'new-tool', name: 'New Tool' });
+
+		const entry = buildToolDiffUpdateEntry({
+			runDate: '2026-12-27',
+			beforeTools: [affineBefore, removed],
+			afterTools: [affineAfter, added]
+		});
+
+		expect(entry).not.toBeNull();
+		expect(UpdateEntrySchema.parse(entry)).toEqual(entry);
 		expect(entry?.body).toBe(
-			'Automated telemetry refreshed activity data for 7 tools (A, B, C, D, E, and 2 more).'
+			[
+				'AFFiNE: status Active → Slowing, pricing Generous Free Tier → Subscription Only, platforms +iOS, Plugin marketplace No → Yes',
+				'Added New Tool',
+				'Removed Old Tool'
+			].join('\n')
 		);
 	});
 

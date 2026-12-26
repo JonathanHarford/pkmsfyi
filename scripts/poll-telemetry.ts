@@ -8,7 +8,8 @@ import {
 } from '../src/lib/automation/telemetry.ts';
 import {
 	buildTelemetryUpdateEntry,
-	upsertUpdateEntry
+	upsertUpdateEntry,
+	type TelemetryStatusChange
 } from '../src/lib/automation/updates.ts';
 import { PKMToolSchema, type PKMTool } from '../src/lib/schema/tool.ts';
 import { UpdatesFileSchema } from '../src/lib/schema/update.ts';
@@ -27,6 +28,7 @@ const updatesPath = join(process.cwd(), 'data', 'updates.json');
 const reportArgIdx = process.argv.indexOf('--report');
 const reportOutPath = reportArgIdx !== -1 ? process.argv[reportArgIdx + 1] : null;
 const dryRun = process.argv.includes('--dry-run');
+const skipUpdates = process.argv.includes('--skip-updates');
 
 const githubHeaders: Record<string, string> = {
 	Accept: 'application/vnd.github+json',
@@ -45,7 +47,6 @@ async function fetchJson(url: string, headers: Record<string, string> = {}): Pro
 async function pollGitHub(owner: string, repo: string) {
 	const repoData = await fetchJson(`https://api.github.com/repos/${owner}/${repo}`, githubHeaders);
 	const sixMonthsAgoMs = Date.now() - 180 * 24 * 60 * 60 * 1000;
-	const since6m = new Date(sixMonthsAgoMs).toISOString();
 
 	let lastReleaseDate: string | undefined;
 	let releases6m: number | undefined;
@@ -67,29 +68,27 @@ async function pollGitHub(owner: string, repo: string) {
 	}
 
 	let commits6m: number | undefined;
-	try {
-		const statsRes = await fetch(
-			`https://api.github.com/repos/${owner}/${repo}/stats/commit_activity`,
-			{ headers: githubHeaders, signal: AbortSignal.timeout(15000) }
-		);
-		if (statsRes.status === 200) {
-			const weeks = (await statsRes.json()) as Array<{ total?: number }>;
-			if (Array.isArray(weeks) && weeks.length > 0) {
-				commits6m = weeks.slice(-26).reduce((sum, w) => sum + (w.total ?? 0), 0);
-			}
-		}
-	} catch {
-		// Fall through to commits list
-	}
-	if (commits6m === undefined) {
+	for (let attempt = 0; attempt < 3; attempt++) {
 		try {
-			const commits = await fetchJson(
-				`https://api.github.com/repos/${owner}/${repo}/commits?since=${encodeURIComponent(since6m)}&per_page=100`,
-				githubHeaders
+			const statsRes = await fetch(
+				`https://api.github.com/repos/${owner}/${repo}/stats/commit_activity`,
+				{ headers: githubHeaders, signal: AbortSignal.timeout(15000) }
 			);
-			if (Array.isArray(commits)) commits6m = commits.length;
+			if (statsRes.status === 200) {
+				const weeks = (await statsRes.json()) as Array<{ total?: number }>;
+				if (Array.isArray(weeks) && weeks.length > 0) {
+					commits6m = weeks.slice(-26).reduce((sum, w) => sum + (w.total ?? 0), 0);
+				}
+				break;
+			}
+			if (statsRes.status !== 202) {
+				break;
+			}
+			if (attempt < 2) {
+				await new Promise((resolve) => setTimeout(resolve, 1500));
+			}
 		} catch {
-			// Ignore commit count failure
+			break;
 		}
 	}
 
@@ -162,8 +161,7 @@ const report: TelemetryReport = {
 	pricingAlerts: [],
 	errors: []
 };
-const updatedToolNames: string[] = [];
-const statusChanges: Array<{ name: string; from: string; to: string }> = [];
+const statusChanges: TelemetryStatusChange[] = [];
 
 const files = readdirSync(toolsDir)
 	.filter((f) => f.endsWith('.json'))
@@ -282,18 +280,16 @@ for (const file of files) {
 			writeFileSync(fullPath, JSON.stringify(tool, null, 2) + '\n');
 		}
 		report.updatedTools.push(tool.slug);
-		updatedToolNames.push(tool.name);
 	}
 }
 
-if (!dryRun && updatedToolNames.length > 0) {
+if (!dryRun && !skipUpdates && statusChanges.length > 0) {
 	const existingUpdates = existsSync(updatesPath)
 		? UpdatesFileSchema.parse(JSON.parse(readFileSync(updatesPath, 'utf-8')))
 		: [];
 	const entry = buildTelemetryUpdateEntry({
 		runDate: report.runDate,
 		runIso: runNow.toISOString(),
-		updatedToolNames,
 		statusChanges
 	});
 	if (entry) {

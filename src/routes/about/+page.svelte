@@ -42,7 +42,7 @@
 								<time datetime={entry.date}>{entry.date.slice(0, 10)}</time>
 							</a>
 						</div>
-						<p class="text-sm leading-relaxed text-[var(--fg-muted)]">{entry.body}</p>
+						<p class="whitespace-pre-line text-sm leading-relaxed text-[var(--fg-muted)]">{entry.body}</p>
 					</li>
 				{/each}
 			</ol>

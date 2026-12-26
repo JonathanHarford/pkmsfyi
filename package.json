@@ -9,6 +9,7 @@
     "build:data": "tsx scripts/build-data.ts",
     "validate:data": "tsx scripts/validate-data.ts",
     "poll:telemetry": "tsx scripts/poll-telemetry.ts",
+    "record:updates": "tsx scripts/record-weekly-updates.ts",
     "discover:tools": "tsx scripts/discover-tools.ts",
     "discover:features": "tsx scripts/discover-features.ts",
     "discover:reviews": "tsx scripts/discover-reviews.ts",
