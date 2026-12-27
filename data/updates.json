@@ -1,5 +1,12 @@
 [
   {
+    "id": "weekly-2026-12-27",
+    "date": "2026-12-27T12:27:33.701Z",
+    "title": "Weekly updates (2026-12-27)",
+    "body": "Anytype: AI writing / generation No → Planned, AI semantic Q&A No → Planned\nDaybridge: API / MCP extensibility No → Planned\nDocmost: Slack integration No → Planned\nLogseq: Collaboration & sharing No → Planned\nNotesnook: Plugin marketplace No → Planned, API / MCP extensibility No → Planned\nTriliumNext Notes: Collaboration & sharing No → Planned\nTypora: AI writing / generation No → Planned, Plugin marketplace No → Planned",
+    "source": "telemetry"
+  },
+  {
     "id": "2026-12-14-launch",
     "date": "2026-12-14",
     "title": "Initial release",
